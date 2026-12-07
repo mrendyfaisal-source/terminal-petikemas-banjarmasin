@@ -273,7 +273,7 @@ dd{margin:0}
   function showCurrent() {
     var host = $('cur'); host.replaceChildren();
     var last = d3.max(D.visits, function (r) { return r.fl; });
-    line(['Data di website sekarang: ', nb(n0(D.r.length)), ' kunjungan, first line terakhir ', nb(tgl(last)), '.'], host);
+    line(['Data di website sekarang: ', nb(n0(D.visits.length)), ' kunjungan, first line terakhir ', nb(tgl(last)), '.'], host);
     line(['Terakhir diperbarui ', new Date(D.u).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB' + (D.f ? ' dari ' + D.f : '') + '.'], host);
   }
   function showPrev() {

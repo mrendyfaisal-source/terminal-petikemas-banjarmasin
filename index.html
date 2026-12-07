@@ -58,7 +58,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--c1)}footer{color:var(
 <a href="#ringkasan">Ringkasan</a><a href="#grafik">Grafik</a><a href="#pelayaran">Pelayaran</a>
 <a href="#penyebab">Penyebab henti</a><a href="#kapal">Per kapal</a><a href="perbarui.html">Perbarui data</a>
 <a href="https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/kapal.html">Detail kapal lama</a>
-<a href="https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/simulasi.html">Simulasi pelayaran</a>
+<a href="simulasi.html">Simulasi pelayaran</a>
 </nav>
 
 <section class="filters" aria-label="Filter data">
@@ -116,7 +116,7 @@ let D=null;
 const avg=(a,k)=>a.length?a.reduce((x,r)=>x+(+r[k]||0),0)/a.length:0;
 const sum=(a,k)=>a.reduce((x,r)=>x+(+r[k]||0),0);
 function filtered(){
- const m=+$("f-month").value,line=$("f-line").value,q=$("f-q").value.trim().toLowerCase();
+ const m=+$("#f-month").value,line=$("#f-line").value,q=$("#f-q").value.trim().toLowerCase();
  return D.visits.filter(v=>(!m||v.m===m)&&(!line||v.line===line)&&(!q||v.kapal.toLowerCase().includes(q)));
 }
 function bars(id,rows,keys,colors,scale=1){
@@ -144,7 +144,7 @@ function barRows(el,rows,fmt,cls=""){
 }
 function group(a,key){const m=new Map();a.forEach(v=>{const k=v[key];if(!m.has(k))m.set(k,[]);m.get(k).push(v)});return m}
 function render(){
- const a=filtered(),m=+$("f-month").value;
+ const a=filtered(),m=+$("#f-month").value;
  $("#kpis").innerHTML=[
  ["Kunjungan",nf.format(a.length)],["Box",nf.format(sum(a,"box"))],["TEUs",nf.format(sum(a,"teus"))],
  ["Bongkar / muat",nf.format(sum(a,"bg"))+" / "+nf.format(sum(a,"ml"))],
@@ -152,7 +152,7 @@ function render(){
  ["BSH ET",df.format(avg(a,"bsh"))],["BCH ET",df.format(avg(a,"bch"))],
  ["Waiting sandar",df.format(avg(a,"wt"))+" jam"],["Box / kunjungan",df.format(a.length?sum(a,"box")/a.length:0)]]
  .map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
- $("#filter-note").textContent=`Menampilkan ${nf.format(a.length)} kunjungan${m?" bulan "+BLN[m-1]:" Januari–Desember"}${$("f-line").value?", "+$("f-line").value:""}.`;
+ $("#filter-note").textContent=`Menampilkan ${nf.format(a.length)} kunjungan${m?" bulan "+BLN[m-1]:" Januari–Desember"}${$("#f-line").value?", "+$("#f-line").value:""}.`;
  const byLine=[...group(a,"line")].map(([line,vs])=>({label:line,sub:nf.format(vs.length)+" kunjungan · "+nf.format(sum(vs,"teus"))+" TEUs",value:sum(a,"teus")?sum(vs,"teus")/sum(a,"teus")*100:0})).sort((x,y)=>y.value-x.value);
  barRows($("#share"),byLine,v=>df.format(v)+"%");
  barRows($("#waiting"),[...group(a,"line")].map(([line,vs])=>({label:line,sub:nf.format(vs.length)+" kunjungan",value:avg(vs,"wt")})).sort((x,y)=>y.value-x.value),v=>df.format(v)+" jam","orange");
@@ -177,8 +177,8 @@ function monthly(){
 }
 fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
  D=d;
- BLN.forEach((b,i)=>$("f-month").insertAdjacentHTML("beforeend",`<option value="${i+1}">${b}</option>`));
- [...new Set(d.visits.map(v=>v.line))].sort().forEach(l=>$("f-line").insertAdjacentHTML("beforeend",`<option>${esc(l)}</option>`));
+ BLN.forEach((b,i)=>$("#f-month").insertAdjacentHTML("beforeend",`<option value="${i+1}">${b}</option>`));
+ [...new Set(d.visits.map(v=>v.line))].sort().forEach(l=>$("#f-line").insertAdjacentHTML("beforeend",`<option>${esc(l)}</option>`));
  monthly();render();
 }).catch(e=>{$("#kpis").innerHTML=`<div class="card">Data tidak bisa dimuat (${esc(e.message)}). Buka lewat alamat GitHub Pages.</div>`});
 ["f-month","f-line","f-q"].forEach(id=>document.getElementById(id).addEventListener("input",()=>D&&render()));

@@ -5,6 +5,7 @@ Dashboard kunjungan kapal Januari–Desember 2026, diimprove dari dashboard lama
 - `index.html`: dashboard dengan filter bulan/pelayaran/kapal, market share, waiting time, penyebab henti, dan kunjungan per kapal
 - `data.json`: ringkasan bulanan, 957 kunjungan per kapal, dan penyebab henti
 - `perbarui.html`: menyiapkan `data.json` baru dari file Excel kinerja
+- `simulasi.html`: simulasi interaktif jumlah kapal pelayaran rute Surabaya–Banjarmasin, update Desember sementara
 - `manifest.webmanifest`, `sw.js`, `icons/`: bisa dipasang di Layar Utama dan dibuka offline dengan data terakhir
 - `.github/workflows/deploy-pages.yml`: deploy otomatis ke GitHub Pages setiap push ke `main`
 
