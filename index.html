@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinerja Terminal Petikemas Banjarmasin 2026</title>
+<meta name="description" content="Dashboard kinerja kunjungan kapal Terminal Petikemas Banjarmasin, Januari sampai Desember 2026.">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kinerja TPK">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6f7;--panel:#fff;--fg:#14212b;--muted:#586875;--line:#dce3e8;--grid:#e8edf0;--c1:#0f766e;--c2:#c2610c;--c3:#4a5fb0;--chip:#e7f1f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--c2:#fbab4c;--c3:#93a6f0;--chip:#173431;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.site{max-width:1120px;margin:auto;display:flex;flex-direction:column;gap:20px}
+h1,h2{margin:0;text-wrap:balance}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.01em}h2{font-size:16px}
+.sub,.cap{color:var(--muted)}.sub{margin:6px 0 0}.cap{margin:4px 0 12px;font-size:13px}
+.chip{display:inline-block;background:var(--chip);color:var(--c1);font-weight:600;border-radius:999px;padding:3px 10px;font-size:12px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:24px;line-height:1.15}.kpi span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.chart{overflow-x:auto}.chart svg{min-width:520px;width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+tr.partial td{background:var(--chip)}tfoot td{font-weight:700;border-top:2px solid var(--line)}
+ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+footer{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main class="site">
+<header>
+<span class="chip">Data per 7 Desember 2026 · 15.45 WITA</span>
+<h1>Kinerja Terminal Petikemas Banjarmasin</h1>
+<p class="sub">Ringkasan kunjungan kapal Januari–Desember 2026. Desember masih sementara: 18 kapal, 9.824 box, dan 11.680 TEUs.</p>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Angka utama Januari sampai Desember sementara"></section>
+
+<section class="grid">
+<div class="card"><h2>Box dan TEUs per bulan</h2><p class="cap">Desember ditampilkan lebih terang karena bulan belum selesai.</p><div class="chart" id="c-vol"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c1)"></i>Box</span><span><i class="dot" style="background:var(--c2)"></i>TEUs</span></div></div>
+<div class="card"><h2>Berth Time dan Effective Time</h2><p class="cap">Rata-rata jam per kunjungan kapal.</p><div class="chart" id="c-time"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c3)"></i>BT</span><span><i class="dot" style="background:var(--c1)"></i>ET</span></div></div>
+<div class="card"><h2>Produktivitas BSH dan BCH</h2><p class="cap">Box per ship hour dan box per crane hour, basis Effective Time.</p><div class="chart" id="c-prod"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c1)"></i>BSH ET</span><span><i class="dot" style="background:var(--c2)"></i>BCH ET</span></div></div>
+<div class="card"><h2>Catatan utama</h2><ul>
+<li><b>Juli</b> tertinggi: 94 kunjungan, 46.411 box, 55.481 TEUs.</li>
+<li><b>April</b> BSH tertinggi: 42,58 box/jam. <b>Juni</b> BCH tertinggi: 33,64 box/jam.</li>
+<li><b>November</b> BT terpanjang: 23,11 jam, dengan IT 3,14 jam.</li>
+<li><b>Desember sementara</b>: 545,8 box per kunjungan, tertinggi sejauh ini, tetapi baru 18 kapal.</li>
+<li>Januari–November final: 939 kunjungan, 458.254 box, 545.991 TEUs.</li>
+</ul></div>
+</section>
+
+<section class="card"><h2>Ringkasan per bulan</h2><p class="cap">BG = bongkar, ML = muat, BT = Berth Time, ET = Effective Time, IT = Idle Time, NT = Total NOT. Rata-rata total dihitung tertimbang jumlah kunjungan.</p>
+<div class="tw"><table id="tbl"><thead><tr>
+<th>Bulan</th><th>Kapal</th><th>Box</th><th>TEUs</th><th>BG</th><th>ML</th><th>BT</th><th>ET</th><th>IT</th><th>NT</th><th>ET/BT %</th><th>BSH</th><th>BCH</th>
+</tr></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+
+<footer>Sumber: ringkasan bulanan Laporan Kinerja Kapal, folder Google Drive Laporankinerjakapal. Angka Desember berubah mengikuti kapal berikutnya.</footer>
+</main>
+<script>
+const DATA=[
+{month:1,label:"Januari",calls:79,box:39133,teus:46890,bg:19378,ml:19755,bt:15.91,et:11.33,it:1,nt:3.58,etbt:70.74,bsh:42.52,bch:31.61},
+{month:2,label:"Februari",calls:79,box:37109,teus:44314,bg:19073,ml:18036,bt:17.19,et:11.42,it:1.17,nt:4.55,etbt:66.78,bsh:41.19,bch:32.98},
+{month:3,label:"Maret",calls:84,box:37457,teus:44654,bg:18882,ml:18575,bt:16.64,et:10.81,it:1.06,nt:4.71,etbt:64.93,bsh:40.38,bch:32.94},
+{month:4,label:"April",calls:88,box:41644,teus:49555,bg:20517,ml:21127,bt:15.92,et:11.29,it:.96,nt:3.66,etbt:70.5,bsh:42.58,bch:31.8},
+{month:5,label:"Mei",calls:83,box:40937,teus:48350,bg:20848,ml:20089,bt:17.73,et:12.56,it:1.23,nt:3.8,etbt:70.72,bsh:39.48,bch:31.36},
+{month:6,label:"Juni",calls:79,box:40710,teus:48501,bg:20384,ml:20326,bt:22.17,et:15.67,it:1.71,nt:4.71,etbt:70.24,bsh:35.17,bch:33.64},
+{month:7,label:"Juli",calls:94,box:46411,teus:55481,bg:23087,ml:23324,bt:21.58,et:14.49,it:2.06,nt:4.76,etbt:66.68,bsh:34.51,bch:29.46},
+{month:8,label:"Agustus",calls:88,box:42907,teus:51077,bg:21642,ml:21265,bt:19.97,et:13.69,it:1.66,nt:4.54,etbt:68.44,bsh:37.08,bch:29.16},
+{month:9,label:"September",calls:90,box:43701,teus:51804,bg:21893,ml:21808,bt:20.25,et:13.75,it:2.04,nt:4.44,etbt:68.36,bsh:34.69,bch:27.66},
+{month:10,label:"Oktober",calls:90,box:45107,teus:53779,bg:22364,ml:22743,bt:21.95,et:14.97,it:2.01,nt:4.96,etbt:68.16,bsh:33.43,bch:27.73},
+{month:11,label:"November",calls:85,box:43138,teus:51586,bg:21695,ml:21443,bt:23.11,et:15.46,it:3.14,nt:4.51,etbt:66.94,bsh:33.07,bch:27.45},
+{month:12,label:"Desember*",calls:18,box:9824,teus:11680,bg:5108,ml:4716,bt:22.3,et:14.78,it:3,nt:4.52,etbt:65.88,bsh:37.4,bch:28.37}];
+const nf=new Intl.NumberFormat("id-ID"), df=new Intl.NumberFormat("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum=k=>DATA.reduce((a,r)=>a+r[k],0), wavg=k=>DATA.reduce((a,r)=>a+r[k]*r.calls,0)/sum("calls");
+document.querySelector("#kpis").innerHTML=[
+["Kunjungan kapal",nf.format(sum("calls"))],["Total box",nf.format(sum("box"))],["Total TEUs",nf.format(sum("teus"))],
+["Bongkar / muat",nf.format(sum("bg"))+" / "+nf.format(sum("ml"))],["Rata-rata BT",df.format(wavg("bt"))+" jam"],
+["ET / BT",df.format(wavg("etbt"))+"%"],["BSH ET",df.format(wavg("bsh"))],["BCH ET",df.format(wavg("bch"))]]
+.map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function bars(id,keys,colors){
+ const W=640,H=280,L=46,R=10,T=14,B=34,max=Math.max(...DATA.flatMap(r=>keys.map(k=>r[k])))*1.12;
+ const x=i=>L+i*(W-L-R)/12, bw=(W-L-R)/12, y=v=>T+(H-T-B)*(1-v/max);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik batang per bulan">`;
+ for(let g=0;g<=4;g++){const v=max*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${nf.format(Math.round(v))}</text>`}
+ DATA.forEach((r,i)=>{keys.forEach((k,j)=>{const w=bw*.32;s+=`<rect x="${x(i)+bw*.14+j*w}" y="${y(r[k])}" width="${w-2}" height="${y(0)-y(r[k])}" rx="3" fill="${colors[j]}" opacity="${r.month===12?.42:1}"><title>${esc(r.label)}: ${nf.format(r[k])}</title></rect>`});
+ s+=`<text x="${x(i)+bw/2}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.label.slice(0,3)}</text>`});
+ document.querySelector(id).innerHTML=s+"</svg>";
+}
+function lines(id,keys,colors){
+ const W=640,H=280,L=40,R=14,T=16,B=34,vals=DATA.flatMap(r=>keys.map(k=>r[k])),max=Math.max(...vals)*1.12,min=0;
+ const x=i=>L+i*(W-L-R)/11,y=v=>T+(H-T-B)*(1-(v-min)/(max-min));
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik garis per bulan">`;
+ for(let g=0;g<=4;g++){const v=min+(max-min)*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${df.format(v)}</text>`}
+ keys.forEach((k,j)=>{s+=`<polyline fill="none" stroke="${colors[j]}" stroke-width="2.5" points="${DATA.map((r,i)=>x(i)+","+y(r[k])).join(" ")}"/>`;
+ DATA.forEach((r,i)=>{s+=`<circle cx="${x(i)}" cy="${y(r[k])}" r="3.5" fill="${colors[j]}"><title>${esc(r.label)} ${k.toUpperCase()}: ${df.format(r[k])}</title></circle>`})});
+ DATA.forEach((r,i)=>{s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.label.slice(0,3)}</text>`});
+ document.querySelector(id).innerHTML=s+"</svg>";
+}
+bars("#c-vol",["box","teus"],["var(--c1)","var(--c2)"]);
+lines("#c-time",["bt","et"],["var(--c3)","var(--c1)"]);
+lines("#c-prod",["bsh","bch"],["var(--c1)","var(--c2)"]);
+document.querySelector("#tbl tbody").innerHTML=DATA.map(r=>`<tr class="${r.month===12?"partial":""}"><td>${r.label}</td><td>${nf.format(r.calls)}</td><td>${nf.format(r.box)}</td><td>${nf.format(r.teus)}</td><td>${nf.format(r.bg)}</td><td>${nf.format(r.ml)}</td><td>${df.format(r.bt)}</td><td>${df.format(r.et)}</td><td>${df.format(r.it)}</td><td>${df.format(r.nt)}</td><td>${df.format(r.etbt)}</td><td>${df.format(r.bsh)}</td><td>${df.format(r.bch)}</td></tr>`).join("");
+document.querySelector("#tbl tfoot").innerHTML=`<tr><td>Total / rata-rata*</td><td>${nf.format(sum("calls"))}</td><td>${nf.format(sum("box"))}</td><td>${nf.format(sum("teus"))}</td><td>${nf.format(sum("bg"))}</td><td>${nf.format(sum("ml"))}</td><td>${df.format(wavg("bt"))}</td><td>${df.format(wavg("et"))}</td><td>${df.format(wavg("it"))}</td><td>${df.format(wavg("nt"))}</td><td>${df.format(wavg("etbt"))}</td><td>${df.format(wavg("bsh"))}</td><td>${df.format(wavg("bch"))}</td></tr>`;
+</script>
+</body>
+</html>
