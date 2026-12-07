@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kinerja TPK">
@@ -214,7 +214,7 @@ dd{margin:0}
     var H = a[hi].map(norm), HU = H.map(function (x) { return x.toUpperCase(); });
     function col(n) { var k = HU.indexOf(n); if (k < 0) throw new Error('Kolom "' + n + '" tidak ditemukan.'); return k; }
     var C = { bulan: HU.indexOf('BULAN'), kapal: col('NAME OF VESSEL'), line: col('SHIPPING LINE'), bt: col('BT'), et: col('ET'), it: col('IT'), nt: col('TOTAL NOT'), etbt: col('ET / BT'),
-      bg: col('DISCHARGE (BOX)'), ml: col('LOAD (BOX)'), box: col('TOTAL (BOX)'), teus: col('TOTAL (TEUS)'), bgt: HU.indexOf('DISCHARGE (TEUS)'), mlt: HU.indexOf('LOAD (TEUS)'), ll: HU.indexOf('LAST LINE'), bch: col('BCH ET'), bsh: col('BSH ET'), bshb: col('BSH BT'), arr: col('ARRIVE'), fl: col('FIRST LINE'), bchw: col('BCH BWT'), bshw: col('BSH BWT'), loa: HU.indexOf('LOA'),
+      bg: col('DISCHARGE (BOX)'), ml: col('LOAD (BOX)'), box: col('TOTAL (BOX)'), teus: col('TOTAL (TEUS)'), bch: col('BCH ET'), bsh: col('BSH ET'), bshb: col('BSH BT'), arr: col('ARRIVE'), fl: col('FIRST LINE'), bchw: col('BCH BWT'), bshw: col('BSH BWT'), loa: HU.indexOf('LOA'),
       cat: (a[gi] || []).map(function (c) { return norm(c).toUpperCase(); }).indexOf('REMARKS'), ci: HU.indexOf('CRANE INTENSITY (BOX)'),
       ket: (a[gi] || []).map(function (c) { return norm(c).toUpperCase(); }).indexOf('KET') };
     var GR = { 'NOT PRE': 'Sebelum operasi', 'NOT DURING': 'Selama operasi', 'NOT POST': 'Sesudah operasi', 'IDLE TIME': 'Waktu menganggur' };
@@ -230,14 +230,12 @@ dd{margin:0}
       if (!m) continue;
       nrows++;
       var bt = numv(r[C.bt]), et = numv(r[C.et]), box = numv(r[C.box]);
-      if (bt == null && C.ll >= 0) bt = waitHours(r[C.fl], r[C.ll]);
-      if (box == null) box = (numv(r[C.bg]) || 0) + (numv(r[C.ml]) || 0);
       if (bt == null || et == null || box == null) { skipped.push(fls.slice(0, 4)); continue; }
       var o = function (c) { var x = numv(r[c]); return x == null ? null : r2(x); };
       var cs = [];
       cause.forEach(function (c) { var x = numv(r[c.k]); if (x) cs.push([c.g, c.n, x]); });
-      rows.push({ m: m, kapal: v, line: lineName(r[C.line]), bt: r2(bt), et: r2(et), it: o(C.it) || 0, nt: o(C.nt) || 0, etbt: o(C.etbt) != null ? o(C.etbt) : (bt ? r2(et / bt * 100) : null),
-        bg: Math.round(numv(r[C.bg]) || 0), ml: Math.round(numv(r[C.ml]) || 0), box: Math.round(box), teus: Math.round(((numv(r[C.teus]) != null ? numv(r[C.teus]) : ((C.bgt >= 0 ? numv(r[C.bgt]) || 0 : 0) + (C.mlt >= 0 ? numv(r[C.mlt]) || 0 : 0)))) * 100) / 100,
+      rows.push({ m: m, kapal: v, line: lineName(r[C.line]), bt: r2(bt), et: r2(et), it: o(C.it) || 0, nt: o(C.nt) || 0, etbt: o(C.etbt),
+        bg: Math.round(numv(r[C.bg]) || 0), ml: Math.round(numv(r[C.ml]) || 0), box: Math.round(box), teus: Math.round((numv(r[C.teus]) || 0) * 100) / 100,
         bch: o(C.bch), bsh: o(C.bsh), bshb: o(C.bshb), fl: fls, ft: dtStr(r[C.fl]), loa: C.loa >= 0 ? numv(r[C.loa]) : null, wt: waitHours(r[C.arr], r[C.fl]), bchw: o(C.bchw), bshw: o(C.bshw), cat: norm(r[C.cat]).replace(/"/g, "'"), ci: C.ci >= 0 ? o(C.ci) : null, app: C.ket >= 0 ? (/tosnos/i.test(norm(r[C.ket])) ? 'TOSNOS' : /ptos/i.test(norm(r[C.ket])) ? 'PTOS' : null) : null, _c: cs });
     }
     return { rows: rows, skipped: skipped, nrows: nrows };
@@ -263,8 +261,8 @@ dd{margin:0}
     return { r: rows, c: cs, months: ms, skipped: skipped, other: other, bad: nrows - rows.length - skipped - other };
   }
   function mergeData(p) {
-    var keepR = D.visits.filter(function (r) { return p.months.indexOf(r.m) < 0; });
-    var keepC = D.causes.filter(function (c) { return p.months.indexOf(c[0]) < 0; });
+    var keepR = D.r.filter(function (r) { return p.months.indexOf(r.m) < 0; });
+    var keepC = D.c.filter(function (c) { return p.months.indexOf(c[0]) < 0; });
     var R = keepR.concat(p.r).map(function (r, i) { return [r, i]; }).sort(function (x, y) { return x[0].m - y[0].m || x[1] - y[1]; }).map(function (x) { return x[0]; });
     var Cs = keepC.concat(p.c).sort(function (x, y) { return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0) || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0); });
     return { r: R, c: Cs };
@@ -272,8 +270,8 @@ dd{margin:0}
 
   function showCurrent() {
     var host = $('cur'); host.replaceChildren();
-    var last = d3.max(D.visits, function (r) { return r.fl; });
-    line(['Data di website sekarang: ', nb(n0(D.visits.length)), ' kunjungan, first line terakhir ', nb(tgl(last)), '.'], host);
+    var last = d3.max(D.r, function (r) { return r.fl; });
+    line(['Data di website sekarang: ', nb(n0(D.r.length)), ' kunjungan, first line terakhir ', nb(tgl(last)), '.'], host);
     line(['Terakhir diperbarui ', new Date(D.u).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB' + (D.f ? ' dari ' + D.f : '') + '.'], host);
   }
   function showPrev() {
@@ -281,7 +279,7 @@ dd{margin:0}
     $('step2').hidden = !pending; $('step3').hidden = true;
     if (!pending) return;
     var ms = pending.months, mt = ms.length === 1 ? BLNF[ms[0] - 1] : BLNF[ms[0] - 1] + ' sampai ' + BLNF[ms[ms.length - 1] - 1];
-    var lama = D.visits.filter(function (r) { return ms.indexOf(r.m) >= 0; });
+    var lama = D.r.filter(function (r) { return ms.indexOf(r.m) >= 0; });
     var M = mergeData(pending);
     var oldKey = {}; lama.forEach(function (r) { oldKey[r.kapal + '|' + r.m + '|' + r.fl] = 1; });
     var baru = pending.r.filter(function (r) { return !oldKey[r.kapal + '|' + r.m + '|' + r.fl]; });
@@ -291,7 +289,7 @@ dd{margin:0}
     if (baru.length) line(['Kapal baru (' + baru.length + '): ', baru.slice(0, 12).map(function (r) { return r.kapal; }).join(', ') + (baru.length > 12 ? ', …' : '') + '.'], box);
     if (pending.skipped) line([nb(n0(pending.skipped)), ' baris dilewati karena BT, ET atau total box kosong.'], box);
     newData = {}; Object.keys(D).forEach(function (k) { newData[k] = D[k]; });
-    newData.visits = M.r; newData.causes = M.c; newData.f = pending.f; newData.u = new Date().toISOString(); newData.monthlySummary = BLNF.map(function(label,i){var vs=M.r.filter(function(r){return r.m===i+1}); if(!vs.length)return null; var avg=function(k){return r2(vs.reduce(function(a,r){return a+(+r[k]||0)},0)/vs.length)}; var tot=function(k){return vs.reduce(function(a,r){return a+(+r[k]||0)},0)}; return {month:i+1,label:label,calls:vs.length,box:Math.round(tot('box')),teus:Math.round(tot('teus')),bg:Math.round(tot('bg')),ml:Math.round(tot('ml')),bt:avg('bt'),et:avg('et'),it:avg('it'),nt:avg('nt'),etbt:avg('etbt'),bsh:avg('bsh'),bch:avg('bch')};}).filter(Boolean);
+    newData.r = M.r; newData.c = M.c; newData.f = pending.f; newData.u = new Date().toISOString();
   }
   function download(blob, name) {
     var url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -306,7 +304,7 @@ dd{margin:0}
     $('u-name').textContent = f.name; setStatus('Membaca file…');
     try {
       var buf = await f.arrayBuffer(); pending = parseWorkbook(buf); pending.f = f.name;
-      var old = {}; D.visits.forEach(function (r) { if (r.ring) old[r.kapal + '|' + r.m + '|' + r.box] = r.ring; });
+      var old = {}; D.r.forEach(function (r) { if (r.ring) old[r.kapal + '|' + r.m + '|' + r.box] = r.ring; });
       pending.r.forEach(function (r) { var k = r.kapal + '|' + r.m + '|' + r.box; if (old[k]) r.ring = old[k]; });
       (D.fix || []).forEach(function (x) { pending.r.forEach(function (r) { if (r.kapal === x.kapal && r.m === x.m) r.line = x.line; }); });
       showPrev(); setStatus('File terbaca. Periksa ringkasan di atas, lalu lanjut ke langkah 2.');
@@ -324,9 +322,11 @@ dd{margin:0}
       z.file('data.json', jsonText());
       z.file('manifest.webmanifest', await fetchText('manifest.webmanifest'));
       z.file('sw.js', await fetchText('sw.js'));
-      z.file('manifest.webmanifest', await fetchText('manifest.webmanifest'));
+      z.file('kapal.html', await fetchText('kapal.html'));
+      z.file('kapal.json', await fetchText('kapal.json'));
+      z.file('simulasi.html', await fetchText('simulasi.html'));
       for (var p of ['icons/icon.svg']) z.file(p, await fetchText(p));
-      
+      for (var p2 of ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon.svg']) { var rb = await fetch(p2); if (!rb.ok) throw new Error(p2 + ' tidak bisa diambil'); z.file(p2, await rb.arrayBuffer()); }
       download(await z.generateAsync({ type: 'blob', compression: 'DEFLATE' }), 'kinerja-terminal.zip');
       $('step3').hidden = false; setStatus('Paket kinerja-terminal.zip sudah diunduh. Ekstrak dulu, lalu unggah semua isinya (termasuk folder icons) ke repositori seperti langkah 3.');
     } catch (e) { setStatus('Gagal membuat paket: ' + ((e && e.message) || 'tidak diketahui') + '. Pakai tombol Unduh data.json saja.', true); }

@@ -3,187 +3,1489 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kinerja Terminal Petikemas Banjarmasin 2026</title>
-<meta name="description" content="Dashboard kinerja kunjungan kapal Terminal Petikemas Banjarmasin, Januari sampai Desember 2026.">
-<meta name="theme-color" content="#0f766e">
+<title>Kinerja Terminal Petikemas Banjarmasin</title>
+<meta name="description" content="Dashboard kinerja Terminal Petikemas Banjarmasin 2026: TEUs, waktu sandar, produktivitas, waiting time dan kinerja keuangan.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg">
+<meta name="theme-color" content="#0f766e">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kinerja TPK">
-<style>
-:root{--bg:#f4f6f7;--panel:#fff;--fg:#14212b;--muted:#586875;--line:#dce3e8;--grid:#e8edf0;--c1:#0f766e;--c2:#c2610c;--c3:#4a5fb0;--bad:#b42318;--ok:#15803d;--chip:#e7f1f0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--c2:#fbab4c;--c3:#93a6f0;--bad:#f87171;--ok:#4ade80;--chip:#173431;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--c2:#fbab4c;--c3:#93a6f0;--bad:#f87171;--ok:#4ade80;--chip:#173431;color-scheme:dark}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
-.site{max-width:1120px;margin:auto;display:flex;flex-direction:column;gap:20px}
-h1,h2,h3{margin:0;text-wrap:balance}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.01em}h2{font-size:16px}h3{font-size:14px}
-.sub,.cap{color:var(--muted)}.sub{margin:6px 0 0}.cap{margin:4px 0 12px;font-size:13px}
-.top{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
-.chip{display:inline-block;background:var(--chip);color:var(--c1);font-weight:600;border-radius:999px;padding:3px 10px;font-size:12px;margin-bottom:10px}
-.btn,select,input{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
-.btn{cursor:pointer;font-weight:600}.btn:hover{border-color:var(--c1)}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--c1);font-weight:600;text-decoration:none;background:var(--chip);padding:6px 11px;border-radius:999px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px;text-transform:uppercase;letter-spacing:.03em}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.kpi,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi b{display:block;font-size:23px;line-height:1.15}.kpi span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
-.chart{overflow-x:auto}.chart svg{min-width:520px;width:100%;height:auto;display:block}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:920px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
-th:first-child,td:first-child,th.left,td.left{text-align:left}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
-tr.partial td{background:var(--chip)}tfoot td{font-weight:700;border-top:2px solid var(--line)}
-.bar-row{display:grid;grid-template-columns:minmax(120px,1.4fr) 3fr 86px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grid)}
-.bar{height:12px;background:var(--grid);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c1);border-radius:99px}
-.bar.orange i{background:var(--c2)}.bar.blue i{background:var(--c3)}
-.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
-details summary{cursor:pointer;font-weight:600;color:var(--c1)}footer{color:var(--muted);font-size:12px}
-@media(max-width:640px){.bar-row{grid-template-columns:1fr 70px}.bar-row .bar{grid-column:1/-1;order:3}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="app-style">
+/* Layout: satu kolom lebar 1120px; ringkasan dan angka utama di atas, grafik 2 kolom, tabel, lalu form input untuk editor. */
+:root{--y25:#8796a1;--bg:#f4f6f7;--panel:#ffffff;--fg:#14212b;--muted:#586875;--line:#dce3e8;--grid:#e8edf0;--c1:#0f766e;--onc1:#ffffff;--c2:#c2610c;--c3:#4a5fb0;--bad:#b42318;--ok:#15803d;--chip:#e7f1f0;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-head:'Space Grotesk','Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--y25:#6f808c;--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--onc1:#06201d;--c2:#fbab4c;--c3:#93a6f0;--bad:#f87171;--ok:#4ade80;--chip:#173431;color-scheme:dark}}
+:root[data-theme="dark"]{--y25:#6f808c;--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--onc1:#06201d;--c2:#fbab4c;--c3:#93a6f0;--bad:#f87171;--ok:#4ade80;--chip:#173431;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:14px;line-height:1.5;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.site{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.site *{box-sizing:border-box}
+h1,h2{font-family:var(--font-head);margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,34px);font-weight:600;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-end}
+.sub{margin:4px 0 0;color:var(--muted)}@media(max-width:560px){nav.sub{display:flex;flex-direction:column;align-items:flex-start;gap:6px}nav.sub>span[aria-hidden]{display:none}}
+.stamp{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.take{margin:0;font-size:17px;line-height:1.55;max-width:72ch}
+.take b{font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpis>.card:last-child:nth-child(odd){grid-column:span 2}@media(min-width:640px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:960px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1150px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}.kpis .kv{font-size:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.kl{font-size:12px;color:var(--muted)}
+.kv{font-family:var(--font-head);font-size:28px;font-weight:600;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.kn{font-size:12px;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px}.grid>.wide{grid-column:1/-1}#c-dwt .tip{white-space:pre}.dwt-txt{margin:6px 0 0}
+.cap{margin:2px 0 10px;font-size:12px;color:var(--muted)}
+.ms{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.ms .pie{flex:0 0 240px;min-height:0;margin:0 auto}.ms .tw{flex:1 1 320px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.anh{font-family:var(--font-head);font-size:14px;font-weight:600;margin:22px 0 8px}.abars{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px;max-width:760px}.abars .brow span:first-child{white-space:normal}.bfill.w{background:var(--c2)}.bfill.now{background:var(--muted)}.and{margin-top:14px}.and summary{font-weight:600}#analisis p,#analisis-nov p,#analisis-teus p{max-width:90ch}.bfill.neg{background:var(--muted)}.an{padding-left:20px;margin:14px 0}.an li{margin-bottom:10px;line-height:1.55;max-width:90ch}
+.chart{position:relative;min-height:220px;width:100%}
+.chart svg{display:block;max-width:100%}
+.chart svg text{font-size:11px;fill:var(--muted);font-family:var(--font-body)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:6px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);color:var(--fg);font-size:12px;padding:5px 8px;border-radius:6px;white-space:nowrap;z-index:2}
+.bars{display:flex;flex-direction:column;gap:10px;min-height:220px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:end;font-size:12px}
+.brow small{color:var(--muted);margin-left:6px}
+.brow-v{font-weight:600;font-variant-numeric:tabular-nums}
+.btrack{grid-column:1/-1;height:8px;background:var(--grid);border-radius:4px;overflow:hidden}
+.bfill{height:100%;border-radius:4px;background:var(--c1)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;font-weight:600;color:var(--muted)}
+.n{text-align:right}
+td.note{white-space:normal;min-width:220px;max-width:420px;color:var(--fg);line-height:1.45}
+#analisis-jurnal th,#analisis-jurnal td:first-child{white-space:normal}#analisis-jurnal td:first-child{min-width:150px;line-height:1.4}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn.primary{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:600}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:14px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%}
+.wide{grid-column:1/-1}
+.status{font-size:13px;min-height:20px}
+.status.err{color:var(--bad)}
+details{color:var(--muted)}
+details summary{cursor:pointer;color:var(--fg)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0}
+dt{font-weight:600;color:var(--fg)}
+dd{margin:0}
+.uprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.uprow .cap{margin:0}.prev{margin:10px 0;font-size:14px}.prev b{font-variant-numeric:tabular-nums}
+.wl{display:flex;flex-direction:column;gap:8px}
+.wl details{border:1px solid var(--line);border-radius:8px}
+.wl summary{list-style:none;display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 12px;cursor:pointer;color:var(--fg)}
+.wl summary::-webkit-details-marker{display:none}
+.wl summary:focus-visible{outline:2px solid var(--c3);outline-offset:2px;border-radius:8px}
+.wl details[open] summary{border-bottom:1px solid var(--line)}
+.wl .wbar{height:8px;background:var(--grid);border-radius:4px;overflow:hidden}
+.wl .wbar i{display:block;height:100%;background:var(--c2);border-radius:4px}
+.wl .wv{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-weight:600}
+.wl .wsub{color:var(--muted);font-size:12px;margin-left:6px;font-weight:400}
+.wl .wlist{padding:4px 12px 10px}
+.wl table{font-size:13px}
+#c-top{min-height:0}
+@media (max-width:560px){.wl summary{grid-template-columns:minmax(0,1fr) auto}.wl .wbar{grid-column:1/-1;order:3}}
+.grid>.card:last-child:nth-child(odd){grid-column:1/-1}
+@media (prefers-reduced-motion:no-preference){.bfill{transition:width .3s ease}}
+.ycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 30px;margin:8px 0 6px}.ycol{min-width:0}.ycol h4{font-family:var(--font-head);font-size:13.5px;font-weight:600;margin:0 0 4px;text-wrap:balance}.ycol p{margin:12px 0 0;font-size:13px;line-height:1.55}.dv{position:relative;display:flex;flex-direction:column;gap:9px;margin:10px 0 0}.dvr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:end;font-size:12px}.dvr small{color:var(--muted);margin-left:6px}.dvr.tot{border-top:1px solid var(--line);padding-top:9px}.dvr.tot>span:first-child{font-weight:600}.dvt{grid-column:1/-1;position:relative;height:10px;background:var(--grid);border-radius:4px}.dvt i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--c1)}.dvt i.neg{background:var(--c2)}.dvt b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--fg);opacity:.45}.dvt i.ref{background:var(--y25)}.rkl{max-width:760px}#c-wtd .tip,#c-rk .tip,#c-yoy .tip,#c-fin1 .tip,#c-fin2 .tip,.dv .tip{white-space:pre-line;width:max-content;max-width:min(280px,100%)}.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wv small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.asof{font-size:12px;color:var(--muted);margin:2px 0 10px}.asof .stale{color:var(--c2);font-weight:600}
+.cmap{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:8px;margin:8px 0 14px;align-items:stretch}
+.cm{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cm-h{font-size:12px;font-weight:600;color:var(--muted)}
+.cm-n{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.4}
+.cm-n small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.cm-n b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cm-n.key{border:2px solid var(--c2)}
+#c-wsplit .tip{white-space:normal;width:max-content;max-width:min(300px,100%)}
+.cm-ar{align-self:center;justify-self:center;color:var(--muted);font-size:16px;line-height:1}
+.cm-ar::before{content:"\2192"}
+@media (max-width:820px){.cmap{grid-template-columns:minmax(0,1fr)}.cm-ar::before{content:"\2193"}}
+:root{--w1:#c2610c;--w2:#4a5fb0;--w3:#00897b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--w1:#d27a2a;--w2:#6f84dc;--w3:#22998b}}
+:root[data-theme="dark"]{--w1:#d27a2a;--w2:#6f84dc;--w3:#22998b}
+.fkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:4px 0 14px}.fk{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.fk .kv{font-size:24px}@media(max-width:520px){.fkpis{grid-template-columns:1fr 1fr}.fkpis>.fk:last-child:nth-child(odd){grid-column:1/-1}.fk .kv{font-size:21px}}.fgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 28px}.fgr .anh{margin-top:16px}#keuangan>p{max-width:90ch}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 </head>
 <body>
-<main class="site">
-<header class="top"><div>
-<span class="chip">Data per 7 Desember 2026 · 15.45 WITA · Desember sementara</span>
-<h1>Kinerja Terminal Petikemas Banjarmasin</h1>
-<p class="sub">957 kunjungan kapal Januari–Desember 2026: 468.078 box dan 557.671 TEUs. Desember baru 18 kapal, 9.824 box, 11.680 TEUs.</p>
-</div><button class="btn" id="theme" type="button">Mode gelap/terang</button></header>
+<div class="site" id="site">
+<header class="top">
+  <div>
+    <h1>Kinerja Terminal Petikemas Banjarmasin</h1>
+    <p class="sub">Kunjungan kapal tahun 2026: waktu sandar, produktivitas, penyebab henti, dan kinerja keuangan.</p>
+  </div>
+  <div class="stamp" aria-live="polite"><span class="dot"></span><span id="stamp" data-dyn=""></span></div>
+</header>
+<nav class="sub" style="margin:0"><a href="kapal.html" style="color:var(--c1);font-weight:600">Lihat detail kinerja per kapal →</a><span aria-hidden="true">&nbsp;·</span> <a href="#keuangan" style="color:var(--c1);font-weight:600">Kinerja keuangan ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="#analisis-jurnal" style="color:var(--c1);font-weight:600">Analisis lanjutan tiga jurnal ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="kapal.html?bulan=2026-11#sec-gate" style="color:var(--c1);font-weight:600">Receiving dan delivery November 2026 (detail kapal) →</a><span aria-hidden="true">&nbsp;·</span> <a href="simulasi.html" style="color:var(--c1);font-weight:600">Simulasi jumlah kapal pelayaran →</a></nav>
 
-<nav>
-<a href="#ringkasan">Ringkasan</a><a href="#grafik">Grafik</a><a href="#pelayaran">Pelayaran</a>
-<a href="#penyebab">Penyebab henti</a><a href="#kapal">Per kapal</a><a href="perbarui.html">Perbarui data</a>
-<a href="https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/kapal.html">Detail kapal lama</a>
-<a href="simulasi.html">Simulasi pelayaran</a>
-</nav>
+<div class="chips" id="chips" data-dyn="" role="group" aria-label="Pilih bulan"></div>
 
-<section class="filters" aria-label="Filter data">
-<label>Bulan<select id="f-month"><option value="0">Semua bulan</option></select></label>
-<label>Pelayaran<select id="f-line"><option value="">Semua pelayaran</option></select></label>
-<label>Cari kapal<input id="f-q" type="search" placeholder="Nama kapal"></label>
+<p class="take" id="take" data-dyn=""></p>
+
+<section class="kpis" id="kpis" data-dyn="" aria-label="Angka utama"></section>
+
+<section class="card" id="desember-sementara">
+  <h2>Update Desember 2026 sementara</h2>
+  <p class="asof">Data terbaru dari Drive Laporankinerjakapal folder desember 2026, file 12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx. Desember masih sementara: 18 kapal pertama, kapal terakhir ICON CORINTUS berangkat 7 Desember 2026 pukul 08.19 WITA. Grafik, filter bulan, KPI, market share, waiting time, dan penyebab henti di dashboard ini sudah memakai data Desember; teks analisis Januari–November di bawah tetap ditandai sebagai analisis periode itu.</p>
+  <p><b>Desember sementara:</b> <b>18 kapal</b>, <b>9.824 box</b> dan <b>11.680 TEUs</b> (bongkar 5.108 box / 6.160 TEUs, muat 4.716 box / 5.520 TEUs). Rata-rata per kapal: waiting time <b>49,0 jam</b>, waktu sandar (BT) <b>22,3 jam</b>, waktu efektif ET/BT <b>65,9%</b>, BCH <b>28,4</b> dan BSH <b>37,4</b>. Penyebab henti terbesar Desember: Rest 77,5 jam, Waiting Truck 65,0 jam, dan Waiting Container 35,2 jam.</p>
+  <p><b>Januari–Desember sementara:</b> <b>957 kapal</b>, <b>468.078 box</b> dan <b>557.672,5 TEUs</b>, atau <b>94,5%</b> dari RKAP 2026 sebesar 589.966 TEUs. Sisa target <b>32.293,5 TEUs</b>. TEUs Desember sendiri baru 23,1% dari target RKAP Desember 50.510 TEUs karena bulan belum selesai.</p>
+  <p class="cap">Catatan angka: total TEUs Januari–November memakai angka resmi form input (545.992,5 TEUs), sehingga total Januari–Desember 557.672,5 TEUs; penjumlahan TEUs per kapal yang dibulatkan menghasilkan 557.671 TEUs.</p>
 </section>
 
-<section id="ringkasan"><div class="kpis" id="kpis"></div>
-<p class="cap" id="filter-note"></p></section>
-
-<section class="grid" id="grafik">
-<div class="card"><h2>Box dan TEUs per bulan</h2><p class="cap">Desember lebih terang karena bulan belum selesai.</p><div class="chart" id="c-vol"></div>
-<div class="legend"><span><i class="dot" style="background:var(--c1)"></i>Box</span><span><i class="dot" style="background:var(--c2)"></i>TEUs</span></div></div>
-<div class="card"><h2>Produktivitas per bulan</h2><p class="cap">BSH dan BCH basis Effective Time.</p><div class="chart" id="c-prod"></div>
-<div class="legend"><span><i class="dot" style="background:var(--c1)"></i>BSH ET</span><span><i class="dot" style="background:var(--c2)"></i>BCH ET</span></div></div>
-<div class="card"><h2>Waktu sandar per bulan</h2><p class="cap">Rata-rata BT, ET, IT, dan Total NOT per kunjungan.</p><div class="chart" id="c-time"></div>
-<div class="legend"><span><i class="dot" style="background:var(--c3)"></i>BT</span><span><i class="dot" style="background:var(--c1)"></i>ET</span><span><i class="dot" style="background:var(--c2)"></i>IT + NOT</span></div></div>
-<div class="card"><h2>Call dan TEUs per call</h2><p class="cap">Jumlah kunjungan dan rata-rata muatan tiap kunjungan.</p><div class="chart" id="c-call"></div>
-<div class="legend"><span><i class="dot" style="background:var(--c3)"></i>Call</span><span><i class="dot" style="background:var(--c2)"></i>TEUs/call ÷ 10</span></div></div>
+<section class="card">
+  <h2>Market share pelayaran</h2>
+  <div class="ms"><div class="chart pie" id="c-pie" data-dyn=""></div>
+  <div class="tw"><table><thead><tr><th>Pelayaran</th><th class="n">Kapal</th><th class="n">TEUs</th><th class="n">Market share</th></tr></thead><tbody id="t-line" data-dyn=""></tbody></table></div></div>
 </section>
 
-<section class="grid" id="pelayaran">
-<div class="card"><h2>Market share pelayaran</h2><p class="cap" id="share-cap">Berdasarkan TEUs pada filter terpilih.</p><div id="share"></div></div>
-<div class="card"><h2>Waiting time sandar per pelayaran</h2><p class="cap">Rata-rata jam dari tiba sampai first line, filter terpilih.</p><div id="waiting"></div></div>
-<div class="card"><h2>5 kapal BSH BT tertinggi</h2><p class="cap">Box per jam selama Berth Time, filter terpilih.</p><div id="top"></div></div>
-<div class="card"><h2>Catatan utama</h2><ul>
-<li><b>Juli</b> tertinggi: 94 kunjungan, 46.411 box, 55.481 TEUs.</li>
-<li><b>April</b> BSH tertinggi 42,58; <b>Juni</b> BCH tertinggi 33,64.</li>
-<li><b>November</b> BT terpanjang 23,11 jam dan IT 3,14 jam.</li>
-<li><b>Desember sementara</b> 545,8 box/kunjungan, tetapi waiting time rata-rata 49,04 jam dari 18 kapal.</li>
-<li>Penyebab henti Desember terbesar: Rest 77,50 jam, Waiting Truck 65,02 jam, Waiting Container 35,18 jam.</li>
-<li>Januari–November final: 939 kunjungan, 458.254 box, 545.991 TEUs.</li>
-</ul></div>
+<section class="grid">
+  <div class="card"><h2>TEUs per bulan</h2><p class="cap">Ribuan TEUs, bongkar dan muat. Garis putus-putus adalah target RKAP per bulan.</p><div class="chart" id="c-box" data-dyn=""></div></div>
+  <div class="card"><h2>Produktivitas per bulan</h2><p class="cap">Rata-rata box per jam kerja sandar (BWT), per kapal.</p><div class="chart" id="c-prod" data-dyn=""></div></div>
+  <div class="card"><h2>Call kapal per bulan</h2><p class="cap">Jumlah kunjungan kapal (call). Garis putus-putus adalah rata-rata per bulan Januari–November 2025.</p><div class="chart" id="c-call" data-dyn=""></div></div>
+  <div class="card"><h2>TEUs per call</h2><p class="cap">Rata-rata TEUs bongkar dan muat per kunjungan kapal (call).</p><div class="chart" id="c-tpc" data-dyn=""></div></div>
+  <div class="card wide"><h2>Dwelling time per bulan</h2><p class="cap">Rata-rata hari peti kemas di lapangan, dari rata-rata bongkar dan muat seperti di form input. Garis putus-putus adalah rata-rata Januari–November 2025.</p><div class="chart" id="c-dwt" data-dyn=""></div><p class="cap dwt-txt" id="dwt-txt" data-dyn=""></p></div>
 </section>
 
-<section class="card" id="penyebab"><h2>Penyebab henti terbesar</h2>
-<p class="cap" id="cause-cap">Total jam NOT dan Idle Time pada bulan terpilih; semua bulan bila filter semua.</p><div id="causes"></div></section>
+<section class="card" id="analisis-teus">
+  <h2>Analisis: mengapa TEUs naik dibanding 2025</h2>
+  <p><b>Ringkasnya:</b> Januari–November 2026 terminal melayani <b>545.992,5 TEUs</b>, naik <b>5,2%</b> (+26.909 TEUs) dari 519.083,75 TEUs pada periode yang sama tahun 2025. Kenaikan ini <b>bukan karena kapal bertambah</b>: jumlah kunjungan justru turun 6,1% (1.000 menjadi 939), sedangkan setiap kunjungan membawa muatan rata-rata 12,0% lebih banyak, terutama karena kapalnya lebih panjang. Dua pertiga tambahan TEUs (65%) berupa kontainer Empty yang dimuat keluar. November sendiri naik 3,2% (49.979 menjadi 51.586 TEUs), lebih rendah dari rata-rata tahun ini karena antrean kapal dan CC 02 rusak.</p>
 
-<section class="card"><h2>Ringkasan per bulan</h2>
-<p class="cap">BG bongkar, ML muat, BT Berth Time, ET Effective Time, IT Idle Time, NT Total NOT. Rata-rata total tertimbang kunjungan.</p>
-<div class="tw"><table id="tbl"><thead><tr><th>Bulan</th><th>Kapal</th><th>Box</th><th>TEUs</th><th>BG</th><th>ML</th><th>BT</th><th>ET</th><th>IT</th><th>NT</th><th>ET/BT %</th><th>BSH</th><th>BCH</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+  <h3 class="anh">TEUs naik di 9 dari 11 bulan</h3>
+  <p class="cap">Ribuan TEUs per bulan. Angka di atas batang adalah perubahan dibanding 2025.</p>
+  <div class="chart" id="c-yoy" data-dyn=""></div>
 
-<section class="card" id="kapal"><h2>Kunjungan kapal</h2>
-<p class="cap" id="visit-cap"></p>
-<div class="tw"><table id="visits"><thead><tr><th class="left">Kapal</th><th class="left">Pelayaran</th><th>First line</th><th>Box</th><th>TEUs</th><th>BT</th><th>ET</th><th>IT</th><th>NOT</th><th>BSH ET</th><th>BCH ET</th><th>Waiting</th></tr></thead><tbody></tbody></table></div></section>
+  <h3 class="anh">Tiga penyebab utama</h3>
+  <div class="legend"><span><i style="background:var(--c1)"></i>menambah TEUs</span><span><i style="background:var(--c2)"></i>mengurangi TEUs</span></div>
+  <div class="ycols">
+    <div class="ycol">
+      <h4>1. Muatan per kunjungan naik, bukan kapal lebih banyak</h4>
+      <div class="dv" id="c-y1" data-dyn=""></div>
+      <p>Kunjungan berkurang 61 kali, tetapi setiap kunjungan membawa 62 TEUs lebih banyak, sehingga total TEUs tetap naik. Laporan kinerja per kapal 2025 menunjukkan penyebab utamanya kapal yang lebih panjang. Panjang rata-rata kapal naik dari 103,9 m menjadi 107,0 m, dan porsi kapal 105 m ke atas naik dari 43% menjadi 62% kunjungan (431 menjadi 569). Tambahan terbanyak dari Tanto (71 menjadi 123 kunjungan kapal 105 m ke atas), SPIL (95 menjadi 143) dan Panurjwan (0 menjadi 36). Pergantian ke kapal yang lebih panjang menjelaskan sekitar 60% kenaikan muatan per kunjungan. Sisanya karena kapal panjang terisi lebih penuh: kapal 115 m ke atas naik dari 723 menjadi 792 TEUs per kunjungan, sedangkan kapal di bawah 105 m tidak bertambah. Contoh Panurjwan, yang kini memakai ICON GALATIA V (LOA 119 m, rata-rata 1.031 TEUs per kunjungan) dan INTAN DAYA 17 (LOA 98 m, 696 TEUs). Muatan per kunjungannya naik dari 568 menjadi 791 TEUs walaupun kunjungannya turun dari 108 menjadi 93.</p>
+    </div>
+    <div class="ycol">
+      <h4>2. Dua pelayaran menyumbang 90% kenaikan</h4>
+      <div class="dv" id="c-y2" data-dyn=""></div>
+      <p>Panurjwan dan SPIL bersama menambah 24.127 TEUs. Tanto ikut naik 6,1%. Indo Container dan Caraka turun karena kunjungannya berkurang.</p>
+    </div>
+    <div class="ycol">
+      <h4>3. Barang masuk naik, barang keluar turun</h4>
+      <div class="dv" id="c-y3" data-dyn=""></div>
+      <p>Bongkar kontainer Full naik 5,2% (+13.459 TEUs), artinya barang yang masuk ke Banjarmasin bertambah. Muat Full justru turun 5,5% (−4.171 TEUs), terutama di Meratus (−37%). Kontainer yang masuk harus keluar lagi, dan karena muatan keluar berkurang, lebih banyak yang keluar kosong. Itu sebabnya muat Empty naik 9,5% (+17.422 TEUs), hampir sama dengan tambahan bongkar Full ditambah berkurangnya muat Full. Kini 74% TEUs yang dimuat adalah kontainer Empty, naik dari 71%.</p>
+    </div>
+  </div>
 
-<footer>Sumber: ringkasan bulanan dan data per kapal Laporan Kinerja Kapal. Dashboard lama Claude diadopsi untuk market share, waiting time, penyebab henti, kunjungan per kapal, dan halaman perbarui data; angka Desember diperbarui dari rekap 18 kapal.</footer>
-</main>
+  <h3 class="anh">Angka utama</h3>
+  <p class="cap">TEUs, ukuran dan jenis kontainer dari form input 2025 dan 2026 (sheet ARUS). Kunjungan kapal dari Laporan Produksi per Pelayaran 2025 dan 2026.</p>
+  <div class="tw"><table><thead><tr><th>Januari–November</th><th class="n">2025</th><th class="n">2026</th><th class="n">Perubahan</th></tr></thead><tbody>
+    <tr><td><b>TEUs</b></td><td class="n">519.083,75</td><td class="n">545.992,5</td><td class="n"><b>+5,2%</b></td></tr>
+    <tr><td>November saja (TEUs)</td><td class="n">49.979</td><td class="n">51.586</td><td class="n">+3,2%</td></tr>
+    <tr><td>Kontainer 20 feet (box)</td><td class="n">355.776</td><td class="n">370.517</td><td class="n">+4,1%</td></tr>
+    <tr><td>Kontainer 40 feet (box)</td><td class="n">81.653</td><td class="n">87.737</td><td class="n">+7,5%</td></tr>
+    <tr><td>Kontainer Full (TEUs)</td><td class="n">335.389</td><td class="n">344.676,75</td><td class="n">+2,8%</td></tr>
+    <tr><td>Kontainer Empty (TEUs)</td><td class="n">183.694,75</td><td class="n">201.315,75</td><td class="n">+9,6%</td></tr>
+    <tr><td>&nbsp;&nbsp;Bongkar Full</td><td class="n">259.410</td><td class="n">272.868,75</td><td class="n">+5,2%</td></tr>
+    <tr><td>&nbsp;&nbsp;Bongkar Empty</td><td class="n">711</td><td class="n">910</td><td class="n">+28,0%</td></tr>
+    <tr><td>&nbsp;&nbsp;Muat Full</td><td class="n">75.979</td><td class="n">71.808</td><td class="n">−5,5%</td></tr>
+    <tr><td>&nbsp;&nbsp;Muat Empty</td><td class="n">182.983,75</td><td class="n">200.405,75</td><td class="n">+9,5%</td></tr>
+    <tr><td>Kunjungan kapal</td><td class="n">1.000</td><td class="n">939</td><td class="n">−6,1%</td></tr>
+    <tr><td>TEUs per kunjungan</td><td class="n">519</td><td class="n">581</td><td class="n">+12,0%</td></tr>
+    <tr><td>Rata-rata LOA kapal</td><td class="n">103,9 m</td><td class="n">107,0 m</td><td class="n">+3,0%</td></tr>
+    <tr><td>Kunjungan kapal 105 m ke atas</td><td class="n">431 (43%)</td><td class="n">569 (62%)</td><td class="n">+32%</td></tr>
+  </tbody></table></div>
+
+  <h3 class="anh">Per pelayaran</h3>
+  <p class="cap">Januari–November, dari Laporan Produksi per Pelayaran 2025 dan 2026. Beberapa kunjungan di laporan itu tercatat di pelayaran yang berbeda dengan tabel market share di atas, sehingga TEUs SPIL, Meratus dan Indo Container berbeda sampai sekitar 1.100 TEUs. Totalnya sama.</p>
+  <div class="tw"><table><thead><tr><th>Pelayaran</th><th class="n">TEUs 2025</th><th class="n">TEUs 2026</th><th class="n">Perubahan</th><th class="n">Andil</th><th class="n">Kunjungan</th><th class="n">TEUs per kunjungan</th></tr></thead><tbody>
+    <tr><td>Panurjwan</td><td class="n">61.325</td><td class="n">73.606</td><td class="n">+20,0%</td><td class="n">46%</td><td class="n">108 → 93</td><td class="n">568 → 791</td></tr>
+    <tr><td>SPIL</td><td class="n">136.519</td><td class="n">148.365</td><td class="n">+8,7%</td><td class="n">44%</td><td class="n">256 → 254</td><td class="n">533 → 584</td></tr>
+    <tr><td>Tanto</td><td class="n">74.732</td><td class="n">79.292</td><td class="n">+6,1%</td><td class="n">17%</td><td class="n">125 → 125</td><td class="n">598 → 634</td></tr>
+    <tr><td>Meratus</td><td class="n">113.133</td><td class="n">116.408</td><td class="n">+2,9%</td><td class="n">12%</td><td class="n">205 → 196</td><td class="n">552 → 594</td></tr>
+    <tr><td>Temas</td><td class="n">58.289</td><td class="n">57.954</td><td class="n">−0,6%</td><td class="n">−1%</td><td class="n">103 → 93</td><td class="n">566 → 623</td></tr>
+    <tr><td>Caraka</td><td class="n">29.991</td><td class="n">27.839</td><td class="n">−7,2%</td><td class="n">−8%</td><td class="n">92 → 87</td><td class="n">326 → 320</td></tr>
+    <tr><td>Indo Container</td><td class="n">44.969</td><td class="n">42.519</td><td class="n">−5,4%</td><td class="n">−9%</td><td class="n">108 → 89</td><td class="n">416 → 478</td></tr>
+  </tbody></table></div>
+
+  <p><b>Yang bukan penyebab:</b> jumlah kapal (turun 6,1%) dan lonjakan sesaat. Sembilan dari sebelas bulan naik: Januari–Juni +4,6% dan Juli–November +5,8%. Maret turun 9% dan April naik 37% hanya karena libur Idul Fitri jatuh di bulan berbeda (2025: Idul Fitri 31 Maret, libur dan cuti bersama sebagian besar di awal April; 2026: 20 Maret); kalau digabung, Maret–April naik 10%.</p>
+
+  <h3 class="anh">Yang perlu diperhatikan manajemen</h3>
+  <ol class="an">
+    <li><b>Pendapatan.</b> Dua pertiga tambahan TEUs adalah kontainer Empty. Kalau tarif kontainer Empty lebih rendah, kenaikan pendapatan akan di bawah 5%.</li>
+    <li><b>Dermaga.</b> Jam sandar naik 10,0% (16.533 menjadi 18.185 jam), jauh lebih cepat daripada kenaikan box (4,8%). Selisihnya karena bongkar muat per box 5% lebih lama, terutama sejak Juni dan paling berat di November, bukan karena ukuran kapal. Ini menambah tekanan pada dermaga yang praktis hanya muat 3 kapal, seperti dijelaskan di analisis waiting time.</li>
+    <li><b>Komersial.</b> Muat Full turun 5,5%, terutama Meratus (−37%). Perlu dicari tahu apakah muatan keluar pindah ke pelayaran atau pelabuhan lain.</li>
+  </ol>
+</section>
+
+<section class="card" id="analisis-rkap">
+  <h2>Analisis: TEUs dibanding RKAP 2026</h2>
+  <p><b>Ringkasnya:</b> Sampai November terminal melayani <b>545.992,5 TEUs</b>, atau <b>101,2% dari RKAP</b> Januari–November (539.456 TEUs), lebih 6.537 TEUs. November sendiri 51.586 TEUs, 98,2% dari RKAP bulan itu (52.555 TEUs), sehingga kelebihan dibanding RKAP berkurang 969 TEUs dari posisi akhir Oktober. Kelebihan ini <b>bukan karena box lebih banyak</b>: jumlah box justru 0,8% di bawah RKAP (458.254 dari 461.958 box). Penyebabnya kontainer 40 feet jauh melampaui rencana, terutama kontainer 40 feet Empty yang dimuat keluar. Kartu Capaian target TEUs di atas membandingkan dengan RKAP setahun penuh (589.966 TEUs), jadi angkanya baru mendekati 100% di akhir Desember.</p>
+
+  <h3 class="anh">Kumulatif di atas RKAP sejak Juli</h3>
+  <p class="cap">Capaian TEUs setiap bulan terhadap RKAP bulan itu. Garis menunjukkan capaian kumulatif sejak Januari.</p>
+  <div class="chart" id="c-rk" data-dyn=""></div>
+  <p>Bulan yang di bawah RKAP punya penyebab yang jelas. Maret hanya 89% karena Idul Fitri jatuh 20 Maret, sedangkan target April dibuat paling rendah (38.183 TEUs) seperti pola 2025 ketika penurunan Lebaran terjadi di April. Akibatnya April 130%, dan bila digabung Maret–April 107%. Mei–Juni 95% karena libur Idul Adha dan kekurangan crane di Juni membuat antrean panjang. Sebagian kapal antrean Juni baru selesai di Juli, sehingga Juli 109%. Sejak Juli jumlah crane kembali normal dan Juli–Oktober mencapai 104,5%. November turun ke 98% karena CC 02 rusak dan antrean panjang, sehingga Juli–November 103,2%.</p>
+
+  <h3 class="anh">Mengapa TEUs di atas RKAP</h3>
+  <p class="cap">Selisih dengan RKAP Januari–November, dalam TEUs. RKAP per ukuran dan jenis kontainer dari RKAP 2026 per bulan.</p>
+  <div class="legend"><span><i style="background:var(--c1)"></i>menambah TEUs</span><span><i style="background:var(--c2)"></i>mengurangi TEUs</span></div>
+  <div class="ycols">
+    <div class="ycol">
+      <h4>1. Kontainer 40 feet jauh di atas rencana</h4>
+      <div class="dv" id="c-r1" data-dyn=""></div>
+      <p>Jumlah box hanya 99,2% dari RKAP. Tetapi kontainer 40 feet mencapai 19,1% dari seluruh box, sedangkan RKAP menghitung 16,8%. Satu box 40 feet dihitung 2 TEUs, sehingga tambahan 10.239 box 40 feet lebih dari menutup kekurangan 13.943 box 20 feet.</p>
+    </div>
+    <div class="ycol">
+      <h4>2. Muat Empty di atas rencana, muat Full di bawah</h4>
+      <div class="dv" id="c-r2" data-dyn=""></div>
+      <p>Sumber terbesar adalah muat Empty 40 feet, 134% dari RKAP (+17.419 TEUs). RKAP memperkirakan muat Empty 40 feet turun 14% dari 2025, kenyataannya naik 16%, karena kontainer 40 feet yang masuk berisi barang kembali keluar dalam keadaan Empty. Sebaliknya muat Full hanya 90% dari RKAP: RKAP memperkirakan naik 5%, kenyataannya turun 5,5%, terutama di Meratus.</p>
+    </div>
+  </div>
+  <p><b>Mengapa November di bawah RKAP.</b> Box November hanya 96% dari RKAP bulan itu (43.138 dari 45.006 box) karena CC 02 rusak dan antrean panjang. Kontainer 40 feet tetap 112% dari RKAP (8.448 dari 7.549 box) dan muat Empty sesuai RKAP (100%), tetapi kontainer 20 feet hanya 93% dan muat Full 92%. Karena porsi 40 feet tetap tinggi, TEUs November masih 98,2% walaupun box hanya 96%.</p>
+
+  <h3 class="anh">Peluang mencapai target setahun</h3>
+  <div class="dv rkl" id="c-r3" data-dyn=""></div>
+  <p id="rk-out" data-dyn=""></p>
+
+  <h3 class="anh">Yang perlu diperhatikan manajemen</h3>
+  <ol class="an">
+    <li><b>Jaga laju di Desember.</b> Laju sekarang cukup, tetapi cadangannya kurang dari satu minggu operasi, jadi gangguan beberapa hari saja di Desember bisa membuat target setahun meleset. Pastikan CC 02 kembali beroperasi dan jangan jadwalkan perawatan crane besar sampai akhir tahun.</li>
+    <li><b>Muat Full di bawah RKAP (90%).</b> Perlu tindak lanjut komersial dengan pelayaran, terutama Meratus, untuk mengetahui apakah muatan keluar pindah ke pelayaran atau pelabuhan lain.</li>
+    <li><b>Untuk RKAP 2027.</b> Susun target bulanan mengikuti tanggal hari raya; Idul Fitri 2027 juga jatuh di bulan Maret. Hitung juga porsi kontainer 40 feet dan muat Empty sesuai tren 2026, karena keduanya yang membuat TEUs tahun ini berbeda dari rencana.</li>
+  </ol>
+</section>
+
+
+<section class="card" id="keuangan">
+  <h2>Kinerja keuangan</h2>
+  <p class="asof">Sumber: Performance Review TPK Banjarmasin periode Desember 2025 dan Oktober 2026. M = miliar rupiah. Laba usaha = pendapatan usaha dikurangi beban usaha.</p>
+  <p class="cap">Januari–Oktober 2026, dibanding RKAP dan periode yang sama tahun 2025.</p>
+  <div class="fkpis">
+    <div class="fk"><div class="kl">Pendapatan usaha</div><div class="kv">Rp 321,0 M</div><div class="kn">98,2%&nbsp;RKAP · +2,1%&nbsp;dari&nbsp;2025</div></div>
+    <div class="fk"><div class="kl">Beban usaha</div><div class="kv">Rp 284,9 M</div><div class="kn">88,2%&nbsp;RKAP · +1,6%&nbsp;dari&nbsp;2025</div></div>
+    <div class="fk"><div class="kl">Laba usaha</div><div class="kv">Rp 36,1 M</div><div class="kn">RKAP&nbsp;Rp&nbsp;3,8&nbsp;M · 2025&nbsp;Rp&nbsp;34,0&nbsp;M</div></div>
+    <div class="fk"><div class="kl">Operating ratio</div><div class="kv">88,8%</div><div class="kn">RKAP&nbsp;98,8% · 2025&nbsp;89,2%</div></div>
+    <div class="fk"><div class="kl">Margin laba usaha</div><div class="kv">11,2%</div><div class="kn">RKAP&nbsp;1,2% · 2025&nbsp;10,8%</div></div>
+  </div>
+  <p><b>Ringkasnya:</b> Januari–Oktober 2026 pendapatan usaha Rp 321,0 miliar dan beban usaha Rp 284,9 miliar, sehingga laba usaha Rp 36,1 miliar. Operating ratio 88,8%, artinya setiap Rp 100 pendapatan dipakai Rp 88,8 untuk beban, dan margin laba usaha 11,2%. Laba usaha 9,5 kali RKAP, tetapi <b>bukan karena pendapatan</b>: pendapatan justru 1,8% di bawah RKAP. Hampir seluruh selisih berasal dari beban yang jauh di bawah anggaran, terutama penyusutan. Dibanding 2025 kinerja sedikit membaik: Januari–September pendapatan naik 5,9%, sejalan dengan TEUs (+5,5%), sedangkan beban naik 5,1%.</p>
+  <div class="tw"><table><thead><tr><th></th><th class="n">Jan–Okt 2025</th><th class="n">Jan–Okt 2026</th><th class="n">RKAP Jan–Okt 2026</th><th class="n">2025 setahun</th><th class="n">RKAP 2025</th><th class="n">RKAP 2026</th></tr></thead><tbody>
+    <tr><td>Pendapatan usaha (M)</td><td class="n">314,3</td><td class="n">321,0</td><td class="n">326,9</td><td class="n">381,2</td><td class="n">370,0</td><td class="n">396,1</td></tr>
+    <tr><td>Beban usaha (M)</td><td class="n">280,3</td><td class="n">284,9</td><td class="n">323,1</td><td class="n">346,9</td><td class="n">355,1</td><td class="n">391,5</td></tr>
+    <tr><td>Laba usaha (M)</td><td class="n">34,0</td><td class="n">36,1</td><td class="n">3,8</td><td class="n">34,3</td><td class="n">14,8</td><td class="n">4,6</td></tr>
+    <tr><td>Operating ratio</td><td class="n">89,2%</td><td class="n">88,8%</td><td class="n">98,8%</td><td class="n">91,0%</td><td class="n">96,0%</td><td class="n">98,8%</td></tr>
+    <tr><td>Margin laba usaha</td><td class="n">10,8%</td><td class="n">11,2%</td><td class="n">1,2%</td><td class="n">9,0%</td><td class="n">4,0%</td><td class="n">1,2%</td></tr>
+    <tr><td>TEUs</td><td class="n">469.106</td><td class="n">494.405</td><td class="n">486.901</td><td class="n">569.596</td><td class="n">552.904</td><td class="n">589.966</td></tr>
+    <tr><td>Pendapatan per TEUs (ribu rupiah)</td><td class="n">670</td><td class="n">649</td><td class="n">671</td><td class="n">669</td><td class="n">669</td><td class="n">671</td></tr>
+    <tr><td>Beban per TEUs (ribu rupiah)</td><td class="n">598</td><td class="n">576</td><td class="n">663</td><td class="n">609</td><td class="n">642</td><td class="n">664</td></tr>
+  </tbody></table></div>
+  <p class="cap">Laporan Desember 2025 mencatat laba usaha 2025 Rp 33,05 miliar. Tabel ini memakai pendapatan dikurangi beban (Rp 34,3 miliar), sama dengan laba per TEUs dan kurva S di laporan yang sama.</p>
+
+  <div class="fgr">
+    <div><h3 class="anh">Pendapatan dan beban per bulan, 2026</h3><p class="cap">Miliar rupiah. Angka di atas batang adalah laba usaha bulan itu.</p><div class="chart" id="c-fin1" data-dyn=""></div></div>
+    <div><h3 class="anh">Operating ratio kumulatif</h3><p class="cap">Beban usaha dibagi pendapatan usaha sejak Januari. Makin rendah makin baik; 100% berarti impas.</p><div class="chart" id="c-fin2" data-dyn=""></div></div>
+  </div>
+  <p>Oktober menyimpang dari pola bulan sebelumnya. Pendapatan Oktober hanya Rp 24,5 miliar, 70% dari RKAP bulan itu, padahal TEUs Oktober naik 4,2% dari Oktober 2025. Laporan menyebut penyebabnya peralihan nota pendapatan. Sampai September pendapatan masih 101,5% RKAP, dan pendapatan per TEUs Januari–September Rp 673 ribu, hampir sama dengan 2025 (Rp 671 ribu). Kalau Oktober mengikuti angka per TEUs itu, pendapatannya sekitar Rp 36,2 miliar, jadi Oktober sekitar Rp 11,6 miliar di bawah pola. Karena itu pendapatan Januari–Oktober hanya naik 2,1%, jauh di bawah kenaikan TEUs 5,4%.</p>
+  <p>Operating ratio per bulan naik turun (2026: 80–98%), antara lain karena tagihan beban tidak selalu tercatat di bulan pekerjaannya. Pada 2025 operating ratio kumulatif naik dari 89,2% di Oktober menjadi 91,0% di Desember, karena laba November–Desember hampir nol. Bila pola akhir tahun itu terulang, angka setahun 2026 akan lebih tinggi dari 88,8%.</p>
+
+  <h3 class="anh">Mengapa laba usaha jauh di atas RKAP</h3>
+  <p class="cap">Selisih dengan RKAP Januari–Oktober 2026, miliar rupiah. Pos beban yang di bawah anggaran menambah laba.</p>
+  <div class="legend"><span><i style="background:var(--c1)"></i>menambah laba</span><span><i style="background:var(--c2)"></i>mengurangi laba</span></div>
+  <div class="dv rkl" id="c-fin3" data-dyn=""></div>
+  <p>RKAP 2026 hanya menargetkan laba usaha Rp 4,6 miliar setahun, dengan operating ratio 98,8%, terutama karena menganggarkan beban penyusutan dan amortisasi Rp 37,2 miliar sampai Oktober. Realisasinya Rp 7,4 miliar; menurut laporan, perhitungan penyusutan yang direncanakan dalam anggaran belum terealisasi. Selisih Rp 29,8 miliar ini menjelaskan 92% kelebihan laba. Tanpa selisih itu laba usaha sekitar Rp 6,3 miliar, 1,7 kali RKAP. Beban pegawai Rp 8,0 miliar di bawah anggaran karena jumlah pegawai di bawah asumsi RKAP (189 orang, RKAP 196).</p>
+  <p>Sebagian beban terlihat rendah hanya karena tagihannya belum masuk. Menurut laporan, pemeliharaan alat oleh PT BIMA (Oktober, pekerjaan non KHS Agustus–Oktober, serta HT dan chassis sistem on call Januari–Oktober) dan pemeliharaan instalasi oleh PT LEGI (Januari–Maret dan Juli–Oktober) belum ditagih. Saat tagihan ini masuk, beban naik dan laba turun. Sebaliknya beban sumber daya pihak ketiga, pos terbesar (57% dari beban usaha), melampaui anggaran karena biaya kerja sama aplikasi PTOSPK/TOSNUS dan revenue sharing yang menurut laporan naik 25%.</p>
+
+  <h3 class="anh">Profit margin</h3>
+  <p>Dashboard memakai margin laba usaha, yaitu laba usaha dibagi pendapatan usaha, karena angka ini bisa dibandingkan langsung dengan RKAP dan tahun lalu. Laporan juga mencantumkan net profit margin 12,55% (2025: 6,67%), yang memasukkan pendapatan dan beban di luar usaha: sampai Oktober 2026 pendapatan Rp 327,1 miliar, beban Rp 286,0 miliar, dan laba Rp 41,0 miliar. Pembanding RKAP di laporan (1,16%) dihitung dari laba usaha, jadi lebih tepat dibanding dengan margin laba usaha 11,2%.</p>
+
+  <h3 class="anh">Yang perlu diperhatikan manajemen</h3>
+  <ol class="an">
+    <li><b>Catat beban pemeliharaan setiap bulan walaupun tagihan belum masuk.</b> Tagihan PT BIMA dan PT LEGI yang tertunda membuat laba bulan berjalan terlihat lebih tinggi, lalu turun saat tagihan datang.</li>
+    <li><b>Pastikan nota Oktober terbit.</b> Pendapatan Oktober sekitar Rp 11,6 miliar di bawah pola Januari–September padahal TEUs naik. Periksa apakah nota yang tertunda karena peralihan sistem sudah tercatat di November.</li>
+    <li><b>Untuk RKAP 2027, susun anggaran penyusutan sesuai jadwal aset yang realistis.</b> RKAP 2025 dan 2026 menargetkan operating ratio 96–99%, sedangkan realisasi kedua tahun 89–91%. Target yang terlalu jauh dari kenyataan membuat capaian laba ratusan persen tidak lagi menggambarkan kinerja.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>5 kapal dengan BSH BT tertinggi</h2>
+  <p class="cap">Box per jam sandar, per kunjungan, dengan tanggal first line.</p>
+  <div class="bars" id="c-top" data-dyn=""></div>
+</section>
+
+<section class="card"><h2>Waiting time sandar</h2><p class="cap">Rata-rata waktu dari kapal tiba (Arrive) sampai first line, per kapal, dalam jam dan hari.</p><div class="chart" id="c-waktu" data-dyn=""></div><h3 class="anh" id="wtd-h" data-dyn=""></h3><p class="cap">Rata-rata waiting time kapal dalam hari, menurut tanggal first line.</p><div class="chart" id="c-wtd" data-dyn=""></div></section>
+
+<section class="card" id="analisis">
+  <h2>Analisis: mengapa waiting time sandar tinggi</h2>
+  <p class="asof" data-asof="2026-11-29">Teks analisis ini memakai data sampai 29 November 2026.</p>
+  <p><b>Kesimpulan untuk manajemen.</b> Waiting time naik dari 18,9 jam (Januari–Mei) menjadi 35,6 jam (Juni–November) karena dermaga hampir selalu penuh: dari kenaikan 16,7 jam, 15,9 jam terjadi saat dermaga penuh. Dermaga praktis hanya muat 3 kapal sekaligus, dan setiap kapal kini bersandar 4,8 jam lebih lama. Akibatnya dalam sehari dermaga paling banyak bisa menyelesaikan 2,9 kapal, sama dengan rata-rata kapal yang datang, 2,9 per hari. Dermaga hampir tidak punya waktu longgar: begitu ada hari dengan kapal datang lebih banyak, atau satu kapal bersandar lebih lama, kapal berikutnya langsung antre dan antreannya lama habis. Januari–Mei dermaga masih punya sisa sekitar 1 kapal per hari, sehingga antrean cepat terurai. Akar masalahnya tiga: crane lebih lambat dan lebih sering menunggu truk dan yard, crane per kapal berkurang, dan istirahat lebih panjang; muatan per kapal juga naik 5%. Mengembalikan kinerja ke tingkat Januari–Mei diperkirakan menurunkan waiting time ke sekitar 18–20 jam, setara Januari–Mei. Lebih rendah dari itu butuh langkah lain, karena sekitar 14 jam waktu tunggu per kapal tidak terkait dermaga penuh: kapal bergerak dan sandar, dermaga tutup saat libur, dan menunggu saat dermaga sebenarnya masih ada tempat, yang penyebabnya belum tercatat.</p>
+
+  <h3 class="anh">1. Seberapa besar masalahnya</h3>
+  <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">Target</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th></tr></thead><tbody>
+    <tr><td>Waiting time rata-rata (jam)</td><td class="n">—</td><td class="n">18,9</td><td class="n">35,6</td></tr>
+    <tr><td>Kapal menunggu lebih dari 24 jam</td><td class="n">—</td><td class="n">26%</td><td class="n">56%</td></tr>
+    <tr><td>Kapal menunggu lebih dari 72 jam</td><td class="n">—</td><td class="n">14 kapal</td><td class="n">61 kapal</td></tr>
+    <tr><td>BT (jam)</td><td class="n">17</td><td class="n">16,7</td><td class="n">21,5</td></tr>
+    <tr><td>ET (jam)</td><td class="n">11</td><td class="n">11,5</td><td class="n">14,6</td></tr>
+    <tr><td>IT (jam)</td><td class="n">1</td><td class="n">1,1</td><td class="n">2,1</td></tr>
+    <tr><td>NOT (jam)</td><td class="n">4</td><td class="n">4,1</td><td class="n">4,7</td></tr>
+    <tr><td>BSH BT</td><td class="n">28</td><td class="n">30,8</td><td class="n">25,2</td></tr>
+    <tr><td>Kapal yang memenuhi target BT</td><td class="n">—</td><td class="n">56%</td><td class="n">26%</td></tr>
+  </tbody></table></div>
+  <p>Januari–Mei terminal bekerja sesuai target dan waiting time 19 jam. Sejak Juni semua indikator keluar dari target. Tambahan menunggu sejak Juni setara sekitar 8.700 jam kapal. Jadi targetnya sudah tepat dan pernah tercapai; yang perlu diputuskan adalah cara kembali ke sana.</p>
+
+  <h3 class="anh">2. Mengapa kapal antre: dermaga hampir selalu penuh</h3>
+  <div class="tw"><table><thead><tr><th>Hitungan kapasitas</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th></tr></thead><tbody>
+    <tr><td>Kapal tiba per hari</td><td class="n">2,7</td><td class="n">2,9</td></tr>
+    <tr><td>BT per kapal ditambah jeda pergantian sekitar 3 jam</td><td class="n">19,7 jam</td><td class="n">24,5 jam</td></tr>
+    <tr><td>Kapasitas dermaga, 3 kapal bersamaan (kapal per hari)</td><td class="n">3,7</td><td class="n">2,9</td></tr>
+    <tr><td>Pemakaian kapasitas</td><td class="n">75%</td><td class="n">98%</td></tr>
+    <tr><td>Waktu dermaga terisi 3 kapal</td><td class="n">32%</td><td class="n">62%</td></tr>
+  </tbody></table></div>
+  <p>Dermaga praktis hanya bisa disandari 3 kapal bersamaan (lebih dari 3 kapal hanya sekitar 1% waktu), jadi setiap jam tambahan di dermaga langsung mengurangi kapasitas. Pada pemakaian 98% tidak ada cadangan: antrean libur Idul Fitri terurai dalam 5 hari saat pemakaian 75%, sedangkan antrean Idul Adha butuh sebulan. Pemakaian yang aman sekitar 80–85%, dan itu berarti BT 17–18 jam.</p>
+
+  <h3 class="anh">3. Tidak semua waktu tunggu karena dermaga penuh</h3>
+  <p class="cap">Setiap jam menunggu dibagi menurut keadaan dermaga saat itu. Rata-rata jam per kapal, menurut bulan sandar. Arahkan kursor ke batang untuk rinciannya.</p>
+  <div class="chart" id="c-wsplit" data-dyn=""></div>
+  <p id="wsplit-txt" data-dyn=""></p>
+  <p>Bagian <b>dermaga ada tempat atau tutup</b> adalah jam ketika dermaga berisi kurang dari 3 kapal, tetapi kapal belum juga sandar. Sebagian adalah libur hari raya ketika dermaga tutup. Bagian ini paling besar di Juni dan November, dua bulan ketika crane berkurang, jadi sebagian kemungkinan karena tambatan ketiga tidak punya crane. Penyebab lain yang mungkin: pergantian kapal yang lama (lihat analisis November poin 4), pasang surut alur, jadwal pandu dan tunda, atau kapal, muatan dan dokumen yang belum siap. Laporan sekarang tidak mencatat alasan ini, jadi belum bisa dipastikan mana yang terbesar.</p>
+
+  <h3 class="anh">4. Akar penyebab: dari mana tambahan 4,8 jam BT</h3>
+  <p class="cap">Peta sebab-akibat, Januari–Mei dibanding Juni–November. Dibaca dari akar penyebab sampai akibat bagi kapal.</p>
+  <div class="cmap" role="list">
+    <div class="cm" role="listitem"><div class="cm-h">Akar penyebab</div>
+      <div class="cm-n">Crane siap berkurang<small>breakdown dan perawatan; Juni 68% kapal dilayani 1 crane, November CC 02 rusak</small></div>
+      <div class="cm-n">Yard dan gate bentrok dengan bongkar muat<small>clash receiving dan delivery di blok yang sama; YOR 46% → 51%</small></div>
+      <div class="cm-n">Crane berhenti saat jam istirahat<small>tidak ada operator pengganti</small></div>
+      <div class="cm-n">Muatan per kapal naik<small>475 → 498 box</small></div>
+    </div>
+    <div class="cm-ar" aria-hidden="true"></div>
+    <div class="cm" role="listitem"><div class="cm-h">Yang terjadi saat bongkar muat</div>
+      <div class="cm-n">Crane per kapal <b>1,55 → 1,43</b></div>
+      <div class="cm-n">Kecepatan crane (BCH ET) <b>32,1 → 29,1</b></div>
+      <div class="cm-n">Menunggu truk dan kontainer <b>0,59 → 1,49 jam</b><small>per kapal</small></div>
+      <div class="cm-n">Istirahat <b>1,3 → 2,2 jam</b><small>per kapal</small></div>
+    </div>
+    <div class="cm-ar" aria-hidden="true"></div>
+    <div class="cm" role="listitem"><div class="cm-h">Akibat di dermaga</div>
+      <div class="cm-n">BT <b>16,7 → 21,5 jam</b></div>
+      <div class="cm-n">Pemakaian kapasitas dermaga <b>75% → 98%</b></div>
+      <div class="cm-n">Dermaga terisi 3 kapal <b>32% → 62%</b><small>dari seluruh waktu</small></div>
+    </div>
+    <div class="cm-ar" aria-hidden="true"></div>
+    <div class="cm" role="listitem"><div class="cm-h">Akibat bagi kapal</div>
+      <div class="cm-n">Menunggu saat dermaga penuh <b>5,6 → 21,5 jam</b></div>
+      <div class="cm-n key">Waiting time <b>18,9 → 35,6 jam</b></div>
+    </div>
+  </div>
+  <p><b>Lingkaran yang memperburuk.</b> Ada dua. Pertama, BT yang lebih lama membuat dermaga lebih sering melayani 3 kapal bersamaan, sehingga crane, truk dan alat yard terbagi lebih tipis, crane per kapal turun dan crane lebih lambat, lalu BT makin lama. Kedua, kapal yang lebih lama sandar melewati lebih banyak jam istirahat; sekitar separuh kenaikan istirahat terjadi karena hal ini, jadi istirahat adalah sebab sekaligus akibat. Karena pemakaian dermaga mendekati 100%, antrean naik jauh lebih cepat daripada BT: BT naik 29%, tetapi waktu menunggu saat dermaga penuh naik 3,8 kali.</p>
+  <p><b>Faktor dari luar</b> ikut menentukan kapan antrean muncul: kapal datang bergelombang (misalnya 21 kapal dalam 5 hari, 31 Oktober–4 November) dan dermaga tutup saat hari raya.</p>
+  <p><b>Yang belum bisa dipastikan dari data:</b> mengapa crane lebih lambat saat bekerja. Jam menunggu truk yang tercatat sudah dikeluarkan dari ET, jadi turunnya BCH ET kemungkinan berasal dari tunggu-tunggu singkat yang tidak dicatat, yard yang lebih penuh (YOR naik), atau keterampilan operator dan kondisi alat. Perlu dicek di lapangan sebelum memilih tindakan.</p>
+  <p class="cap">Pembagian tambahan BT 4,8 jam. Jumlah keenam bagian sama dengan tambahannya. Bagian ET dibagi menurut perubahan box per kapal, kecepatan crane, dan crane per kapal.</p>
+  <div class="abars">
+    <div class="brow"><span>Crane lebih lambat <small>BCH ET 32,1 → 29,1</small></span><span class="brow-v">+1,4 jam</span><div class="btrack"><div class="bfill" style="width:100%"></div></div></div>
+    <div class="brow"><span>Crane per kapal lebih sedikit <small>1,55 → 1,43</small></span><span class="brow-v">+1,1 jam</span><div class="btrack"><div class="bfill" style="width:79%"></div></div></div>
+    <div class="brow"><span>Menunggu truk dan kontainer <small>0,59 → 1,49 jam per kapal</small></span><span class="brow-v">+0,9 jam</span><div class="btrack"><div class="bfill" style="width:64%"></div></div></div>
+    <div class="brow"><span>Muatan per kapal naik 5% <small>475 → 498 box</small></span><span class="brow-v">+0,6 jam</span><div class="btrack"><div class="bfill" style="width:43%"></div></div></div>
+    <div class="brow"><span>Istirahat lebih panjang <small>1,3 → 2,2 jam, dikurangi jeda ibadah Ramadan</small></span><span class="brow-v">+0,6 jam</span><div class="btrack"><div class="bfill" style="width:43%"></div></div></div>
+    <div class="brow"><span>Lainnya <small>breakdown, buka-tutup palka, listrik padam</small></span><span class="brow-v">+0,2 jam</span><div class="btrack"><div class="bfill" style="width:14%"></div></div></div>
+  </div>
+  <p>Dua pertiga kenaikan ada di waktu kerja efektif (ET), bukan di jam henti. Penyebabnya berganti dari bulan ke bulan:</p>
+  <div class="tw"><table><thead><tr><th>Fase</th><th class="n">Waiting time</th><th class="n">Crane per kapal</th><th class="n">BCH ET</th><th class="n">Menunggu truk</th><th>Yang terjadi</th></tr></thead><tbody>
+    <tr><td>Jan–Mei</td><td class="n">18,9</td><td class="n">1,55</td><td class="n">32,1</td><td class="n">0,6</td><td class="note">Normal, sesuai target.</td></tr>
+    <tr><td>Juni</td><td class="n">51,4</td><td class="n">1,15</td><td class="n">33,6</td><td class="n">1,0</td><td class="note">Kekurangan crane. 68% kapal dilayani 1 crane, termasuk 63% kapal 400 box ke atas. Antrean Idul Adha tidak terurai.</td></tr>
+    <tr><td>Jul–Okt</td><td class="n">26,4</td><td class="n">1,50</td><td class="n">28,5</td><td class="n">1,4</td><td class="note">Crane kembali, tetapi 11% lebih lambat dan menunggu truk dua kali lipat.</td></tr>
+    <tr><td>November</td><td class="n">59,9</td><td class="n">1,38</td><td class="n">27,4</td><td class="n">2,2</td><td class="note">Keduanya sekaligus: CC 02 breakdown sehingga Berth 1 hanya 1 crane, dan crane lambat.</td></tr>
+  </tbody></table></div>
+  <p><b>Kepadatan memperburuk dirinya sendiri.</b> Kapal yang sandar saat dermaga berisi paling banyak 2 kapal dilayani 44 box per jam (BSH ET). Saat dermaga hampir selalu berisi 3 kapal hanya 35 box per jam, dan menunggu truk naik dari 0,5 menjadi 1,3 jam. Ini tanda bahwa crane, truk dan alat yard terbagi terlalu tipis saat 3 kapal dilayani bersamaan. Pola ini muncul di kedua periode. Sebagian selisihnya juga karena saat dermaga penuh crane memang dibagi ke lebih banyak kapal.</p>
+
+  <h3 class="anh">5. Pilihan keputusan dan perkiraan waiting time Jun–Nov</h3>
+  <p class="cap">Perkiraan kasar dari simulasi antrean 3 tambatan dengan jam tiba kapal yang sebenarnya, Juni–November. Sekitar 13 jam waktu tunggu per kapal yang tidak terkait dermaga penuh dianggap tetap. Hasilnya peka terhadap lama jeda pergantian kapal: dengan jeda 2,5–3,5 jam, perkiraan baris kedua berkisar 15–22 jam.</p>
+  <div class="abars">
+    <div class="brow"><span>Keadaan sekarang</span><span class="brow-v">35,6 jam</span><div class="btrack"><div class="bfill now" style="width:100%"></div></div></div>
+    <div class="brow"><span>Kinerja kembali seperti Jan–Mei <small>empat tindakan di bawah sekaligus, BT turun 3,9 jam</small></span><span class="brow-v">18–20 jam</span><div class="btrack"><div class="bfill w" style="width:53%"></div></div></div>
+    <div class="brow"><span>Truk dan yard: crane kembali 32 box per jam, menunggu truk normal <small>operasi lapangan, BT turun 2,0 jam</small></span><span class="brow-v">22–24 jam</span><div class="btrack"><div class="bfill w" style="width:65%"></div></div></div>
+    <div class="brow"><span>Crane per kapal kembali ke 1,55 <small>perbaikan CC 02 dan ketersediaan crane, BT turun 1,1 jam</small></span><span class="brow-v">27–29 jam</span><div class="btrack"><div class="bfill w" style="width:79%"></div></div></div>
+    <div class="brow"><span>Pergantian kapal 1 jam lebih cepat <small>koordinasi pandu, agen dan dokumen</small></span><span class="brow-v">27–29 jam</span><div class="btrack"><div class="bfill w" style="width:79%"></div></div></div>
+    <div class="brow"><span>Istirahat dengan operator pengganti, kembali ke 1,3 jam per kapal <small>pola kerja, BT turun 0,8 jam</small></span><span class="brow-v">28–30 jam</span><div class="btrack"><div class="bfill w" style="width:81%"></div></div></div>
+    <div class="brow"><span>Siapkan masa sesudah hari raya <small>crane lengkap, kedatangan bertahap, kapal kecil dulu; waiting time Juni turun hampir separuh</small></span><span class="brow-v">30–31 jam</span><div class="btrack"><div class="bfill w" style="width:86%"></div></div></div>
+  </div>
+
+  <h3 class="anh">6. Rekomendasi</h3>
+  <ol class="an">
+    <li><b>Jaga jumlah crane yang bekerja.</b> Percepat perbaikan CC 02: rencana sandar 12 November mencatat CC 02 masih breakdown sampai 20 November. Selama itu Berth 1 hanya dilayani 1 crane, jadi pakai Berth 1 untuk kapal kecil. Cegah juga terulangnya Juni. Dua bulan terburuk (Juni dan November) sama-sama terjadi saat crane berkurang. Ukuran berhasil: crane per kapal 1,55 dan hampir tidak ada kapal 400 box ke atas yang dilayani 1 crane (Januari–April 0–2%).</li>
+    <li><b>Pulihkan kecepatan crane lewat truk dan yard.</b> Ini pengungkit operasional terbesar (BT turun 2,0 jam). Atur jumlah truk per crane saat 3 kapal dilayani, dan pisahkan receiving dan delivery dari jalur bongkar muat. Ukuran berhasil: BCH ET 32 dan menunggu truk/kontainer 0,6 jam per kapal.</li>
+    <li><b>Istirahat dengan operator pengganti.</b> Istirahat kini 2,2 jam per kapal, salah satu dari dua jam henti terbesar bersama menunggu truk. Agar crane tetap bekerja saat jam istirahat dibutuhkan operator pengganti; tanpa itu, menggeser jam istirahat hanya memindahkan jam berhentinya dan tidak memperpendek sandar. Sebagian kenaikan istirahat juga akibat sandar yang lebih lama, jadi ikut turun bila BT turun. Ukuran berhasil: 1,3 jam per kapal.</li>
+    <li><b>Percepat pergantian kapal.</b> Kapal berikutnya, pandu dan dokumen siap sebelum kapal di dermaga selesai. Sejak Juni ada 38 kejadian paling banyak 2 berth terisi selama 8 jam atau lebih padahal sedikitnya 2 kapal siap sandar, total 501 jam. Catat sebab setiap kejadian.</li>
+    <li><b>Catat alasan setiap kapal yang belum sandar padahal dermaga ada tempat.</b> Sekitar 11 jam waktu tunggu per kapal terjadi saat dermaga berisi kurang dari 3 kapal, dan penyebabnya tidak tercatat. Tambahkan kolom alasan tunda sandar di laporan kinerja, misalnya pasang surut, pandu atau tunda, dokumen, kapal atau muatan belum siap, crane tidak tersedia, atau dermaga tutup. Tanpa itu, bagian waiting time ini tidak bisa diperbaiki dengan tepat.</li>
+    <li><b>Tetapkan aturan urutan sandar.</b> Rata-rata hampir tidak berubah, tetapi kapal yang menunggu lebih dari 72 jam bisa turun dari 61 menjadi sekitar 20 kapal jika urutan tiba dipatuhi. Sekarang kapal kecil paling dirugikan: kapal sampai 300 box menunggu 45,5 jam, kapal di atas 600 box 30,6 jam. Catat alasan setiap kapal yang didahulukan, misalnya jadwal tetap pelayaran, panjang atau draft kapal, atau kesiapan muatan, agar terlihat mana yang memang perlu.</li>
+    <li><b>Siapkan masa sesudah Idul Fitri dan Idul Adha.</b> Liburnya sendiri bukan masalah utama. Yang menentukan adalah seberapa cepat antrean habis sesudah dermaga buka. Sesudah Idul Fitri dermaga tutup 64 jam, tetapi crane lengkap dan BT 13,9 jam, sehingga 12 kapal yang antre habis dalam 5 hari. Sesudah Idul Adha dermaga tutup lebih singkat (44 jam), tetapi 74% kapal hanya dilayani 1 crane dan BT 22,7 jam, sehingga antrean bertahan sebulan. Tiga langkah tanpa bekerja di hari libur:
+      <br>• Selesaikan perawatan dan perbaikan crane sebelum libur, dan jangan jadwalkan perawatan dalam 4 minggu sesudahnya. Langkah ini saja diperkirakan menurunkan waiting time Juni sekitar sepertiga (dari 51,4 ke sekitar 33–34 jam), lebih besar daripada tetap bekerja saat libur.
+      <br>• Beri tahu pelayaran tanggal tutup jauh hari, dan sepakati kedatangan bertahap sesudah dermaga buka, sekitar 1 kapal tiap 8 jam, agar kapal tidak menumpuk di area labuh.
+      <br>• Selama 1–2 minggu sesudah libur, dahulukan kapal kecil agar jumlah kapal yang antre cepat turun. Siapkan juga truk dan yard sebelum dermaga buka: sesudah Idul Adha menunggu truk 1,0 jam per kapal, hampir dua kali sesudah Idul Fitri (0,6 jam).
+      <br>Ketiga langkah bersama diperkirakan menurunkan waiting time Juni hampir separuh, ke sekitar 27–29 jam.</li>
+  </ol>
+
+  <h3 class="anh">7. Risiko jika tidak ada perubahan</h3>
+  <p>Tambahan volume 5% tanpa perbaikan menaikkan waiting time ke sekitar 53–57 jam. Tambahan 10% membuat kebutuhan melebihi kapasitas, sehingga antrean tidak pernah terurai. Dengan keempat perbaikan kinerja, volume 10% lebih tinggi masih bisa dilayani dengan waiting time sekitar 23–24 jam.</p>
+
+  <h3 class="anh">8. Yang dipantau setiap minggu</h3>
+  <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">Batas</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th></tr></thead><tbody>
+    <tr><td>BT rata-rata (jam)</td><td class="n">paling tinggi 19</td><td class="n">16,7</td><td class="n">21,5</td></tr>
+    <tr><td>Antrean saat kapal tiba (kapal)</td><td class="n">di bawah 4</td><td class="n">1,7</td><td class="n">3,8</td></tr>
+    <tr><td>Crane per kapal</td><td class="n">paling rendah 1,5</td><td class="n">1,55</td><td class="n">1,43</td></tr>
+    <tr><td>BCH ET</td><td class="n">paling rendah 32</td><td class="n">32,1</td><td class="n">29,1</td></tr>
+    <tr><td>Menunggu truk/kontainer per kapal (jam)</td><td class="n">paling tinggi 0,6</td><td class="n">0,6</td><td class="n">1,5</td></tr>
+    <tr><td>Istirahat per kapal (jam)</td><td class="n">paling tinggi 1,3</td><td class="n">1,3</td><td class="n">2,2</td></tr>
+  </tbody></table></div>
+  <p>Rata-rata, minggu dengan BT di atas 19 jam mencatat waiting time 36 jam, dan minggu dengan BT sampai 19 jam 18 jam. Hubungan ini tidak berlaku di setiap minggu, karena jumlah kapal yang datang juga menentukan: ada minggu dengan BT di atas 19 jam tetapi waiting time hanya 8 jam. Kapal yang tiba saat antrean 4 kapal atau lebih menunggu rata-rata 49 jam, dibanding 19 jam bila antrean lebih pendek.</p>
+
+</section>
+
+<section class="card" id="analisis-nov">
+  <h2>Analisis November: mengapa waiting time tertinggi tahun ini</h2>
+  <p class="asof" data-asof="2026-11-29">Teks analisis ini memakai data kapal sampai 29 November 2026 dan data yard sampai 30 November 2026.</p>
+  <p><b>Ringkasnya:</b> 85 kapal yang dilayani 30 Oktober–29 November menunggu rata-rata 59,9 jam. Sebanyak 47 kapal menunggu lebih dari 48 jam, 32 kapal lebih dari 72 jam, dan 19 kapal lebih dari 96 jam. Antrean belum terurai: kapal yang sandar 7–14 November menunggu rata-rata 64 jam dan 12 kapal yang sandar 15–19 November 48 jam, tetapi 31 kapal yang sandar 20–29 November kembali menunggu 70 jam, karena 6 kapal yang tiba 14–17 November baru mendapat tempat setelah menunggu rata-rata 124 jam, TELUK BINTUNI yang tiba 19 November menunggu 130 jam, TELUK MAS serta WARIH MAS yang tiba 20 November menunggu 104 dan 111 jam, dan MAGELLAN serta DERYA MAS yang tiba 22 dan 24 November menunggu 129 dan 109 jam. Sekitar 41 jam dari rata-rata 59,9 jam itu terjadi saat dermaga penuh, dan sekitar 16 jam saat dermaga berisi kurang dari 3 kapal. Penyebabnya gabungan empat hal: kapal datang bergelombang saat dermaga sudah penuh, CC 02 breakdown sehingga Berth 1 hanya punya 1 crane, bongkar muat paling lambat tahun ini, dan berth sempat kosong lama di sela kapal. Selain itu urutan sandar tidak mengikuti urutan tiba, sehingga sebagian kapal menunggu jauh lebih lama dari rata-rata.</p>
+
+  <h3 class="anh">1. Kapal datang lebih cepat daripada yang bisa disandarkan</h3>
+  <p>Dalam 5 hari, 31 Oktober–4 November, tiba 21 kapal (4,2 per hari), sedangkan yang bisa sandar hanya 12 kapal. Dermaga hanya bisa disandari 3 kapal bersamaan, dan dengan BT sekarang kapasitasnya sekitar 3 kapal per hari. Antrean menumpuk sampai 11 kapal pada 5 November, dan kapal yang tiba 5 November baru sandar 10 November.</p>
+
+  <h3 class="anh">2. CC 02 breakdown: Berth 1 hanya 1 crane</h3>
+  <div class="tw"><table><thead><tr><th>Berth</th><th class="n">Kapal</th><th class="n">Waiting time (jam)</th><th class="n">BT (jam)</th><th class="n">Crane per kapal</th><th class="n">Box per kapal</th><th class="n">BSH BT</th></tr></thead><tbody>
+    <tr><td>Berth 1</td><td class="n">15</td><td class="n">71,6</td><td class="n">25,6</td><td class="n">1,0</td><td class="n">450</td><td class="n">17,6</td></tr>
+    <tr><td>Berth 2</td><td class="n">1</td><td class="n">22,5</td><td class="n">24,8</td><td class="n">1,9</td><td class="n">936</td><td class="n">39,7</td></tr>
+    <tr><td>Berth 3</td><td class="n">19</td><td class="n">39,4</td><td class="n">22,4</td><td class="n">1,6</td><td class="n">538</td><td class="n">25,3</td></tr>
+    <tr><td>Berth 4</td><td class="n">18</td><td class="n">57,2</td><td class="n">24,3</td><td class="n">1,4</td><td class="n">544</td><td class="n">23,2</td></tr>
+  </tbody></table></div>
+  <p>Tabel ini dan paragraf di bawahnya memakai rencana sandar sampai 19 November, jadi 31 kapal yang sandar 20–29 November belum dihitung. Berth 2 hanya melayani 1 kapal pada 31 Oktober; LCT EMPAT SAUDARA 03 (3 box) tidak dihitung. Rencana sandar 12 November mencatat CC 02 masih breakdown sampai 20 November. Selama CC 02 tidak beroperasi, crane yang bekerja tinggal empat untuk tiga kapal: Berth 1 hanya dilayani QC 01, sedangkan QC 04 dipakai bergantian oleh Berth 3 dan Berth 4.</p>
+  <p>Akibatnya kapal di atas 450 box butuh 31,3 jam di Berth 1, dibanding 25,2 jam di Berth 3 dan 4, padahal muatannya lebih sedikit (562 dan 622 box). Contoh terbaru MERATUS PARIAMAN (688 box, 45,6 jam, 15–17 November) dan ARMADA SENADA (686 box, 33,4 jam, 18–20 November), keduanya dengan 1 crane. Kapal sampai 350 box hampir sama lamanya di berth mana pun (16–17 jam).</p>
+
+  <h3 class="anh">3. Bongkar muat paling lambat tahun ini</h3>
+  <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">Target</th><th class="n">Jan–Mei</th><th class="n">November</th></tr></thead><tbody>
+    <tr><td>BT (jam)</td><td class="n">17</td><td class="n">16,7</td><td class="n">23,1</td></tr>
+    <tr><td>ET (jam)</td><td class="n">11</td><td class="n">11,5</td><td class="n">15,5</td></tr>
+    <tr><td>IT (jam)</td><td class="n">1</td><td class="n">1,1</td><td class="n">3,1</td></tr>
+    <tr><td>NOT (jam)</td><td class="n">4</td><td class="n">4,1</td><td class="n">4,5</td></tr>
+    <tr><td>BCH ET</td><td class="n">—</td><td class="n">32,1</td><td class="n">27,4</td></tr>
+    <tr><td>Menunggu truk/kontainer per kapal (jam)</td><td class="n">—</td><td class="n">0,6</td><td class="n">2,2</td></tr>
+    <tr><td>Istirahat per kapal (jam)</td><td class="n">—</td><td class="n">1,3</td><td class="n">2,7</td></tr>
+    <tr><td>Kapal dilayani 1 crane</td><td class="n">—</td><td class="n">25%</td><td class="n">35%</td></tr>
+    <tr><td>Kapal yang memenuhi target BT</td><td class="n">—</td><td class="n">56%</td><td class="n">20%</td></tr>
+  </tbody></table></div>
+  <p>Produktivitas kapal 22,5 box per jam sandar (BSH BT, tanpa LCT EMPAT SAUDARA 03) adalah yang terendah tahun ini. Kecepatan crane 27,4 box per jam, jauh di bawah Januari–Mei. Menunggu truk dan kontainer naik lebih dari tiga kali lipat, dan istirahat dua kali lipat. Kapal 15–29 November bersandar lama: MERATUS PARIAMAN 45,6 jam, PULAU HOKI 38,0 jam, TANTO LANGGENG 37,1 jam, PULAU LAYANG 36,3 jam dan MERATUS KARIMATA 34,7 jam.</p>
+  <p><b>Yard tidak penuh secara keseluruhan.</b> Form input mencatat YOR November 45%, lebih rendah dari rata-rata Juni–Oktober (52%). Laporan yard harian juga menunjukkan YOR paling rendah, 40–45%, pada 3–7 November ketika antrean memuncak. Saat waiting time naik lagi pada 20–25 November, YOR harian 54–59%, sedikit di bawah 16–19 November (56–62%). YOR harian tertinggi hanya 66% pada 26 November, lalu 60–63% pada 27–30 November. Jadi antrean kapal November tidak berasal dari yard yang penuh.</p>
+  <p><b>Yang menonjol adalah penumpukan yang tidak merata.</b> Pada 16–30 November blok 3C rata-rata 82% (sampai 95%) dan 3B 80% (sampai 92%), sedangkan CY1 hanya 42% dan blok 3G 10%. Di blok sepadat itu alat yard harus lebih sering memindahkan kontainer lain sebelum mengambil kontainer yang dicari, sehingga truk menunggu lebih lama. Jadi naiknya menunggu truk dan kontainer lebih mungkin berasal dari blok yang padat dan pembagian truk daripada kapasitas yard. Kedua laporan juga menunjukkan pencatatan yard berpindah dari sistem lama ke sistem baru pada 3–15 November. Kalau peralihan ini ikut mengubah cara kerja perencanaan yard dan pengaturan truk, ini bisa ikut menjelaskan naiknya menunggu truk. Untuk memastikannya, perlu dicek dari blok mana kontainer kapal yang lama menunggu truk, dan apa yang berubah selama peralihan sistem.</p>
+
+  <h3 class="anh">4. Berth kosong di sela kapal padahal antrean panjang</h3>
+  <p>Sampai 19 November, dari 49 pergantian kapal, berth kosong rata-rata 3,3 jam, total 161 jam. Tiga pergantian memakan 8 jam atau lebih saat 9–11 kapal sedang menunggu: di Berth 4 sebelum LUMOSO SELAMAT (10,6 jam) dan sebelum ICON PERDANA (10,6 jam), dan di Berth 3 sebelum INTAN DAYA 17 (8,9 jam).</p>
+
+  <h3 class="anh">5. Urutan sandar tidak mengikuti urutan tiba</h3>
+  <p class="cap">Enam kapal dengan waiting time terlama sampai 19 November, dari rencana sandar. Kapal sesudahnya dibahas di bawah tabel.</p>
+  <div class="tw"><table><thead><tr><th>Kapal</th><th>Berth</th><th>Tiba</th><th>Sandar</th><th class="n">Waiting time (jam)</th><th class="n">Didahului kapal yang tiba belakangan</th></tr></thead><tbody>
+    <tr><td>INTAN DAYA</td><td>1</td><td>5 Nov 00.00</td><td>10 Nov 17.20</td><td class="n">137,3</td><td class="n">7</td></tr>
+    <tr><td>MAGELLAN</td><td>1</td><td>7 Nov 17.00</td><td>12 Nov 16.47</td><td class="n">119,8</td><td class="n">6</td></tr>
+    <tr><td>DERYA MAS</td><td>3</td><td>1 Nov 06.00</td><td>5 Nov 21.53</td><td class="n">111,9</td><td class="n">7</td></tr>
+    <tr><td>MERATUS PANGKALPINANG</td><td>3</td><td>5 Nov 12.00</td><td>10 Nov 02.40</td><td class="n">110,7</td><td class="n">5</td></tr>
+    <tr><td>MERATUS SANGATTA</td><td>1</td><td>31 Okt 19.00</td><td>5 Nov 07.36</td><td class="n">108,6</td><td class="n">8</td></tr>
+    <tr><td>ICON PERDANA</td><td>4</td><td>1 Nov 02.30</td><td>5 Nov 12.50</td><td class="n">106,3</td><td class="n">8</td></tr>
+  </tbody></table></div>
+  <p>Sebanyak 65% kapal didahului kapal yang tiba belakangan, dan 27 kapal didahului 3 kapal atau lebih. Contoh terbaru: KANAL MAS sandar 4 jam setelah tiba pada 21 November, sedangkan INTAN DAYA yang tiba 14 November baru sandar 21 November setelah menunggu 171,9 jam dan didahului 13 kapal yang tiba belakangan. MERATUS SABANG yang tiba 15 November menunggu 116,8 jam dan didahului 7 kapal, dan LINTAS BRANTAS yang tiba 17 November baru sandar 23 November setelah menunggu 143,6 jam dan didahului 8 kapal. TELUK BINTUNI yang tiba 19 November baru sandar 24 November setelah menunggu 129,9 jam dan didahului 9 kapal. TELUK MAS dan WARIH MAS yang tiba 20 November baru sandar 25 November setelah menunggu 104,4 dan 111,0 jam, didahului 7 dan 9 kapal. MAGELLAN, yang kembali tiba 22 November, baru sandar 27 November setelah menunggu 128,8 jam dan didahului 7 kapal, dan DERYA MAS, yang kembali tiba 24 November, baru sandar 28 November setelah menunggu 109,0 jam dan didahului 5 kapal. Kapal kecil paling lama menunggu: 13 kapal sampai 300 box menunggu rata-rata 93,8 jam, kapal yang lebih besar sekitar 54 jam. Satu-satunya alasan yang tercatat adalah "prioritas BI" untuk EDEN MAS.</p>
+  <p>Urutan sandar tidak menambah kapasitas dermaga, jadi bukan penyebab utama tingginya rata-rata. Tetapi mendahulukan kapal besar cenderung menaikkan rata-rata, karena kapal kecil yang bisa selesai cepat ikut tertahan lama. Alasan yang sah, misalnya jadwal tetap pelayaran, panjang atau draft kapal, atau kesiapan muatan, tidak tercatat, jadi belum bisa dinilai mana yang memang perlu. Kapal kecil di November hanya 12, jadi selisih ini perlu dipantau beberapa bulan sebelum disimpulkan.</p>
+
+  <h3 class="anh">Yang perlu diputuskan</h3>
+  <ol class="an">
+    <li><b>Percepat perbaikan CC 02.</b> Selama CC 02 breakdown, Berth 1 hanya punya 1 crane, dan kapal di atas 450 box di sana butuh sekitar 6 jam lebih lama. Dengan dermaga yang hanya muat 3 kapal, setiap jam yang dihemat langsung menambah kapasitas.</li>
+    <li><b>Selama CC 02 belum pulih, pakai Berth 1 untuk kapal kecil</b> dan arahkan kapal di atas 450 box ke Berth 3 dan 4. Sampai 19 November, 9 kapal besar memakai Berth 1 sementara 4 kapal kecil memakai Berth 3 dan 4. Menukarnya menghemat sekitar 6 jam sandar per kapal besar.</li>
+    <li><b>Tambah truk per crane dan pisahkan delivery</b> saat 3 kapal dilayani, agar kecepatan crane kembali ke 32 box per jam.</li>
+    <li><b>Istirahat dengan operator pengganti</b> agar crane tetap bekerja saat jam istirahat. Istirahat 2,7 jam per kapal dan menunggu truk 2,2 jam adalah dua jam henti terbesar. Menggeser jam istirahat tanpa operator pengganti tidak memperpendek sandar.</li>
+    <li><b>Periksa tiga jeda berth di atas 8 jam</b> dan siapkan kapal berikutnya, pandu dan dokumen sebelum kapal di dermaga selesai.</li>
+    <li><b>Tetapkan urutan sandar</b> dan catat alasan setiap pengecualian.</li>
+  </ol>
+</section>
+
+<section class="card" id="analisis-jurnal">
+  <h2>Analisis lanjutan: kinerja TPK dibaca dengan tiga kerangka jurnal</h2>
+  <p class="asof" data-asof="2026-11-29">Teks analisis ini memakai data kapal sampai 29 November 2026, termasuk laporan per kapal yang mencatat jam kerja setiap crane (879 dari 939 kunjungan).</p>
+  <p class="cap">Kerangkanya diambil dari tiga jurnal. Kim dkk. (2026) memisahkan sebab komersial dan operasional turunnya produktivitas dermaga. Partene dkk. (2026) membaca produktivitas dengan beberapa indikator sekaligus, membagi hambatan menjadi internal, eksternal dan luar biasa, dan menemukan ambang kepadatan. Febricardo dkk. (2025) membandingkan BOR, GCR dan VOR dua dermaga JICT. Sumber lengkap ada di akhir bagian ini.</p>
+  <p><b>Ringkasnya.</b> Turunnya kinerja sejak Juni adalah masalah operasional yang bisa dikendalikan terminal, bukan akibat perubahan muatan atau pelanggan. Muatan per kunjungan justru naik 5%, yang seharusnya menaikkan produktivitas dermaga sekitar 3%. Kenyataannya BSH BT turun 18%, dan turun di ketujuh pelayaran. Dari turunnya produktivitas dermaga, 43% berasal dari crane yang berhenti di tengah jam kerjanya, 29% dari jam crane per jam sandar yang berkurang, dan 28% dari crane yang lebih lambat saat bekerja. Hampir seluruh tambahan jam henti (97%) adalah hambatan internal, terutama menunggu truk dan kontainer serta istirahat. Antrean melonjak begitu rata-rata kapal di dermaga dalam seminggu melewati sekitar 2,4 kapal (BOR mingguan sekitar 45%); sejak Juni ini terjadi di 21 dari 26 minggu. Dengan muatan, jumlah crane dan panjang kapal yang sama, kapal Juni–November seharusnya bersandar 17,4 jam, tetapi kenyataannya 21,5 jam.</p>
+
+  <h3 class="anh">1. Komersial atau operasional?</h3>
+  <p>Kim dkk. meneliti terminal besar di Asia Timur yang produktivitas dermaganya turun 24%. Penyebab utamanya komersial: muatan per kunjungan mengecil (71% dari penurunan), sedangkan crane yang melambat hanya 8%. Kapal bermuatan kecil memang cenderung punya produktivitas dermaga rendah, karena crane yang dikerahkan lebih sedikit dan waktu tetap seperti sandar, lashing dan buka palka dibagi ke lebih sedikit box. Di TPK keadaannya terbalik.</p>
+  <div class="tw"><table><thead><tr><th>Ukuran</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">Perubahan</th></tr></thead><tbody>
+    <tr><td>Muatan per kunjungan (box)</td><td class="n">475</td><td class="n">498</td><td class="n">+5%</td></tr>
+    <tr><td>BSH BT yang diharapkan dari kenaikan muatan</td><td class="n">30,8</td><td class="n">sekitar 31,6</td><td class="n">sekitar +3%</td></tr>
+    <tr><td>BSH BT sebenarnya</td><td class="n">30,8</td><td class="n">25,2</td><td class="n">−18%</td></tr>
+  </tbody></table></div>
+  <p>Di Januari–Mei, kapal dengan muatan 10% lebih besar rata-rata punya BSH BT sekitar 5% lebih tinggi. Kenaikan muatan 5% seharusnya menaikkan BSH BT sekitar 3%, tetapi yang terjadi justru turun 18%. Setelah efek muatan dikeluarkan, penurunan operasionalnya sekitar 20%. Bauran pelayaran juga bukan penyebab. Dari turunnya BSH BT 5,6 box per jam, 5,7 terjadi di dalam masing-masing pelayaran, sedangkan bergesernya porsi kunjungan antar-pelayaran malah menambah 0,2. Ketujuh pelayaran sama-sama turun, dari 9% (Indo Container Lines) sampai 25% (Tanto Intim Line). Jadi BSH BT yang turun di TPK memang menandakan kinerja operasional yang menurun, dan bisa diperbaiki dari sisi terminal.</p>
+
+  <h3 class="anh">2. Dari mana turunnya produktivitas dermaga</h3>
+  <p>Mengikuti cara Kim dkk., produktivitas dermaga (box per jam sandar) dipecah menjadi tiga faktor yang dikalikan: kecepatan crane saat benar-benar bekerja, porsi jam kerja crane yang tidak terhenti, dan jam crane yang dikerahkan per jam sandar. Karena berupa perkalian, andil ketiganya bisa dipisahkan tepat.</p>
+  <div class="tw"><table><thead><tr><th>Faktor</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">Perubahan</th><th class="n">Andil</th></tr></thead><tbody>
+    <tr><td>Kecepatan crane saat bekerja (box per jam efektif crane)</td><td class="n">23,2</td><td class="n">22,0</td><td class="n">−5,5%</td><td class="n">28%</td></tr>
+    <tr><td>Porsi jam kerja crane yang tidak terhenti</td><td class="n">80,5%</td><td class="n">73,9%</td><td class="n">−8,2%</td><td class="n">43%</td></tr>
+    <tr><td>Jam crane per jam sandar</td><td class="n">1,53</td><td class="n">1,44</td><td class="n">−5,7%</td><td class="n">29%</td></tr>
+    <tr><td><b>Produktivitas dermaga (box per jam sandar)</b></td><td class="n">28,5</td><td class="n">23,3</td><td class="n">−18,2%</td><td class="n">100%</td></tr>
+  </tbody></table></div>
+  <p class="cap">Dihitung dari jam kerja setiap crane di laporan per kapal, berupa total box dibagi total jam. Cara hitungnya berbeda dengan BCH ET dan BSH BT di laporan kinerja, jadi nilainya tidak sama. Arah dan besar penurunannya tetap sejalan: produktivitas dermaga turun 18% di kedua sumber.</p>
+  <p>Faktor terbesar adalah crane yang berhenti di tengah jam kerjanya: menunggu truk dan kontainer, istirahat, buka-tutup palka. Penyebab utamanya pun berganti dari bulan ke bulan. Juni: jam crane per jam sandar paling rendah (1,15) karena crane kurang. Agustus–September: kecepatan crane saat bekerja paling rendah (19,6–19,7 box per jam). November: porsi kerja yang tidak terhenti paling rendah (68%), dan jam crane per jam sandar turun lagi ke 1,37 karena CC 02 rusak. Jadi satu tindakan saja tidak cukup; ketiga faktor perlu dijaga bersamaan.</p>
+
+  <h3 class="anh">3. Indikator mana yang paling peka</h3>
+  <p>Partene dkk. menyarankan produktivitas dibaca dengan beberapa indikator sekaligus, karena kepekaan tiap indikator terhadap hambatan berbeda. Di TPK, makin lebar waktu yang dihitung, makin besar penurunannya.</p>
+  <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">November</th></tr></thead><tbody>
+    <tr><td>BCH ET: crane saat bekerja</td><td class="n">32,1</td><td class="n">29,1 (−9%)</td><td class="n">27,4 (−15%)</td></tr>
+    <tr><td>BCH BWT: crane selama jam kerja kapal</td><td class="n">23,5</td><td class="n">20,7 (−12%)</td><td class="n">18,3 (−22%)</td></tr>
+    <tr><td>BSH ET: kapal saat bongkar muat berjalan</td><td class="n">41,2</td><td class="n">34,7 (−16%)</td><td class="n">32,9 (−20%)</td></tr>
+    <tr><td>BSH BWT: kapal selama jam kerja</td><td class="n">35,1</td><td class="n">28,0 (−20%)</td><td class="n">24,6 (−30%)</td></tr>
+    <tr><td>BSH BT: kapal selama sandar</td><td class="n">30,8</td><td class="n">25,2 (−18%)</td><td class="n">22,5 (−27%)</td></tr>
+  </tbody></table></div>
+  <p>Kecepatan crane saat bekerja hanya turun 9%, tetapi produktivitas kapal selama jam kerja turun 20%, dan 30% di November. Artinya sebagian besar kehilangan terjadi di sela-sela kerja crane, bukan karena crane bergerak lebih lambat. Karena itu laporan bulanan sebaiknya menampilkan ketiga lapisan ini berdampingan (BCH ET, BSH BWT dan BSH BT), supaya terlihat di lapisan mana kinerja hilang.</p>
+
+  <h3 class="anh">4. Hambatan internal, eksternal dan luar biasa</h3>
+  <p>Partene dkk. membagi hambatan menjadi tiga. Internal terminal (DC-I): alat, tenaga kerja, perencanaan, truk dan yard. Eksternal (DC-II): kapal, agen, pandu dan cuaca. Luar biasa (DC-III): kejadian langka seperti listrik padam dari luar atau kecelakaan. Pembagian di bawah mengikuti kode hambatan TPK sendiri, yang sudah membedakan internal (I) dan eksternal (E).</p>
+  <div class="tw"><table><thead><tr><th>Jam henti per kunjungan</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">November</th></tr></thead><tbody>
+    <tr><td><b>Internal (DC-I)</b></td><td class="n">4,7</td><td class="n">7,0</td><td class="n">9,8</td></tr>
+    <tr><td>&nbsp;&nbsp;Menunggu truk dan kontainer</td><td class="n">1,1</td><td class="n">2,8</td><td class="n">4,4</td></tr>
+    <tr><td>&nbsp;&nbsp;Istirahat</td><td class="n">2,0</td><td class="n">2,7</td><td class="n">3,7</td></tr>
+    <tr><td>&nbsp;&nbsp;Lashing internal</td><td class="n">1,0</td><td class="n">1,0</td><td class="n">0,9</td></tr>
+    <tr><td>&nbsp;&nbsp;Alat rusak, sistem dan lainnya</td><td class="n">0,6</td><td class="n">0,6</td><td class="n">0,8</td></tr>
+    <tr><td><b>Eksternal (DC-II)</b>: pandu dan tunda, palka, stabilitas kapal, kru dan agen, cuaca</td><td class="n">2,3</td><td class="n">2,3</td><td class="n">1,9</td></tr>
+    <tr><td><b>Luar biasa (DC-III)</b>: listrik padam dari luar</td><td class="n">0,0</td><td class="n">0,1</td><td class="n">0,4</td></tr>
+    <tr><td><b>Jumlah</b></td><td class="n">7,1</td><td class="n">9,4</td><td class="n">12,1</td></tr>
+  </tbody></table></div>
+  <p class="cap">Jam henti dijumlah per crane: dua crane yang berhenti 1 jam dihitung 2 jam. Karena itu angkanya lebih besar daripada jam kapal di analisis waiting time.</p>
+  <p>Dari tambahan 2,4 jam henti per kunjungan, 97% adalah hambatan internal. Menunggu truk dan kontainer naik 2,5 kali (November 3,9 kali), dan istirahat naik 30% (November 81%). Hambatan dari kapal dan pihak luar tidak bertambah, sehingga porsi hambatan internal naik dari 67% menjadi 74%, dan 81% di November. Jumlah truk yang disiapkan per crane tidak berkurang (5,9 menjadi 6,5 truk), jadi truk menunggu lebih lama karena siklusnya lebih panjang. Kode hambatannya menunjukkan clash di yard dan lalu lintas padat, sejalan dengan blok yang padat di analisis November. Listrik padam dari luar memang kecil, tetapi berulang di November (0,4 jam per kunjungan), jadi perlu dicatat dan dibahas dengan penyedia listrik.</p>
+
+  <h3 class="anh">5. Ambang kepadatan dermaga</h3>
+  <p>Partene dkk. menemukan bahwa hambatan sampai tingkat tertentu masih bisa diredam, tetapi setelah melewati satu ambang kepadatan kinerja memburuk dengan cepat. Pola yang sama terlihat di TPK. Minggu-minggu 2026 dikelompokkan menurut rata-rata jumlah kapal yang sandar sepanjang minggu itu.</p>
+  <p class="cap">Waiting time rata-rata kapal yang sandar di minggu itu.</p>
+  <div class="abars">
+    <div class="brow"><span>Di bawah 2,2 kapal <small>BOR sekitar 33%, 17 minggu</small></span><span class="brow-v">18,5 jam</span><div class="btrack"><div class="bfill" style="width:48%"></div></div></div>
+    <div class="brow"><span>2,2–2,4 kapal <small>BOR sekitar 43%, 8 minggu</small></span><span class="brow-v">21,0 jam</span><div class="btrack"><div class="bfill" style="width:54%"></div></div></div>
+    <div class="brow"><span>2,4–2,6 kapal <small>BOR sekitar 47%, 8 minggu</small></span><span class="brow-v">38,7 jam</span><div class="btrack"><div class="bfill w" style="width:100%"></div></div></div>
+    <div class="brow"><span>2,6 kapal ke atas <small>BOR sekitar 51%, 14 minggu</small></span><span class="brow-v">37,7 jam</span><div class="btrack"><div class="bfill w" style="width:97%"></div></div></div>
+  </div>
+  <p>Sampai sekitar 2,4 kapal (80% dari 3 tambatan, BOR mingguan sekitar 45%), waiting time bertahan di 18–21 jam. Di atasnya waiting time hampir dua kali lipat, sekitar 38 jam. Di Januari–Mei hanya 1 minggu yang melewati ambang ini, sedangkan sejak Juni 21 dari 26 minggu. Kepadatan juga memperlambat bongkar muat. Sejak Juni 82% kapal dikerjakan saat dermaga rata-rata berisi 3 kapal (Januari–Mei 49%). Pada kepadatan itu crane menunggu truk dan kontainer 0,10 jam per jam kerja, dua kali Januari–Mei pada kepadatan yang sama (0,05).</p>
+  <p>Ambang ini bisa dipakai sebagai peringatan dini. Begitu rata-rata kapal di dermaga dalam seminggu mendekati 2,4, atau BOR mingguan mendekati 45%, langkah percepatan perlu dijalankan sebelum antrean terbentuk: tambahan truk, operator pengganti saat istirahat, dan menunda pekerjaan yard yang bentrok dengan bongkar muat.</p>
+
+  <h3 class="anh">6. Perkiraan lama sandar sebelum kapal sandar</h3>
+  <p>Partene dkk. dan Kim dkk. sama-sama memisahkan model yang menjelaskan masa lalu dari model yang hanya memakai data sebelum operasi, agar bisa dipakai untuk perencanaan. Dengan cara yang sama, BT diperkirakan dari data Januari–Mei hanya dengan tiga hal yang sudah diketahui sebelum kapal sandar: jumlah box, jumlah crane dan panjang kapal. Perkiraan ini menjelaskan 59% variasi BT, baik pada data yang dipakai membuat perkiraan maupun pada uji silang. Ketepatannya sebanding dengan model sejenis di Kim dkk. (R² 0,51).</p>
+  <div class="tw"><table><thead><tr><th>Bulan</th><th class="n">BT perkiraan</th><th class="n">BT sebenarnya</th><th class="n">Selisih</th><th class="n">Kapal lebih lama 20% dari perkiraan</th></tr></thead><tbody>
+    <tr><td>Jan–Mei</td><td class="n">16,6</td><td class="n">16,6</td><td class="n">0,0</td><td class="n">13%</td></tr>
+    <tr><td>Juni</td><td class="n">18,6</td><td class="n">22,1</td><td class="n">+3,5</td><td class="n">36%</td></tr>
+    <tr><td>Juli</td><td class="n">17,4</td><td class="n">21,6</td><td class="n">+4,2</td><td class="n">51%</td></tr>
+    <tr><td>Agustus</td><td class="n">16,9</td><td class="n">20,3</td><td class="n">+3,4</td><td class="n">43%</td></tr>
+    <tr><td>September</td><td class="n">16,8</td><td class="n">20,3</td><td class="n">+3,4</td><td class="n">44%</td></tr>
+    <tr><td>Oktober</td><td class="n">17,3</td><td class="n">21,7</td><td class="n">+4,5</td><td class="n">54%</td></tr>
+    <tr><td>November</td><td class="n">17,8</td><td class="n">23,4</td><td class="n">+5,6</td><td class="n">66%</td></tr>
+  </tbody></table></div>
+  <p>Dengan muatan, crane dan kapal yang sama, kapal Juni–November rata-rata bersandar 4,1 jam lebih lama dari semestinya menurut kinerja Januari–Mei, dan selisihnya melebar sampai November. Perkiraan yang sama bisa dihitung untuk setiap kapal sebelum sandar. Kapal yang ternyata 20% lebih lama dari perkiraan langsung terlihat, dan penyebabnya bisa diperiksa hari itu juga.</p>
+
+  <h3 class="anh">7. Crane kedua tidak menggandakan output</h3>
+  <p>Kim dkk. menguji apakah crane yang bekerja di kapal yang sama saling memperlambat, dan menemukan pengaruhnya kecil, paling banyak ±10%. Di TPK pengaruhnya jauh lebih besar. Setelah memperhitungkan muatan, panjang kapal, crane dan bulan, laju setiap crane turun sekitar 23% bila jumlah crane di kapal itu dua kali lipat. Polanya sama di Januari–Mei dan Juni–November.</p>
+  <div class="tw"><table><thead><tr><th>Crane di satu kapal</th><th class="n">Box per jam efektif per crane, Jan–Mei</th><th class="n">Idem, Jun–Nov</th><th class="n">Menunggu truk per jam kerja crane, Jun–Nov</th></tr></thead><tbody>
+    <tr><td>1 crane</td><td class="n">30,4</td><td class="n">27,8</td><td class="n">0,08</td></tr>
+    <tr><td>2 crane</td><td class="n">23,0</td><td class="n">20,7</td><td class="n">0,09</td></tr>
+    <tr><td>3 crane</td><td class="n">18,5</td><td class="n">18,8</td><td class="n">0,20</td></tr>
+  </tbody></table></div>
+  <p>Akibatnya crane kedua hanya menambah output kapal sekitar 55%, bukan 100%. Penyebab yang paling mungkin adalah truk dan alat yard yang dipakai bersama, serta ruang kerja antar-crane yang sempit di kapal yang rata-rata panjangnya 105–106 m. Di Juni–November, saat 3 crane bekerja di satu kapal, tiap crane menunggu truk dua kali lebih lama daripada saat 1–2 crane bekerja. Jadi menambah crane baru efektif bila truk dan urutan bay disiapkan untuk crane itu. Ukuran berhasilnya: box per jam efektif setiap crane, dilihat menurut jumlah crane di kapal.</p>
+
+  <h3 class="anh">8. Pembanding dengan JICT</h3>
+  <p>Febricardo dkk. membandingkan dermaga barat dan utara JICT Tanjung Priok dengan BOR, GCR (box per jam kerja crane) dan VOR (box per jam kapal sandar). Datanya September 2018–Maret 2019, jadi angka JICT di bawah hanya patokan, bukan target.</p>
+  <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">TPK Jan–Mei</th><th class="n">TPK Jun–Nov</th><th class="n">JICT barat</th><th class="n">JICT utara</th></tr></thead><tbody>
+    <tr><td>BOR</td><td class="n">33%</td><td class="n">45%</td><td class="n">34%</td><td class="n">62%</td></tr>
+    <tr><td>GCR: box per jam kerja crane (di TPK: BCH BWT)</td><td class="n">23,5</td><td class="n">20,7</td><td class="n">24,5</td><td class="n">27,2</td></tr>
+    <tr><td>VOR: box per jam kapal sandar (di TPK: BSH BT)</td><td class="n">30,8</td><td class="n">25,2</td><td class="n">51,0</td><td class="n">72,9</td></tr>
+    <tr><td>VOR ÷ GCR, setara jumlah crane per kapal</td><td class="n">1,3</td><td class="n">1,2</td><td class="n">2,1</td><td class="n">2,7</td></tr>
+  </tbody></table></div>
+  <p>Di Januari–Mei kecepatan crane TPK hampir sama dengan dermaga barat JICT yang memakai crane Panamax tua (23,5 dan 24,5 box per jam). Tetapi VOR-nya hanya 60% dari dermaga barat JICT, karena tiap kapal dikerjakan setara 1,3 crane, sedangkan di JICT 2,1–2,7 crane. Sejak Juni kecepatan crane TPK juga turun, sekitar 15% di bawah dermaga barat JICT. Dermaga utara JICT tetap lancar pada BOR 62% karena kapal cepat selesai. TPK sudah antre pada BOR 45% karena BT-nya panjang dan dermaganya hanya 3 tambatan. Febricardo dkk. menjelaskan selisih antar-dermaga JICT dari umur dan teknologi crane, kedalaman dermaga, jam henti saat istirahat, dan jarak yard ke dermaga. Memindahkan tumpukan ke blok dekat dermaga memangkas siklus truk sekitar 6 menit. Dua penjelasan terakhir sama dengan pengungkit utama di TPK.</p>
+  <p class="cap">Box per jam kerja setiap crane TPK, dihitung dari jam kerja crane di laporan per kapal. Angka ini dipakai untuk membandingkan crane satu sama lain, bukan dengan angka JICT di atas.</p>
+  <div class="tw"><table><thead><tr><th>Crane TPK</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th></tr></thead><tbody>
+    <tr><td>CC06</td><td class="n">20,7</td><td class="n">18,9</td></tr>
+    <tr><td>CC07</td><td class="n">20,1</td><td class="n">18,4</td></tr>
+    <tr><td>CC05</td><td class="n">18,6</td><td class="n">15,3</td></tr>
+    <tr><td>CC04</td><td class="n">18,0</td><td class="n">13,2</td></tr>
+    <tr><td>CC03</td><td class="n">15,4</td><td class="n">16,4</td></tr>
+    <tr><td>CC01, tercatat sejak September</td><td class="n">—</td><td class="n">17,8</td></tr>
+    <tr><td>CC02, tercatat sejak September</td><td class="n">—</td><td class="n">14,7</td></tr>
+  </tbody></table></div>
+  <p>Antar-crane TPK juga ada selisih yang mirip JICT. CC06 dan CC07 sekitar sepertiga lebih cepat daripada CC03, dan CC04 turun paling banyak sejak Juni (27%). Selisih ini bisa berasal dari kondisi crane, operator, atau kapal dan tambatan yang biasa dilayani, jadi perlu diperiksa per crane. Sejak Oktober CC06 dan CC07 tidak lagi tercatat di laporan per kapal, sedangkan CC01 dan CC02 mulai tercatat September–Oktober. Perlu dipastikan apakah ini crane yang berbeda atau hanya perubahan penamaan.</p>
+
+  <h3 class="anh">9. Yang perlu diputuskan</h3>
+  <ol class="an">
+    <li><b>Turunkan menunggu truk dan kontainer.</b> Hambatan ini naik paling banyak (1,1 menjadi 2,8 jam henti per kunjungan, dan 4,3 di November), dan paling terasa saat 3 kapal atau 3 crane bekerja. Pisahkan receiving dan delivery dari blok yang dipakai bongkar muat, dan tumpuk muatan kapal di blok dekat dermaga. Ukuran berhasil: kembali ke 1,1 jam henti per kunjungan.</li>
+    <li><b>Istirahat dengan operator pengganti.</b> Istirahat naik dari 2,0 menjadi 2,6 jam henti per kunjungan (3,7 di November). Langkah yang sama diusulkan Febricardo dkk. untuk JICT.</li>
+    <li><b>Jaga jam crane per jam sandar di atas 1,5.</b> Turunnya faktor ini di Juni dan November bertepatan dengan crane yang rusak. Perbaikan cepat dan cadangan crane lebih menentukan daripada menambah crane di satu kapal, karena crane kedua hanya menambah sekitar 55% output.</li>
+    <li><b>Pakai ambang kepadatan sebagai peringatan dini.</b> Pantau rata-rata kapal di dermaga per minggu. Bila mendekati 2,4 kapal atau BOR mingguan 45%, jalankan langkah percepatan sebelum antrean terbentuk.</li>
+    <li><b>Hitung perkiraan BT sebelum kapal sandar</b> dan bandingkan dengan BT sebenarnya setiap hari. Telusuri setiap kapal yang 20% lebih lama dari perkiraan. Di November ini terjadi pada 66% kapal, sedangkan di Januari–Mei hanya 13%.</li>
+    <li><b>Laporkan produktivitas berlapis.</b> Tampilkan BCH ET, BSH BWT dan BSH BT berdampingan, ditambah porsi hambatan internal, agar terlihat di lapisan mana kinerja hilang.</li>
+    <li><b>Lengkapi data.</b> Catat tambatan untuk setiap kunjungan, nama crane yang konsisten, dan alasan setiap kali urutan sandar tidak mengikuti urutan tiba. Data ini dibutuhkan untuk analisis per tambatan seperti di JICT dan untuk perkiraan BT yang lebih tepat.</li>
+  </ol>
+
+  <h3 class="anh">Sumber</h3>
+  <ol class="an">
+    <li>Kim, D. K., Lee, Y.-W., &amp; Jeong, J. S. (2026). Commercial Shift, Not Operational Decline: Explaining Falling Berth Productivity with Interpretable Machine Learning. <i>Journal of Marine Science and Engineering</i>, 14, 1764. <a href="https://doi.org/10.3390/jmse14181764" rel="noopener">doi.org/10.3390/jmse14181764</a></li>
+    <li>Partene, G.-C., Nicolae, F., Postolache, F., &amp; Ionescu, S. (2026). Improving Quay Crane Productivity and Delay Management in Conventional Container Terminals Using Artificial Intelligence Tools. <i>Journal of Marine Science and Engineering</i>, 14, 749. <a href="https://doi.org/10.3390/jmse14080749" rel="noopener">doi.org/10.3390/jmse14080749</a></li>
+    <li>Febricardo, E. A., Thamrin, M., &amp; Saribanon, E. (2025). Analysis of the Operational Performance of Quay Crane Loading and Unloading at Pt. Jakarta International Container Terminal. <i>DIJDBM</i>, 6(6), 1588–1595. <a href="https://dinastipub.org/DIJDBM" rel="noopener">dinastipub.org/DIJDBM</a></li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Waiting time sandar per pelayaran</h2>
+  <p class="cap">Rata-rata jam dari Arrive sampai first line. Klik satu pelayaran untuk melihat kapal dengan waiting time terlama.</p>
+  <div class="wl" id="wl" data-dyn=""></div>
+</section>
+
+<section class="card"><h2>Penyebab henti terbesar</h2><p class="cap" id="sebab-cap">Total jam dan rata-rata jam per kapal.</p><div class="bars" id="c-sebab" data-dyn=""></div></section>
+
+<section class="card">
+  <h2>Kunjungan terbaru</h2>
+  <p class="cap">Dua belas kunjungan terakhir yang tercatat.</p>
+  <div class="tw"><table><thead><tr><th>Bulan</th><th>Kapal</th><th>Pelayaran</th><th class="n">Box</th><th class="n">TEUs</th><th class="n">BSH BT</th><th>Catatan ringkas</th></tr></thead><tbody id="t-last" data-dyn=""></tbody></table></div>
+</section>
+
+<section class="card" id="bsh-banding">
+  <h2 id="h-banding" data-dyn=""></h2>
+  <p class="cap" id="cap-banding" data-dyn=""></p>
+  <div class="tw" id="t-banding" data-dyn=""></div>
+</section>
+<details>
+  <summary>Arti istilah</summary>
+  <dl>
+    <dt>BT</dt><dd>Berthing time: jam kapal bersandar di dermaga.</dd>
+    <dt>ET</dt><dd>Effective time: jam bongkar muat berjalan.</dd>
+    <dt>Waiting time sandar</dt><dd>Jam dari kapal tiba (Arrive) sampai first line, yaitu menunggu berth. Kunjungan dengan tanggal kosong, negatif, atau lebih dari 240 jam dianggap salah catat dan tidak dihitung.</dd>
+    <dt>BOR</dt><dd>Berth occupancy ratio: persen panjang dermaga yang terpakai kapal sepanjang waktu. Januari–November dari form input utilisasi Terminal Petikemas. Bulan yang belum ada di form dihitung dari data kapal dengan cara yang sama: (panjang kapal + 5 meter) × jam sandar, dibagi panjang dermaga 600 meter × 24 jam × jumlah hari, sesuai Laporan BOR BTP. Hari terakhir di data belum dihitung karena kapal yang masih sandar belum tercatat.</dd>
+    <dt>YOR</dt><dd>Yard occupancy ratio: persen kapasitas lapangan penumpukan yang terisi kontainer. Januari–November dari form input utilisasi.</dd>
+    <dt>GCR dan VOR</dt><dd>Istilah di Febricardo dkk. (2025). GCR (gross crane rate): box per jam kerja crane, di TPK paling dekat dengan BCH BWT. VOR (vessel operation rate): box per jam kapal sandar, sama artinya dengan BSH BT.</dd>
+    <dt>DC-I, DC-II, DC-III</dt><dd>Pembagian hambatan di Partene dkk. (2026): internal terminal (alat, tenaga kerja, perencanaan, truk dan yard), eksternal (kapal, agen, pandu, cuaca), dan kejadian luar biasa (listrik padam dari luar, kecelakaan).</dd>
+    <dt>Jam crane per jam sandar</dt><dd>Jumlah jam kerja semua crane di satu kapal dibagi BT. Angka 1,5 berarti rata-rata setara 1,5 crane bekerja sepanjang kapal sandar.</dd>
+    <dt>Dwelling time</dt><dd>Lama peti kemas di lapangan penumpukan, dalam hari: peti kemas bongkar dari dibongkar sampai keluar gate, peti kemas muat dari masuk gate sampai dimuat ke kapal. Angka utama adalah rata-rata bongkar dan muat, masing-masing rata-rata full dan empty, seperti Dwelling Time Dalam Negeri di form input. Rata-rata ini tidak ditimbang jumlah peti kemas, jadi bongkar empty yang jumlahnya sedikit tetap berbobot seperempat. Januari–November dari form input.</dd>
+    <dt>ET/BT</dt><dd>Persen waktu sandar yang terpakai untuk bongkar muat.</dd>
+    <dt>BWT</dt><dd>Berth working time: jam kerja kapal di dermaga.</dd>
+    <dt>BCH</dt><dd>Box per crane per jam. Grafik produktivitas memakai jam kerja sandar (BWT).</dd>
+    <dt>BSH</dt><dd>Box per kapal per jam. Grafik memakai jam kerja sandar (BWT), angka utama dan tabel memakai jam sandar (BT).</dd>
+    <dt>Rata-rata</dt><dd>Rata-rata per kapal, bukan rata-rata tertimbang jumlah box.</dd>
+    <dt>Jam kapal dan jam crane</dt><dd>Di analisis waiting time, jam henti per kapal (istirahat, menunggu truk) adalah jam kapal: jam ketika semua crane berhenti bersamaan, seperti di laporan kinerja. Grafik Penyebab henti terbesar dan halaman detail per kapal memakai jam crane: dua crane berhenti 1 jam dihitung 2 jam. Karena istirahat biasanya bersamaan dan menunggu truk tidak, istirahat tampak lebih besar dalam jam kapal dan menunggu truk lebih besar dalam jam crane.</dd>
+    <dt>Keadaan dermaga saat menunggu</dt><dd>Dihitung dari jam first line dan BT semua kapal. Dermaga dianggap penuh bila 3 kapal sedang sandar. 3 jam terakhir sebelum first line dihitung sebagai kapal bergerak dan sandar.</dd>
+    <dt>Operating ratio</dt><dd>Beban usaha dibagi pendapatan usaha. 88,8% berarti setiap Rp 100 pendapatan dipakai Rp 88,8 untuk beban usaha. Makin rendah makin baik; di atas 100% berarti rugi usaha.</dd>
+    <dt>Margin laba usaha</dt><dd>Laba usaha (pendapatan usaha dikurangi beban usaha) dibagi pendapatan usaha, sama dengan 100% dikurangi operating ratio.</dd>
+    <dt>Net profit margin</dt><dd>Angka di laporan Performance Review: laba termasuk pendapatan dan beban di luar usaha, dibagi pendapatan termasuk pendapatan di luar usaha.</dd>
+  </dl>
+</details>
+</div>
 <script>
-const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const nf=new Intl.NumberFormat("id-ID"),df=new Intl.NumberFormat("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let D=null;
-const avg=(a,k)=>a.length?a.reduce((x,r)=>x+(+r[k]||0),0)/a.length:0;
-const sum=(a,k)=>a.reduce((x,r)=>x+(+r[k]||0),0);
-function filtered(){
- const m=+$("#f-month").value,line=$("#f-line").value,q=$("#f-q").value.trim().toLowerCase();
- return D.visits.filter(v=>(!m||v.m===m)&&(!line||v.line===line)&&(!q||v.kapal.toLowerCase().includes(q)));
+function startApp(DATA) {
+  var D = DATA;
+  var TGT = 589966, TGTM = [47209, 46130, 50147, 38183, 51187, 50961, 50879, 51141, 49154, 51910, 52555, 50510];
+  // Bulan terakhir yang sudah final: Laporan Kinerja bulan itu lengkap dan angkanya sudah masuk form input.
+  // Data dianggap lengkap sampai akhir bulan ini walaupun kapal terakhir sandar sebelum tanggal terakhir.
+  var TUTUP = 11;
+  // TEUs resmi per bulan dari form input (sheet ARUS, Jumlah Petikemas Dalam Negeri). Laporan per kapal membulatkan TEUs,
+  // sehingga total bulan yang ada di form memakai angka ini (bisa berpecahan, mis. 49.555,5).
+  var TEUF = [46890, 44314, 44654, 49555.5, 48350.25, 48501.25, 55481, 51077, 51804.5, 53779, 51586];
+  function mTeus(m, rows) { return TEUF[m - 1] != null ? TEUF[m - 1] : d3.sum(rows, function (r) { return r.teus; }); }
+  function sumTeus(rows) { return d3.sum(d3.groups(rows, function (r) { return r.m; }), function (g) { return mTeus(g[0], g[1]); }); }
+  function nT(v) { return Math.abs(v - Math.round(v)) > 1e-9 ? L.format(',.2f')(v) : n0(v); }
+  function lastDay() {
+    var lf = d3.max(D.r, function (r) { return r.fl; }); if (!lf) return null;
+    var d = new Date(lf + 'T00:00:00'), e = new Date(d.getFullYear(), TUTUP, 0);
+    return e > d ? e : d;
+  }
+  var YOY = {
+    bln: [[45819, 46890], [42653, 44314], [49244.5, 44654], [36242.5, 49555], [48222, 48350], [47640, 48501], [47661.75, 55481], [51714, 51077], [48277, 51804], [51632, 53779], [49979, 51586]],
+    cat: { 3: 'Libur Idul Fitri 2026 jatuh di bulan Maret.', 4: 'Idul Fitri 2025 jatuh 31 Maret, tetapi libur dan cuti bersamanya sebagian besar di awal April.' },
+    dek: [
+      { t: 'Kunjungan berkurang', s: '1.000 → 939', v: -31664, tip: '61 kunjungan lebih sedikit\n× 519 TEUs per kunjungan' },
+      { t: 'Muatan per kunjungan naik', s: '519 → 581 TEUs', v: 58573, tip: '939 kunjungan\n× 62 TEUs tambahan per kunjungan' },
+      { t: 'Total TEUs', s: '+5,2%', v: 26909, tot: 1, tip: '519.084 → 545.993 TEUs\nJanuari–November' }
+    ],
+    pel: [
+      { t: 'Panurjwan', s: '+20,0%', v: 12281, tip: '61.325 → 73.606 TEUs\nKunjungan 108 → 93\nTEUs per kunjungan 568 → 791' },
+      { t: 'SPIL', s: '+8,7%', v: 11846, tip: '136.519 → 148.365 TEUs\nKunjungan 256 → 254\nTEUs per kunjungan 533 → 584' },
+      { t: 'Tanto', s: '+6,1%', v: 4560, tip: '74.732 → 79.292 TEUs\nKunjungan 125 → 125\nTEUs per kunjungan 598 → 634' },
+      { t: 'Meratus', s: '+2,9%', v: 3275, tip: '113.133 → 116.408 TEUs\nKunjungan 205 → 196\nTEUs per kunjungan 552 → 594' },
+      { t: 'Temas', s: '−0,6%', v: -335, tip: '58.289 → 57.954 TEUs\nKunjungan 103 → 93\nTEUs per kunjungan 566 → 623' },
+      { t: 'Caraka', s: '−7,2%', v: -2152, tip: '29.991 → 27.839 TEUs\nKunjungan 92 → 87\nTEUs per kunjungan 326 → 320' },
+      { t: 'Indo Container', s: '−5,4%', v: -2450, tip: '44.969 → 42.519 TEUs\nKunjungan 108 → 89\nTEUs per kunjungan 416 → 478' }
+    ],
+    jen: [
+      { t: 'Muat Empty', s: '+9,5%', v: 17422, tip: '182.984 → 200.406 TEUs' },
+      { t: 'Bongkar Full', s: '+5,2%', v: 13459, tip: '259.410 → 272.869 TEUs' },
+      { t: 'Bongkar Empty', s: '+28,0%', v: 199, tip: '711 → 910 TEUs' },
+      { t: 'Muat Full', s: '−5,5%', v: -4171, tip: '75.979 → 71.808 TEUs' }
+    ]
+  };
+  var RK = {
+    cat: { 3: 'Idul Fitri jatuh 20 Maret.', 4: 'Target April paling rendah, mengikuti pola Lebaran 2025.', 5: 'Libur Idul Adha 26–28 Mei.', 6: '68% kapal dilayani 1 crane, antrean panjang.', 7: 'Termasuk kapal antrean Juni yang baru selesai di Juli.', 11: 'CC 02 breakdown dan antrean panjang.' },
+    uk: [
+      { t: '40 feet', s: '113% RKAP', v: 20478, tip: 'Realisasi 87.737 box\nRKAP 77.498 box\n1 box 40 feet = 2 TEUs' },
+      { t: '20 feet', s: '96% RKAP', v: -13943, tip: 'Realisasi 370.517 box\nRKAP 384.460 box' },
+      { t: 'Total TEUs', s: '101,2% RKAP', v: 6537, tot: 1, tip: 'Realisasi 545.992,5 TEUs\nRKAP 539.456 TEUs\nJumlah box 99,2% RKAP' }
+    ],
+    ar: [
+      { t: 'Muat Empty', s: '106% RKAP', v: 11266, tip: 'Realisasi 200.406 TEUs, RKAP 189.140\n40 feet: 134% RKAP (+17.419 TEUs)\n20 feet: 96% RKAP (−6.153 TEUs)' },
+      { t: 'Bongkar Full', s: '101% RKAP', v: 2669, tip: 'Realisasi 272.869 TEUs, RKAP 270.200\n40 feet: 108% RKAP (+6.735 TEUs)\n20 feet: 98% RKAP (−4.066 TEUs)' },
+      { t: 'Bongkar Empty', s: '153% RKAP', v: 317, tip: 'Realisasi 910 TEUs, RKAP 593' },
+      { t: 'Muat Full', s: '90% RKAP', v: -7715, tip: 'Realisasi 71.808 TEUs, RKAP 79.523\n40 feet: 84% RKAP (−3.538 TEUs)\n20 feet: 93% RKAP (−4.177 TEUs)' }
+    ]
+  };
+  var BORF = [30, 37, 33, 34, 33, 44, 43, 41, 43, 49, 51];
+  var YOR = [42.11, 41.82, 44.64, 47.13, 52.06, 51.16, 49.83, 52.22, 55.43, 52.48, 45.02];
+  // Dwelling time (hari): bongkar full/empty dan muat full/empty. Januari–November dari form input 2026 sheet KINERJA
+  // (Dwelling Time Dalam Negeri).
+  var DWT = { bf: [4.12, 3.42, 4.51, 4.3, 4.91, 4.43, 4.45, 4.89, 5.004, 4.902, 4.172],
+    be: [14.25, 10.29, 11.3, 5.48, 6.13, 13.7, 9.04, 9.83, 2.1, 2.995, 3.598],
+    mf: [2.92, 2.99, 2.91, 3.36, 3.37, 3.23, 2.75, 2.79, 3.215, 3.087, 2.771],
+    me: [3.72, 3.85, 3.77, 3.91, 3.64, 4.8, 3.89, 3.51, 4.109, 3.355, 3.588] };
+  var DWT25 = 5.048, DWTP = ''; // rata-rata Januari–November 2025 dari form input 2025
+  function dwt(i) { var b = (DWT.bf[i] + DWT.be[i]) / 2, m = (DWT.mf[i] + DWT.me[i]) / 2; return { b: b, m: m, v: (b + m) / 2 }; }
+  // Kinerja keuangan dari Performance Review Desember 2025 dan Oktober 2026, miliar rupiah.
+  // Nilai kumulatif Januari sampai bulan itu. Beban 2026 = pendapatan - laba usaha, karena angka beban di kurva S laporan
+  // sejak Mei tidak cocok dengan pendapatan dikurangi laba; nilai Oktober sama dengan halaman Performance Highlights.
+  var FIN = {
+    p25: [31.90, 60.90, 90.68, 117.17, 149.16, 180.05, 212.91, 246.62, 280.02, 314.313, 347.07, 381.177],
+    b25: [28.72, 56.11, 82.26, 102.97, 132.66, 160.88, 187.77, 214.09, 251.97, 280.298, 313.04, 346.884],
+    p26: [31.43, 60.64, 90.06, 123.30, 155.67, 190.83, 226.59, 260.81, 296.46, 320.990],
+    l26: [5.19, 5.72, 9.78, 11.88, 15.95, 22.93, 25.06, 29.45, 31.52, 36.084],
+    pr: [31.69, 62.66, 96.32, 121.96, 156.32, 190.53, 224.68, 259.02, 292.01, 326.861],
+    lr: [0.32, 0.53, 1.26, 1.62, 1.75, 2.24, 2.81, 3.43, 3.57, 3.803],
+    cat: { 10: 'Menurut laporan, pendapatan turun karena\nperalihan nota pendapatan. TEUs Oktober\nnaik 4,2% dari Oktober 2025.' },
+    gap: [
+      { t: 'Penyusutan dan amortisasi', s: '20% RKAP', v: 29.76, tip: 'Realisasi Rp 7,4 M\nRKAP Rp 37,2 M' },
+      { t: 'Penghasilan pegawai', s: '84% RKAP', v: 8.04, tip: 'Realisasi Rp 41,1 M\nRKAP Rp 49,2 M\nPegawai 189 orang, RKAP 196' },
+      { t: 'Pemeliharaan', s: '93% RKAP', v: 2.77, tip: 'Realisasi Rp 35,1 M\nRKAP Rp 37,9 M\nSebagian tagihan PT BIMA dan PT LEGI belum masuk' },
+      { t: 'Asuransi', s: '52% RKAP', v: 2.76, tip: 'Realisasi Rp 3,0 M\nRKAP Rp 5,7 M' },
+      { t: 'Umum dan administrasi kantor', s: '94% RKAP', v: 0.76, tip: 'Realisasi Rp 11,4 M\nRKAP Rp 12,2 M' },
+      { t: 'Bahan', s: '104% RKAP', v: -0.86, tip: 'Realisasi Rp 25,3 M\nRKAP Rp 24,4 M\nBBM, listrik (4 unit E-RTG baru), perlengkapan operasional' },
+      { t: 'Sumber daya pihak ketiga', s: '103% RKAP', v: -5.07, tip: 'Realisasi Rp 161,5 M\nRKAP Rp 156,4 M\n57% dari seluruh beban usaha' },
+      { t: 'Pendapatan usaha', s: '98% RKAP', v: -5.87, tip: 'Realisasi Rp 321,0 M\nRKAP Rp 326,9 M\nOktober hanya 70% RKAP bulan itu' },
+      { t: 'Laba usaha', s: 'Rp 3,8 M → Rp 36,1 M', v: 32.28, tot: 1, tip: 'Realisasi Rp 36,1 M\nRKAP Rp 3,8 M (948,8%)' }
+    ]
+  };
+  var BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  var BLNF = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var RUTIN = ['Rest','Prayer, breakfasting, Sahur','Day Off Operation'];
+  var LINES = ['Salam Pacific Indonesia Lines','Meratus Line','Tanto Intim Line','Panurjwan','Temas Shipping','Indo Container Lines','Caraka Tirta Perkasa','Lainnya'];
+  var L = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['', '']});
+  var n0 = L.format(',.0f'), n1 = L.format(',.1f');
+  var sel = 0, canEdit = false, art = null, busy = false, smp = null;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // kunjungan sangat kecil (di bawah 10 box, mis. LCT) tidak dihitung di rata-rata BSH BT
+  function bshOk(r) { return r.bshb != null && !(r.box != null && r.box < 10); }
+  function avg(a, f) { var v = a.map(f).filter(function (x) { return x != null && x !== '' && isFinite(x); }).map(Number); return v.length ? d3.mean(v) : null; }
+  function f1(v) { return v == null ? '—' : n1(v); }
+  function lastM() { return d3.max(D.r, function (r) { return r.m; }) || 1; }
+  function subset() { return sel ? D.r.filter(function (r) { return r.m === sel; }) : D.r; }
+
+  function monthly() {
+    return d3.groups(D.r, function (r) { return r.m; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (g) {
+      var v = g[1];
+      return { m: g[0], n: v.length, box: d3.sum(v, function (r) { return r.box; }), teus: mTeus(g[0], v),
+        et: avg(v, function (r) { return r.et; }) || 0, nt: avg(v, function (r) { return r.nt; }) || 0, it: avg(v, function (r) { return r.it; }) || 0,
+        bch: avg(v, function (r) { return r.bch; }), bsh: avg(v, function (r) { return r.bsh; }),
+        bchw: avg(v, function (r) { return r.bchw; }), bshw: avg(v, function (r) { return r.bshw; }),
+        wt: avg(v, function (r) { return r.wt; }), wtn: v.filter(function (r) { return r.wt != null; }).length, wtmax: d3.max(v, function (r) { return r.wt; }) };
+    });
+  }
+
+  function makeTip(host) {
+    var t = el('div', 'tip'); t.hidden = true; host.appendChild(t);
+    return { show: function (ev, text) {
+      var r = host.getBoundingClientRect(); t.textContent = text; t.hidden = false;
+      t.style.left = Math.min(Math.max(ev.clientX - r.left + 12, 0), Math.max(0, r.width - t.offsetWidth)) + 'px';
+      t.style.top = Math.max(0, ev.clientY - r.top - 34) + 'px';
+    }, hide: function () { t.hidden = true; } };
+  }
+  function legend(items) {
+    var d = el('div', 'legend');
+    items.forEach(function (it) { var s = el('span'); var i = el('i'); i.style.background = it[1]; s.appendChild(i); s.appendChild(document.createTextNode(it[0])); d.appendChild(s); });
+    return d;
+  }
+  function frame(host, h, lg) {
+    host.replaceChildren();
+    if (lg) host.appendChild(lg);
+    var W = Math.max(260, host.clientWidth || 320);
+    var svg = d3.select(host).append('svg').attr('width', W).attr('height', h).attr('viewBox', [0, 0, W, h]);
+    return { svg: svg, W: W };
+  }
+  function axes(svg, y, ticks, W, m, fmt) {
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmt);
+  }
+
+  function chartBox(M) {
+    var host = $('c-box'); var H = 230, m = { t: 18, r: 6, b: 24, l: 34 };
+    var f = frame(host, H), svg = f.svg, W = f.W; var tip = makeTip(host);
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang total TEUs per bulan');
+    var x = d3.scaleBand().domain(M.map(function (r) { return r.m; })).range([m.l, W - m.r]).padding(0.25);
+    var y = d3.scaleLinear().domain([0, Math.max(d3.max(M, function (r) { return r.teus; }), d3.max(M, function (r) { return TGTM[r.m - 1]; })) * 1.1]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, function (v) { return n0(v / 1000); });
+    var last = lastM();
+    svg.append('g').selectAll('text').data(M).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    svg.append('g').selectAll('rect').data(M).join('rect').attr('x', function (r) { return x(r.m); }).attr('width', x.bandwidth())
+      .attr('y', function (r) { return y(r.teus); }).attr('height', function (r) { return y(0) - y(r.teus); }).attr('rx', 2).style('fill', 'var(--c1)')
+      .style('opacity', function (r) { return (sel && r.m !== sel) ? 0.3 : (r.m === last && !sel ? 0.55 : 1); })
+      .on('pointermove', function (ev, r) { tip.show(ev, BLNF[r.m - 1] + ': ' + n0(r.teus) + ' TEUs, ' + n0(r.n) + ' kapal (' + n0(r.teus / r.n) + ' TEUs per call). Target ' + n0(TGTM[r.m - 1]) + ' (' + n1(r.teus / TGTM[r.m - 1] * 100) + '%)'); })
+      .on('pointerleave', function () { tip.hide(); });
+    svg.append('g').selectAll('text').data(M).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', function (r) { return y(0) - 8; })
+      .attr('text-anchor', 'middle').style('font-size', '10px').style('fill', function (r) { return (sel && r.m !== sel) || (r.m === last && !sel) ? 'var(--fg)' : 'var(--onc1)'; }).style('font-weight', '600').style('pointer-events', 'none').text(function (r) { return x.bandwidth() >= 26 ? n1(r.teus / 1000) : ''; });
+    var pad = x.step() * x.paddingInner() / 2, pts = [];
+    M.forEach(function (r) { var yy = y(TGTM[r.m - 1]); pts.push([x(r.m) - pad, yy], [x(r.m) + x.bandwidth() + pad, yy]); });
+    svg.append('path').attr('d', d3.line()(pts)).attr('fill', 'none').style('stroke', 'var(--c2)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4').style('pointer-events', 'none');
+  }
+
+  function chartProd(M) {
+    var host = $('c-prod'); var H = 206, m = { t: 10, r: 14, b: 24, l: 34 };
+    var f = frame(host, H, legend([['BCH BWT: box per crane', 'var(--c1)'], ['BSH BWT: box per kapal', 'var(--c3)']])), svg = f.svg, W = f.W; var tip = makeTip(host);
+    svg.attr('role', 'img').attr('aria-label', 'Diagram garis produktivitas BCH BWT dan BSH BWT per bulan');
+    var vals = []; M.forEach(function (r) { if (r.bchw != null) vals.push(r.bchw); if (r.bshw != null) vals.push(r.bshw); });
+    var lo = d3.min(vals), hi = d3.max(vals);
+    var x = d3.scalePoint().domain(M.map(function (r) { return r.m; })).range([m.l + 8, W - m.r]).padding(0.2);
+    var y = d3.scaleLinear().domain([Math.floor(lo / 5) * 5 - 5, Math.ceil(hi / 5) * 5 + 2]).range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, n0);
+    svg.append('g').selectAll('text').data(M).join('text').attr('x', function (r) { return x(r.m); }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    [['bchw', 'var(--c1)', 16], ['bshw', 'var(--c3)', -9]].forEach(function (s) {
+      var k = s[0], data = M.filter(function (r) { return r[k] != null; });
+      svg.append('path').datum(data).attr('fill', 'none').style('stroke', s[1]).attr('stroke-width', 2).attr('d', d3.line().x(function (r) { return x(r.m); }).y(function (r) { return y(r[k]); }));
+      svg.append('g').selectAll('circle').data(data).join('circle').attr('cx', function (r) { return x(r.m); }).attr('cy', function (r) { return y(r[k]); })
+        .attr('r', function (r, i) { return (i === 0 || i === data.length - 1) ? 4 : 2.5; }).style('fill', s[1])
+        .on('pointermove', function (ev, r) { tip.show(ev, BLNF[r.m - 1] + ' ' + (k === 'bchw' ? 'BCH BWT' : 'BSH BWT') + ': ' + n1(r[k])); }).on('pointerleave', function () { tip.hide(); });
+      [data[0], data[data.length - 1]].forEach(function (r, j) {
+        if (r) svg.append('text').attr('x', x(r.m)).attr('y', y(r[k]) + s[2]).attr('text-anchor', j ? 'end' : 'start').style('font-size', '10px').text(n1(r[k]));
+      });
+    });
+  }
+
+  // kunjungan kapal Januari–November 2025, dari Laporan Produksi per Pelayaran 2025
+  var CALL25 = 1000, CALL25M = 11;
+  function chartCall(M) {
+    var host = $('c-call'); if (!host) return;
+    var H = 230, m = { t: 18, r: 6, b: 24, l: 34 };
+    var f = frame(host, H), svg = f.svg, W = f.W; var tip = makeTip(host);
+    var ref = CALL25 / CALL25M;
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang jumlah kunjungan kapal (call) per bulan, dengan garis rata-rata per bulan Januari–November 2025 ' + n0(ref) + ' call');
+    var x = d3.scaleBand().domain(M.map(function (r) { return r.m; })).range([m.l, W - m.r]).padding(0.25);
+    var y = d3.scaleLinear().domain([0, Math.max(d3.max(M, function (r) { return r.n; }), ref) * 1.12]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, n0);
+    var last = lastM();
+    svg.append('g').selectAll('text').data(M).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    svg.append('g').selectAll('rect').data(M).join('rect').attr('x', function (r) { return x(r.m); }).attr('width', x.bandwidth())
+      .attr('y', function (r) { return y(r.n); }).attr('height', function (r) { return y(0) - y(r.n); }).attr('rx', 2).style('fill', 'var(--c1)')
+      .style('opacity', function (r) { return (sel && r.m !== sel) ? 0.3 : (r.m === last && !sel ? 0.55 : 1); })
+      .on('pointermove', function (ev, r) { tip.show(ev, BLNF[r.m - 1] + ': ' + n0(r.n) + ' call, ' + n0(r.teus) + ' TEUs, ' + n0(r.teus / r.n) + ' TEUs per call'); })
+      .on('pointerleave', function () { tip.hide(); });
+    svg.append('g').selectAll('text').data(M).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', function (r) { return y(0) - 8; })
+      .attr('text-anchor', 'middle').style('font-size', '10px').style('fill', function (r) { return (sel && r.m !== sel) || (r.m === last && !sel) ? 'var(--fg)' : 'var(--onc1)'; }).style('font-weight', '600').style('pointer-events', 'none').text(function (r) { return x.bandwidth() >= 16 ? n0(r.n) : ''; });
+    var yr = y(ref);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr).attr('y2', yr).style('stroke', 'var(--y25)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4').style('pointer-events', 'none');
+    svg.append('text').attr('x', W - m.r).attr('y', yr - 6).attr('text-anchor', 'end').style('font-size', '10px').style('fill', 'var(--muted)').style('pointer-events', 'none').text('2025: ' + n0(ref) + ' per bulan');
+  }
+
+  function chartTpc(M) {
+    var host = $('c-tpc'); if (!host) return;
+    var H = 206, m = { t: 14, r: 14, b: 24, l: 34 };
+    var ref = d3.sum(YOY.bln.slice(0, CALL25M), function (v) { return v[0]; }) / CALL25;
+    var f = frame(host, H, legend([['2026', 'var(--c1)'], ['Rata-rata Januari–November 2025', 'var(--y25)']])), svg = f.svg, W = f.W; var tip = makeTip(host);
+    var R = M.filter(function (r) { return r.n; }).map(function (r) { return { m: r.m, v: r.teus / r.n, n: r.n, teus: r.teus }; });
+    svg.attr('role', 'img').attr('aria-label', 'Diagram garis TEUs per call per bulan, dibanding rata-rata Januari–November 2025 ' + n0(ref) + ' TEUs per call');
+    var lo = Math.min(d3.min(R, function (r) { return r.v; }), ref), hi = Math.max(d3.max(R, function (r) { return r.v; }), ref);
+    var x = d3.scalePoint().domain(R.map(function (r) { return r.m; })).range([m.l + 8, W - m.r]).padding(0.2);
+    var y = d3.scaleLinear().domain([Math.floor((lo - 10) / 50) * 50, Math.ceil((hi + 10) / 50) * 50]).range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, n0);
+    svg.append('g').selectAll('text').data(R).join('text').attr('x', function (r) { return x(r.m); }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    var yr = y(ref);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr).attr('y2', yr).style('stroke', 'var(--y25)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4').style('pointer-events', 'none');
+    svg.append('text').attr('x', W - m.r).attr('y', yr + 14).attr('text-anchor', 'end').style('font-size', '10px').style('fill', 'var(--muted)').style('pointer-events', 'none').text('2025: ' + n0(ref));
+    svg.append('path').datum(R).attr('fill', 'none').style('stroke', 'var(--c1)').attr('stroke-width', 2).attr('d', d3.line().x(function (r) { return x(r.m); }).y(function (r) { return y(r.v); }));
+    svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', function (r) { return x(r.m); }).attr('cy', function (r) { return y(r.v); })
+      .attr('r', function (r, i) { return (i === 0 || i === R.length - 1) ? 4 : 2.5; }).style('fill', 'var(--c1)').style('pointer-events', 'none');
+    [R[0], R[R.length - 1]].forEach(function (r, j) {
+      if (r) svg.append('text').attr('x', x(r.m)).attr('y', y(r.v) - 9).attr('text-anchor', j ? 'end' : 'start').style('font-size', '10px').style('pointer-events', 'none').text(n0(r.v));
+    });
+    svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', function (r) { return x(r.m); }).attr('cy', function (r) { return y(r.v); }).attr('r', 12).style('fill', 'transparent')
+      .on('pointermove', function (ev, r) { tip.show(ev, BLNF[r.m - 1] + ': ' + n0(r.v) + ' TEUs per call (' + n0(r.teus) + ' TEUs, ' + n0(r.n) + ' call)'); })
+      .on('pointerleave', function () { tip.hide(); });
+  }
+
+  function dwtTxt(i, sep) {
+    var d = dwt(i);
+    return BLNF[i] + (i === DWT.bf.length - 1 && DWTP ? ' (' + DWTP + ')' : '') + ': ' + n1(d.v) + ' hari.' + sep +
+      'Bongkar ' + n1(d.b) + ' hari (full ' + n1(DWT.bf[i]) + ', empty ' + n1(DWT.be[i]) + ').' + sep +
+      'Muat ' + n1(d.m) + ' hari (full ' + n1(DWT.mf[i]) + ', empty ' + n1(DWT.me[i]) + ').';
+  }
+  function chartDwt() {
+    var host = $('c-dwt'); if (!host) return;
+    var H = 230, m = { t: 18, r: 6, b: 24, l: 30 };
+    var f = frame(host, H), svg = f.svg, W = f.W; var tip = makeTip(host);
+    var R = DWT.bf.map(function (v, i) { return { m: i + 1, i: i, v: dwt(i).v }; }), last = R.length;
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang dwelling time per bulan dalam hari, dengan garis rata-rata Januari–November 2025 ' + n1(DWT25) + ' hari');
+    var x = d3.scaleBand().domain(R.map(function (r) { return r.m; })).range([m.l, W - m.r]).padding(0.25);
+    var y = d3.scaleLinear().domain([0, Math.max(d3.max(R, function (r) { return r.v; }), DWT25) * 1.15]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, n0);
+    svg.append('g').selectAll('text').data(R).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    svg.append('g').selectAll('rect').data(R).join('rect').attr('x', function (r) { return x(r.m); }).attr('width', x.bandwidth())
+      .attr('y', function (r) { return y(r.v); }).attr('height', function (r) { return y(0) - y(r.v); }).attr('rx', 2).style('fill', 'var(--c1)')
+      .style('opacity', function (r) { return (sel && r.m !== sel) ? 0.3 : (r.m === last && !sel && DWTP ? 0.55 : 1); })
+      .on('pointermove', function (ev, r) { tip.show(ev, dwtTxt(r.i, '\n')); })
+      .on('pointerleave', function () { tip.hide(); });
+    var yr = y(DWT25);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr).attr('y2', yr).style('stroke', 'var(--y25)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4').style('pointer-events', 'none');
+    svg.append('g').selectAll('text').data(R).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', function (r) { return y(r.v) - 5; })
+      .attr('text-anchor', 'middle').style('font-size', '10px').style('fill', 'var(--fg)').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', '3px').style('pointer-events', 'none').text(function (r) { return x.bandwidth() >= 18 ? n1(r.v) : ''; });
+    svg.append('text').attr('x', W - m.r).attr('y', yr + 14).attr('text-anchor', 'end').style('font-size', '10px').style('fill', 'var(--muted)').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', '3px').style('pointer-events', 'none').text('2025: ' + n1(DWT25) + ' hari');
+    $('dwt-txt').textContent = dwtTxt((sel && sel <= last ? sel : last) - 1, ' ');
+  }
+
+  function chartWaktu(M) {
+    var host = $('c-waktu'); var H = 250, m = { t: 32, r: 6, b: 24, l: 30 };
+    var f = frame(host, H), svg = f.svg, W = f.W; var tip = makeTip(host);
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang rata-rata waiting time sandar per bulan');
+    var D2 = M.filter(function (r) { return r.wt != null; });
+    var all = avg(D.r, function (r) { return r.wt; });
+    var x = d3.scaleBand().domain(M.map(function (r) { return r.m; })).range([m.l, W - m.r]).padding(0.25);
+    var y = d3.scaleLinear().domain([0, Math.max(d3.max(D2, function (r) { return r.wt; }) || 1, all || 0) * 1.12]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, n0);
+    svg.append('g').selectAll('text').data(M).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    svg.append('g').selectAll('rect').data(D2).join('rect').attr('x', function (r) { return x(r.m); }).attr('width', x.bandwidth())
+      .attr('y', function (r) { return y(r.wt); }).attr('height', function (r) { return y(0) - y(r.wt); }).attr('rx', 2).style('fill', 'var(--c2)')
+      .style('opacity', function (r) { return (sel && r.m !== sel) ? 0.3 : 1; })
+      .on('pointermove', function (ev, r) { tip.show(ev, BLNF[r.m - 1] + ': rata-rata ' + n1(r.wt) + ' jam (' + n1(r.wt / 24) + ' hari), tertinggi ' + n1(r.wtmax) + ' jam, ' + n0(r.wtn) + ' kapal'); })
+      .on('pointerleave', function () { tip.hide(); });
+    var wide = x.bandwidth() >= 44;
+    svg.append('g').selectAll('text').data(D2).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', function (r) { return y(r.wt) - 4; })
+      .attr('text-anchor', 'middle').style('font-size', '10px').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', '3px').text(function (r) { return n1(r.wt) + (wide ? ' jam' : ''); });
+    svg.append('g').selectAll('text').data(D2).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', function (r) { return y(r.wt) - 16; })
+      .attr('text-anchor', 'middle').style('font-size', '10px').style('font-weight', '600').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', '3px').text(function (r) { return n1(r.wt / 24) + (wide ? ' hari' : ''); });
+  }
+
+  function chartWtd() {
+    var host = $('c-wtd'); if (!host) return;
+    var last = d3.max(D.r, function (r) { return r.fl; }); if (!last) { host.replaceChildren(); return; }
+    var mo = sel || +last.slice(5, 7), yr = +last.slice(0, 4), dim = new Date(yr, mo, 0).getDate();
+    var endDay = (+last.slice(5, 7) === mo) ? +last.slice(8, 10) : dim;
+    $('wtd-h').textContent = 'Waiting time per hari, ' + BLNF[mo - 1] + (endDay < dim ? ' (sampai tanggal ' + endDay + ')' : '');
+    var g = d3.rollup(D.r.filter(function (r) { return r.wt != null && r.fl && +r.fl.slice(0, 4) === yr && +r.fl.slice(5, 7) === mo; }),
+      function (v) { return { wt: d3.mean(v, function (r) { return r.wt; }) / 24, mx: d3.max(v, function (r) { return r.wt; }) / 24, n: v.length, k: v.map(function (r) { return r.kapal; }) }; },
+      function (r) { return +r.fl.slice(8, 10); });
+    var days = d3.range(1, endDay + 1), R = days.filter(function (d) { return g.has(d); }).map(function (d) { var o = g.get(d); o.d = d; return o; });
+    var H = 230, m = { t: 18, r: 6, b: 24, l: 30 };
+    var f = frame(host, H), svg = f.svg, W = f.W; var tip = makeTip(host);
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang waiting time sandar per hari, ' + BLNF[mo - 1]);
+    if (!R.length) return;
+    var x = d3.scaleBand().domain(days).range([m.l, W - m.r]).padding(0.2);
+    var y = d3.scaleLinear().domain([0, d3.max(R, function (r) { return r.wt; }) * 1.12]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, function (v) { return L.format(',.1~f')(v); });
+    var every = x.step() < 16 ? 5 : x.step() < 26 ? 2 : 1;
+    svg.append('g').selectAll('text').data(days.filter(function (d) { return d === 1 || d % every === 0; })).join('text').attr('x', function (d) { return x(d) + x.bandwidth() / 2; })
+      .attr('y', H - 8).attr('text-anchor', 'middle').text(function (d) { return d; });
+    svg.append('g').selectAll('rect').data(R).join('rect').attr('x', function (r) { return x(r.d); }).attr('width', x.bandwidth())
+      .attr('y', function (r) { return y(r.wt); }).attr('height', function (r) { return y(0) - y(r.wt); }).attr('rx', 2).style('fill', 'var(--c2)');
+    if (x.step() >= 26) svg.append('g').selectAll('text').data(R).join('text').attr('x', function (r) { return x(r.d) + x.bandwidth() / 2; }).attr('y', function (r) { return y(r.wt) - 4; })
+      .attr('text-anchor', 'middle').style('font-size', '10px').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', '3px').text(function (r) { return n1(r.wt); });
+    svg.append('g').selectAll('rect').data(R).join('rect').attr('x', function (r) { return x(r.d) - x.step() * x.paddingInner() / 2; }).attr('width', x.step())
+      .attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointermove', function (ev, r) { tip.show(ev, r.d + ' ' + BLNF[mo - 1] + '\nRata-rata ' + n1(r.wt) + ' hari, tertinggi ' + n1(r.mx) + ' hari\n' + r.n + ' kapal: ' + r.k.join(', ')); })
+      .on('pointerleave', function () { tip.hide(); });
+  }
+
+  function sebab() {
+    var rows = D.c.filter(function (c) { return RUTIN.indexOf(c[2]) < 0 && (!sel || c[0] === sel); });
+    return d3.groups(rows, function (c) { return c[1] + '|' + c[2]; }).map(function (g) { return { p: g[1][0][2], k: g[1][0][1], j: Math.round(d3.sum(g[1], function (c) { return c[3]; })), raw: d3.sum(g[1], function (c) { return c[3]; }) }; })
+      .filter(function (r) { return r.j > 0; }).sort(function (a, b) { return b.j - a.j; }).slice(0, 8);
+  }
+  function drawSebab() {
+    var host = $('c-sebab'); host.replaceChildren(); var d = sebab();
+    var rutH = d3.sum(D.c.filter(function (c) { return RUTIN.indexOf(c[2]) >= 0 && (!sel || c[0] === sel); }), function (c) { return c[3]; });
+    $('sebab-cap').textContent = 'Dalam jam crane: dua crane berhenti 1 jam dihitung 2 jam. Angka kedua adalah rata-rata per kapal. Istirahat, ibadah dan libur tidak dimasukkan karena rutin (' + n0(rutH) + ' jam crane pada periode ini).';
+    if (!d.length) { host.appendChild(el('p', 'cap', 'Belum ada jam henti tercatat untuk periode ini.')); return; }
+    var max = d3.max(d, function (r) { return r.j; }), nk = subset().length;
+    d.forEach(function (r) {
+      var row = el('div', 'brow'); var nm = el('div', null, r.p); nm.appendChild(el('small', null, r.k.toLowerCase()));
+      row.appendChild(nm); var val = el('div', null, n0(r.j) + ' jam'); if (nk) val.appendChild(el('small', null, '· rata-rata ' + L.format(',.2f')(r.raw / nk) + ' jam/kapal')); row.appendChild(val);
+      var tr = el('div', 'btrack'); var fl = el('div', 'bfill'); fl.style.width = (r.j / max * 100) + '%'; tr.appendChild(fl); row.appendChild(tr); host.appendChild(row);
+    });
+  }
+
+  function drawLines(S) {
+    var tb = $('t-line'); tb.replaceChildren();
+    var cnt = d3.rollup(S, function (v) { return v.length; }, function (r) { return r.line; });
+    var all = d3.rollup(D.r, function (v) { return v.length; }, function (r) { return r.line; });
+    S = S.filter(function (r) { return all.get(r.line) >= 5; });
+    var rows = d3.groups(S, function (r) { return r.line; }).map(function (g) {
+      return { p: g[0], n: g[1].length, teus: d3.sum(g[1], function (r) { return r.teus; }), bt: avg(g[1], function (r) { return r.bt; }), bsb: avg(g[1].filter(bshOk), function (r) { return r.bshb; }) };
+    }).sort(function (a, b) { return b.teus - a.teus; });
+    var tot = d3.sum(rows, function (r) { return r.teus; });
+    var PC = ['#0f766e','#c2610c','#4a5fb0','#b42318','#7c3aed','#0e7490','#a16207','#be185d','#4d7c0f','#475569','#9333ea'];
+    var pc = $('c-pie'); pc.replaceChildren();
+    var W = 240, arc = d3.arc().innerRadius(0).outerRadius(W / 2 - 2), out = d3.arc().innerRadius(W / 2 - 30).outerRadius(W / 2 - 30);
+    var svg = d3.select(pc).append('svg').attr('width', W).attr('height', W).attr('viewBox', '0 0 ' + W + ' ' + W).attr('role', 'img').attr('aria-label', 'Market share pelayaran');
+    var gp = svg.append('g').attr('transform', 'translate(' + W / 2 + ',' + W / 2 + ')');
+    var pie = d3.pie().sort(null).value(function (r) { return r.teus; })(rows);
+    gp.selectAll('path').data(pie).join('path').attr('d', arc).attr('fill', function (d, i) { return PC[i % PC.length]; }).attr('stroke', 'var(--panel)').attr('stroke-width', 2)
+      .append('title').text(function (d) { return d.data.p + ': ' + n1(d.data.teus / tot * 100) + '%'; });
+    gp.selectAll('text').data(pie.filter(function (d) { return d.data.teus > 0; })).join('text').attr('transform', function (d) { if (d.data.teus / tot >= 0.05) return 'translate(' + arc.centroid(d) + ')'; var a = (d.startAngle + d.endAngle) / 2 * 180 / Math.PI - 90; if (a > 90) a -= 180; return 'translate(' + out.centroid(d) + ') rotate(' + a + ')'; })
+      .attr('text-anchor', 'middle').attr('dy', '0.35em').style('fill', '#fff').style('font-size', function (d) { return d.data.teus / tot >= 0.05 ? '11px' : '9.5px'; }).style('font-weight', '600').text(function (d) { return n1(d.data.teus / tot * 100) + '%'; });
+    rows.forEach(function (r, i) {
+      var tr = el('tr'); [[r.p, 0], [n0(r.n), 1], [n0(r.teus), 1], [tot ? n1(r.teus / tot * 100) + '%' : '—', 1]].forEach(function (c) { var td = el('td', c[1] ? 'n' : null, c[0]); if (!c[1] && c[0] === r.p) { var dt = el('span', 'dot'); dt.style.background = PC[i % PC.length]; td.insertBefore(dt, td.firstChild); } tr.appendChild(td); }); tb.appendChild(tr);
+    });
+  }
+
+  function drawWL(S) {
+    var host = $('wl'); host.replaceChildren();
+    var valid = S.filter(function (r) { return r.wt != null; });
+    var cnt = d3.rollup(S, function (v) { return v.length; }, function (r) { return r.line; });
+    var rows = d3.groups(valid, function (r) { return cnt.get(r.line) >= 5 ? r.line : 'Lainnya'; }).map(function (g) {
+      return { p: g[0], n: g[1].length, avg: d3.mean(g[1], function (r) { return r.wt; }), ships: g[1].slice().sort(function (a, b) { return b.wt - a.wt; }) };
+    }).filter(function (r) { return r.p !== 'Lainnya'; }).sort(function (a, b) { return b.avg - a.avg; });
+    if (!rows.length) { host.appendChild(el('p', 'cap', 'Belum ada data waiting time untuk periode ini.')); return; }
+    var max = d3.max(rows, function (r) { return r.avg; });
+    rows.forEach(function (r) {
+      var d = el('details'), s = el('summary');
+      var nm = el('div', null, r.p); nm.appendChild(el('span', 'wsub', n0(r.n) + ' kapal'));
+      var bar = el('div', 'wbar'), fill = el('i'); fill.style.width = (r.avg / max * 100) + '%'; bar.appendChild(fill);
+      s.appendChild(nm); s.appendChild(bar); var wv = el('div', 'wv', n1(r.avg) + ' jam'); wv.appendChild(el('small', null, n1(r.avg / 24) + ' hari')); s.appendChild(wv);
+      d.appendChild(s);
+      var box = el('div', 'wlist tw'), tb = el('table'), th = el('thead'), tr0 = el('tr');
+      [['Bulan', 0], ['Kapal', 0], ['Waiting (jam)', 1], ['Waiting (hari)', 1]].forEach(function (c) { tr0.appendChild(el('th', c[1] ? 'n' : null, c[0])); });
+      th.appendChild(tr0); tb.appendChild(th);
+      var body = el('tbody');
+      r.ships.slice(0, 10).forEach(function (x) {
+        var tr = el('tr'); tr.appendChild(el('td', null, BLN[x.m - 1])); tr.appendChild(el('td', null, x.kapal)); tr.appendChild(el('td', 'n', n1(x.wt))); tr.appendChild(el('td', 'n', n1(x.wt / 24))); body.appendChild(tr);
+      });
+      tb.appendChild(body); box.appendChild(tb);
+      if (r.ships.length > 10) box.appendChild(el('p', 'cap', 'dan ' + n0(r.ships.length - 10) + ' kapal lainnya dengan waiting time lebih rendah.'));
+      d.appendChild(box); host.appendChild(d);
+    });
+  }
+
+  function drawTop5(S) {
+    var host = $('c-top'); host.replaceChildren();
+    var d = S.filter(bshOk).sort(function (a, b) { return b.bshb - a.bshb; }).slice(0, 5);
+    if (!d.length) { host.appendChild(el('p', 'cap', 'Belum ada data BSH BT untuk periode ini.')); return; }
+    var max = d3.max(d, function (r) { return r.bshb; });
+    d.forEach(function (r) {
+      var row = el('div', 'brow'), nm = el('div', null, r.kapal);
+      if (r.fl) nm.appendChild(el('small', null, Number(r.fl.slice(8, 10)) + ' ' + BLN[Number(r.fl.slice(5, 7)) - 1]));
+      row.appendChild(nm); row.appendChild(el('div', 'brow-v', n1(r.bshb)));
+      var tr = el('div', 'btrack'), fl = el('div', 'bfill'); fl.style.width = (r.bshb / max * 100) + '%'; fl.style.background = 'var(--c3)'; tr.appendChild(fl); row.appendChild(tr); host.appendChild(row);
+    });
+  }
+
+  function nmK(s) { return String(s || '').toUpperCase().replace(/\s+11$/, '').replace('SIANGTAR', 'SIANTAR').replace(/\s+/g, ' ').trim(); }
+  function drawBanding() {
+    var host = $('t-banding'); host.replaceChildren();
+    var m = sel || lastM(), M = D.r.filter(function (r) { return r.m === m && r.box >= 10; });
+    var hasApp = M.some(function (r) { return r.app; }), T = hasApp ? M.filter(function (r) { return r.app === 'TOSNOS'; }) : M;
+    $('h-banding').textContent = 'BSH BT kapal ' + BLNF[m - 1] + (hasApp ? ' (TOSNOS)' : '') + ' dibanding Januari–' + (m > 1 ? BLNF[m - 2] : '') + ' kapal yang sama';
+    if (!T.length || m === 1) { $('cap-banding').textContent = 'Belum ada data untuk dibandingkan.'; return; }
+    var H = D.r.filter(function (r) { return r.m < m && r.box >= 10 && r.bshb != null; }), G = {};
+    H.forEach(function (r) { var k = nmK(r.kapal); (G[k] = G[k] || []).push(r.bshb); });
+    var rows = T.filter(function (r) { return r.bshb != null; }).map(function (r) { var h = G[nmK(r.kapal)]; return { r: r, n: h ? h.length : 0, avg: h ? d3.mean(h) : null, min: h ? d3.min(h) : null }; })
+      .sort(function (a, b) { return a.r.bshb - b.r.bshb; });
+    var cmp = rows.filter(function (x) { return x.avg != null; }), below = cmp.filter(function (x) { return x.r.bshb < x.avg; }).length, belowMin = cmp.filter(function (x) { return x.r.bshb < x.min; }).length;
+    var one = rows.filter(function (x) { return x.r.ci != null && x.r.ci < 1.1; }), many = rows.filter(function (x) { return x.r.ci != null && x.r.ci >= 1.5; });
+    $('cap-banding').textContent = rows.length + ' kunjungan' + (hasApp ? ' yang tercatat di TOSNOS' : '') + ', diurutkan dari BSH BT terendah. Rata-rata BSH BT ' + n1(d3.mean(rows, function (x) { return x.r.bshb; })) + (cmp.length ? ', sedangkan rata-rata Januari–' + BLNF[m - 2] + ' kapal yang sama ' + n1(d3.mean(cmp, function (x) { return x.avg; })) + '. ' + below + ' dari ' + cmp.length + ' kunjungan di bawah rata-rata kapal itu sendiri, dan ' + belowMin + ' di bawah BSH BT terendahnya.' : '.') +
+      (one.length && many.length ? ' Kapal dengan 1 crane rata-rata ' + n1(d3.mean(one, function (x) { return x.r.bshb; })) + ' (' + one.length + ' kunjungan), kapal dengan 1,5 crane atau lebih ' + n1(d3.mean(many, function (x) { return x.r.bshb; })) + ' (' + many.length + ' kunjungan).' : '') + ' Kunjungan di bawah 10 box tidak dihitung.';
+    var t = el('table'), th = el('thead'), hr = el('tr'), tb = el('tbody');
+    [['No', 1], ['Kapal'], ['Sandar'], ['Box', 1], ['BT (jam)', 1], ['Crane', 1], ['BSH BT', 1], ['Rata-rata Jan–' + BLN[m - 2] + ' (kunjungan)', 1], ['Selisih', 1]].forEach(function (h) { hr.appendChild(el('th', h[1] ? 'n' : null, h[0])); });
+    th.appendChild(hr); t.appendChild(th);
+    rows.forEach(function (x, i) { var r = x.r, tr = el('tr'), d = r.ft ? new Date(r.ft) : null;
+      tr.appendChild(el('td', 'n', String(i + 1))); tr.appendChild(el('td', null, r.kapal)); tr.appendChild(el('td', null, d ? d.getDate() + ' ' + BLN[d.getMonth()] : '—'));
+      [n0(r.box), f1(r.bt), r.ci == null ? '—' : n1(r.ci), f1(r.bshb), x.avg == null ? '—' : n1(x.avg) + ' (' + x.n + ')'].forEach(function (v) { tr.appendChild(el('td', 'n', v)); });
+      var sd = el('td', 'n', x.avg == null ? '—' : (r.bshb >= x.avg ? '+' : '−') + n0(Math.abs(r.bshb - x.avg) / x.avg * 100) + '%'); if (x.avg != null) sd.style.color = r.bshb < x.avg ? 'var(--bad)' : 'var(--ok)'; tr.appendChild(sd);
+      tb.appendChild(tr); });
+    t.appendChild(tb); host.appendChild(t);
+  }
+  function drawLast() {
+    var tb = $('t-last'); tb.replaceChildren(); 
+    var start = Math.max(0, D.r.length - 12);
+    D.r.slice(start).reverse().forEach(function (r, i) {
+      var idx = D.r.length - 1 - i; var tr = el('tr');
+      [[BLN[r.m - 1], 0], [r.kapal, 0], [r.line, 0], [n0(r.box), 1], [n0(r.teus), 1], [r.bshb == null ? '—' : f1(r.bshb), 1]].forEach(function (c) { tr.appendChild(el('td', c[1] ? 'n' : null, c[0])); });
+      var nt = el('td', 'note'); nt.appendChild(el('div', 'clamp', r.ring || r.cat || '')); tr.appendChild(nt);
+      tb.appendChild(tr);
+    });
+  }
+
+  var QUAY = 600;
+  function borPct(a, b) {
+    if (!(b > a)) return null;
+    var iv = {}, tot = 0;
+    D.r.forEach(function (r) {
+      if (!r.ft || r.bt == null) return; var s0 = new Date(r.ft).getTime(); if (!isFinite(s0)) return;
+      (iv[r.kapal] = iv[r.kapal] || []).push([s0, s0 + r.bt * 3600000, (r.loa > 0 ? r.loa : 106) + 5]);
+    });
+    Object.keys(iv).forEach(function (k) {
+      var cs = null, ce = 0, cw = 0;
+      iv[k].sort(function (x, y) { return x[0] - y[0]; }).forEach(function (p) {
+        if (cs === null) { cs = p[0]; ce = p[1]; cw = p[2]; }
+        else if (p[0] < ce) { ce = Math.max(ce, p[1]); cw = Math.max(cw, p[2]); }
+        else { tot += cw * Math.max(0, Math.min(ce, b) - Math.max(cs, a)); cs = p[0]; ce = p[1]; cw = p[2]; }
+      });
+      if (cs !== null) tot += cw * Math.max(0, Math.min(ce, b) - Math.max(cs, a));
+    });
+    return tot / (QUAY * (b - a)) * 100;
+  }
+  function drawTop(S) {
+    var ch = $('chips'); ch.replaceChildren();
+    var months = [0]; for (var i = 1; i <= lastM(); i++) months.push(i);
+    months.forEach(function (m) {
+      var b = el('button', 'chip', m ? BLNF[m - 1] : 'Semua bulan'); b.type = 'button'; b.setAttribute('aria-pressed', String(sel === m));
+      b.addEventListener('click', function () { sel = m; render(); }); ch.appendChild(b);
+    });
+    var box = d3.sum(S, function (r) { return r.box; }), teus = sumTeus(S);
+    var bt = avg(S, function (r) { return r.bt; }), eb = avg(S, function (r) { return r.etbt; }), bsb = avg(S.filter(bshOk), function (r) { return r.bshb; });
+    var take = $('take'); take.replaceChildren();
+    function b(t) { var e = el('b', null, t); return e; }
+    [(sel ? BLNF[sel - 1] + ': ' : 'Januari sampai ' + BLNF[lastM() - 1] + ': '), b(n0(S.length)), ' kapal dan ', b(n0(box)), ' box. Waktu sandar rata-rata ', b(f1(bt)), ' jam, ', b(eb == null ? '—' : n1(eb) + '%'), ' di antaranya bongkar muat efektif, dengan produktivitas kapal (BSH BT) ', b(f1(bsb)), ' box per jam.'].forEach(function (p) { take.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
+    var tg = sel ? TGTM[sel - 1] : TGT, sisa = tg - teus;
+    var ld = lastDay(), yr = ld ? ld.getFullYear() : 2026;
+    var endD = sel ? new Date(yr, sel, 0) : new Date(yr, 11, 31), hari = ld ? Math.round((endD - ld) / 86400000) : 0;
+    var sisaNote = sisa <= 0 ? 'target sudah tercapai' : (hari > 0 && (!sel || sel === ld.getMonth() + 1) ? 'perlu ' + n0(sisa / hari) + ' TEUs per hari dalam ' + hari + ' hari tersisa' : 'tidak tercapai');
+    var bCut = ld ? ld.getTime() : null, bA = sel ? new Date(yr, sel - 1, 1).getTime() : new Date(yr, 0, 1).getTime(), bE = sel ? new Date(yr, sel, 1).getTime() : null;
+    var bB = bCut == null ? null : (sel ? Math.min(bE, bCut) : bCut), bor = bB == null ? null : borPct(bA, bB), bLast = bor == null ? null : new Date(bB - 86400000);
+    var borNote = '4 tambatan' + (bor == null ? '' : ', ' + (sel ? (bB >= bE ? BLNF[sel - 1] : '1–' + bLast.getDate() + ' ' + BLNF[sel - 1]) : '1 Januari–' + bLast.getDate() + ' ' + BLNF[bLast.getMonth()]));
+    var BM = BORF.slice(), bNov = null;
+    if (bCut != null) for (var mm = BORF.length + 1; mm <= 12; mm++) {
+      var ms0 = new Date(yr, mm - 1, 1).getTime(), me0 = Math.min(new Date(yr, mm, 1).getTime(), bCut);
+      if (me0 > ms0) { BM[mm - 1] = borPct(ms0, me0); if (me0 < new Date(yr, mm, 1).getTime()) bNov = { m: mm, d: new Date(me0 - 86400000).getDate() }; }
+    }
+    var bVals = BM.filter(function (v) { return v != null; }), bv = sel ? BM[sel - 1] : (bVals.length ? d3.mean(bVals) : null);
+    var bn = sel ? (BM[sel - 1] == null ? 'belum ada data' : (sel > BORF.length ? (bNov && bNov.m === sel ? '1–' + bNov.d + ' ' + BLNF[sel - 1] : BLNF[sel - 1]) + ', dari data kapal' : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[bVals.length - 1];
+    var k = $('kpis'); k.replaceChildren();
+    [['Kapal dilayani', n0(S.length), sel ? BLNF[sel - 1] : 'seluruh periode'], ['Total box', n0(box), 'bongkar dan muat'], ['Total TEUs', nT(teus), 'bongkar dan muat'], ['Capaian target TEUs', n1(teus / (sel ? TGTM[sel - 1] : TGT) * 100) + '%', sel ? 'dari target ' + BLNF[sel - 1] + ' ' + n0(TGTM[sel - 1]) + ' TEUs' : 'dari target 2026 ' + n0(TGT) + ' TEUs', teus / (sel ? TGTM[sel - 1] : TGT)], [sisa > 0 ? 'Kekurangan TEUs' : 'Kelebihan TEUs', nT(Math.abs(sisa)), sisaNote], ['BOR', bv == null ? '—' : n1(bv) + '%', bn], ['YOR', sel ? (YOR[sel - 1] == null ? '—' : n1(YOR[sel - 1]) + '%') : n1(d3.mean(YOR)) + '%', sel ? BLNF[sel - 1] : 'rata-rata Januari–' + BLNF[YOR.length - 1]], ['Dwelling time', sel ? (sel > DWT.bf.length ? '—' : n1(dwt(sel - 1).v) + ' hari') : n1(d3.mean(DWT.bf, function (v, i) { return dwt(i).v; })) + ' hari', sel ? (sel > DWT.bf.length ? 'belum ada data' : (sel === DWT.bf.length && DWTP ? DWTP : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[DWT.bf.length - 1]],
+     ['Waktu sandar (BT)', f1(bt), 'jam rata-rata per kapal'], ['Waktu efektif (ET/BT)', eb == null ? '—' : n1(eb) + '%', 'dari waktu sandar'], ['Produktivitas kapal (BSH BT)', f1(bsb), 'box per jam sandar']].forEach(function (c) {
+      var d = el('div', 'card'); d.appendChild(el('div', 'kl', c[0])); d.appendChild(el('div', 'kv', c[1])); d.appendChild(el('div', 'kn', c[2])); if (c[3] != null) { var tr = el('div', 'btrack'); tr.style.marginTop = '8px'; var fl = el('div', 'bfill'); fl.style.width = Math.min(100, c[3] * 100) + '%'; tr.appendChild(fl); d.appendChild(tr); } k.appendChild(d);
+    });
+    $('stamp').textContent = 'Diperbarui ' + new Date(D.u).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB' + (D.f ? ' dari ' + D.f : '');
+  }
+
+  function pct(p, short) { var a = Math.abs(p); return (p < 0 ? '−' : '+') + (short && a >= 1 ? n0(a) : n1(a)) + '%'; }
+  function chartYoy() {
+    var host = $('c-yoy'); if (!host) return;
+    var H = 250, m = { t: 22, r: 6, b: 24, l: 34 };
+    var f = frame(host, H, legend([['2025', 'var(--y25)'], ['2026', 'var(--c1)']])), svg = f.svg, W = f.W; var tip = makeTip(host);
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang TEUs per bulan, Januari sampai November 2025 dibanding 2026. TEUs 2026 lebih tinggi di 9 dari 11 bulan.');
+    var R = YOY.bln.map(function (v, i) { return { m: i + 1, a: v[0], b: v[1], p: (v[1] / v[0] - 1) * 100 }; });
+    var x = d3.scaleBand().domain(R.map(function (r) { return r.m; })).range([m.l, W - m.r]).paddingInner(0.24).paddingOuter(0.08);
+    var xi = d3.scaleBand().domain([0, 1]).range([0, x.bandwidth()]).paddingInner(0.1);
+    var y = d3.scaleLinear().domain([0, d3.max(R, function (r) { return Math.max(r.a, r.b); }) * 1.14]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, function (v) { return n0(v / 1000); });
+    svg.append('g').selectAll('text').data(R).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    var g = svg.append('g').selectAll('g').data(R).join('g').attr('transform', function (r) { return 'translate(' + x(r.m) + ',0)'; });
+    [['a', 'var(--y25)', 0], ['b', 'var(--c1)', 1]].forEach(function (s) {
+      g.append('rect').attr('x', xi(s[2])).attr('width', xi.bandwidth()).attr('y', function (r) { return y(r[s[0]]); })
+        .attr('height', function (r) { return y(0) - y(r[s[0]]); }).attr('rx', 2).style('fill', s[1]);
+    });
+    var short = x.bandwidth() < 46;
+    var prev = null;
+    g.append('text').attr('x', x.bandwidth() / 2).attr('y', function (r) { return y(Math.max(r.a, r.b)) - 6; }).attr('text-anchor', 'middle')
+      .style('font-size', short ? '10px' : '10.5px').style('font-weight', '600').style('fill', 'var(--fg)').text(function (r) { return pct(r.p, short); })
+      .each(function (r) {
+        var bb = this.getBBox(), x0 = x(r.m) + bb.x, yy = +this.getAttribute('y');
+        if (prev && x0 < prev.x1 + 3 && Math.abs(yy - prev.y) < 12) { yy = prev.y - 12; this.setAttribute('y', yy); }
+        prev = { x1: x0 + bb.width, y: yy };
+      });
+    g.append('rect').attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointermove', function (ev, r) { tip.show(ev, BLNF[r.m - 1] + '\n2025: ' + n0(r.a) + ' TEUs\n2026: ' + n0(r.b) + ' TEUs (' + pct(r.p) + ')' + (YOY.cat[r.m] ? '\n' + YOY.cat[r.m] : '')); })
+      .on('pointerleave', function () { tip.hide(); });
+    var t = el('table', 'sr'), hr = el('tr');
+    ['Bulan', '2025', '2026', 'Perubahan'].forEach(function (h) { hr.appendChild(el('th', null, h)); }); t.appendChild(hr);
+    R.forEach(function (r) { var tr = el('tr'); [BLNF[r.m - 1], n0(r.a), n0(r.b), pct(r.p)].forEach(function (c) { tr.appendChild(el('td', null, c)); }); t.appendChild(tr); });
+    host.appendChild(t);
+  }
+  function dvBars(id, rows, o) {
+    o = o || {};
+    var host = $(id); if (!host) return;
+    host.replaceChildren(); var tip = makeTip(host);
+    var lo = Math.min(0, d3.min(rows, function (r) { return r.v; })), hi = Math.max(0, d3.max(rows, function (r) { return r.v; }));
+    var span = (hi - lo) || 1, z = -lo / span * 100;
+    rows.forEach(function (r) {
+      var row = el('div', 'dvr' + (r.tot ? ' tot' : '')), lab = el('span', null, r.t);
+      if (r.s) lab.appendChild(el('small', null, r.s));
+      var w = Math.abs(r.v) / span * 100, tr = el('div', 'dvt'), bar = el('i', r.v < 0 ? 'neg' : (r.c || null)), zl = el('b');
+      bar.style.left = (r.v < 0 ? z - w : z) + '%'; bar.style.width = Math.max(w, 0.8) + '%'; zl.style.left = z + '%';
+      tr.appendChild(bar); if (lo < 0) tr.appendChild(zl);
+      row.appendChild(lab); row.appendChild(el('span', 'brow-v', (o.plain ? '' : (r.v < 0 ? '−' : '+')) + (o.fmt || n0)(Math.abs(r.v)) + (o.unit || ' TEUs'))); row.appendChild(tr);
+      if (r.tip) { row.addEventListener('pointermove', function (ev) { tip.show(ev, r.tip); }); row.addEventListener('pointerleave', function () { tip.hide(); }); }
+      host.appendChild(row);
+    });
+  }
+  function tgl(d) { return d.getDate() + ' ' + BLNF[d.getMonth()]; }
+  function chartRk(F) {
+    var host = $('c-rk'); if (!host) return;
+    if (!F.length) { host.replaceChildren(); return; }
+    var H = 250, m = { t: 22, r: 8, b: 24, l: 40 };
+    var ca = 0, ct = 0;
+    var R = F.map(function (r) { var t = TGTM[r.m - 1]; ca += r.teus; ct += t; return { m: r.m, a: r.teus, t: t, p: r.teus / t * 100, c: ca / ct * 100 }; });
+    var L = R[R.length - 1];
+    var lg = el('div', 'legend');
+    [['di atas RKAP', 'var(--c1)'], ['di bawah RKAP', 'var(--c2)'], ['capaian kumulatif, kini ' + n1(L.c) + '%', 'var(--c3)', 1]].forEach(function (it) {
+      var s = el('span'), i = el('i'); i.style.background = it[1];
+      if (it[2]) { i.style.height = '3px'; i.style.verticalAlign = '3px'; i.style.width = '14px'; }
+      s.appendChild(i); s.appendChild(document.createTextNode(it[0])); lg.appendChild(s);
+    });
+    var f = frame(host, H, lg), svg = f.svg, W = f.W; var tip = makeTip(host);
+    svg.attr('role', 'img').attr('aria-label', 'Diagram capaian TEUs terhadap RKAP per bulan dan capaian kumulatif. Capaian kumulatif terakhir ' + n1(R[R.length - 1].c) + ' persen.');
+    var lo = Math.min(90, d3.min(R, function (r) { return Math.min(r.p, r.c); })) - 4, hi = Math.max(110, d3.max(R, function (r) { return Math.max(r.p, r.c); })) + 6;
+    var y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
+    var x = d3.scaleBand().domain(R.map(function (r) { return r.m; })).range([m.l, W - m.r]).padding(0.3);
+    axes(svg, y, y.ticks(5), W, m, function (v) { return n0(v) + '%'; });
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(100)).attr('y2', y(100)).style('stroke', 'var(--fg)').style('opacity', 0.5).attr('stroke-width', 1.5);
+    svg.append('g').selectAll('text').data(R).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle')
+      .style('font-size', x.step() < 30 ? '10px' : null).text(function (r) { return BLN[r.m - 1]; });
+    svg.append('g').selectAll('rect').data(R).join('rect').attr('x', function (r) { return x(r.m); }).attr('width', x.bandwidth())
+      .attr('y', function (r) { return Math.min(y(r.p), y(100)); }).attr('height', function (r) { return Math.max(1, Math.abs(y(r.p) - y(100))); }).attr('rx', 2)
+      .style('fill', function (r) { return r.p >= 100 ? 'var(--c1)' : 'var(--c2)'; });
+    var cx = function (r) { return x(r.m) + x.bandwidth() / 2; }, short = x.bandwidth() < 40, prev = null;
+    svg.append('g').selectAll('text').data(R).join('text').attr('x', cx).attr('y', function (r) { return r.p >= 100 ? y(r.p) - 5 : y(r.p) + 13; }).attr('text-anchor', 'middle')
+      .style('font-size', short ? '9.5px' : '10.5px').style('font-weight', '600').style('fill', 'var(--fg)').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', '3px')
+      .text(function (r) { return (Math.abs(r.p - 100) < 1 || !short ? n1(r.p) : n0(r.p)) + '%'; })
+      .each(function (r) {
+        var bb = this.getBBox(), yy = +this.getAttribute('y'), up = r.p >= 100;
+        if (prev && bb.x < prev.x1 + 2 && Math.abs(yy - prev.y) < 11) { yy = up ? Math.min(yy, prev.y) - 11 : Math.max(yy, prev.y) + 11; this.setAttribute('y', yy); }
+        prev = { x1: bb.x + bb.width, y: yy };
+      });
+    svg.append('path').datum(R).attr('fill', 'none').style('stroke', 'var(--c3)').attr('stroke-width', 2).attr('d', d3.line().x(cx).y(function (r) { return y(r.c); }));
+    svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', cx).attr('cy', function (r) { return y(r.c); }).attr('r', function (r, i) { return i === R.length - 1 ? 4.5 : 3; })
+      .style('fill', 'var(--c3)').style('stroke', 'var(--panel)').attr('stroke-width', 1.5);
+    svg.append('g').selectAll('rect').data(R).join('rect').attr('x', function (r) { return x(r.m) - x.step() * x.paddingInner() / 2; }).attr('width', x.step())
+      .attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointermove', function (ev, r) { var d = r.a - r.t; tip.show(ev, BLNF[r.m - 1] + '\nRealisasi ' + n0(r.a) + ' TEUs\nRKAP ' + n0(r.t) + ' TEUs\nCapaian ' + n1(r.p) + '% (' + (d < 0 ? '−' : '+') + n0(Math.abs(d)) + ' TEUs)\nKumulatif ' + n1(r.c) + '%' + (RK.cat[r.m] ? '\n' + RK.cat[r.m] : '')); })
+      .on('pointerleave', function () { tip.hide(); });
+  }
+  function drawRk() {
+    if (!$('c-rk')) return;
+    var M = monthly(), ld = lastDay();
+    if (!ld) { chartRk([]); return; }
+    var yr = ld.getFullYear(), cm = ld.getMonth() + 1, dim = new Date(yr, cm, 0).getDate();
+    chartRk(M.filter(function (r) { return r.m < cm || (r.m === cm && ld.getDate() >= dim); }));
+    dvBars('c-r1', RK.uk); dvBars('c-r2', RK.ar);
+    var out = $('rk-out'); out.replaceChildren();
+    var ytd = sumTeus(D.r), sisa = TGT - ytd, hari = Math.round((new Date(yr, 11, 31) - ld) / 86400000);
+    var mtd = sumTeus(D.r.filter(function (r) { return r.m === cm; })), dEl = ld.getDate();
+    var prev = M.filter(function (r) { return r.m < cm || (r.m === cm && ld.getDate() >= dim); }).slice(-4), dPrev = d3.sum(prev, function (r) { return new Date(yr, r.m, 0).getDate(); });
+    var doy = Math.round((ld - new Date(yr, 0, 1)) / 86400000) + 1;
+    if (sisa <= 0 || hari <= 0) {
+      $('c-r3').replaceChildren();
+      out.textContent = sisa <= 0 ? 'Target setahun 589.966 TEUs sudah tercapai: realisasi ' + n0(ytd) + ' TEUs (' + n1(ytd / TGT * 100) + '%).' : 'Realisasi setahun ' + n0(ytd) + ' TEUs, ' + n1(ytd / TGT * 100) + '% dari RKAP.';
+      return;
+    }
+    var need = sisa / hari, paces = [];
+    if (prev.length) paces.push({ t: prev.length > 1 ? BLNF[prev[0].m - 1] + '–' + BLNF[prev[prev.length - 1].m - 1] : BLNF[prev[0].m - 1], v: d3.sum(prev, function (r) { return r.teus; }) / dPrev });
+    if (dim > dEl) paces.push({ t: BLNF[cm - 1], s: 'sampai tanggal ' + dEl, v: mtd / dEl });
+    paces.push({ t: 'Sejak Januari', v: ytd / doy });
+    dvBars('c-r3', [{ t: 'Dibutuhkan', s: 'sampai 31 Desember', v: need, c: 'ref' }].concat(paces), { unit: ' TEUs per hari', plain: 1 });
+    var vs = paces.map(function (p) { return p.v; }), pLo = d3.min(vs), pHi = d3.max(vs);
+    var day = 86400000, dA = new Date(ld.getTime() + sisa / pHi * day), dB = new Date(ld.getTime() + sisa / pLo * day);
+    var P1 = ytd + pLo * hari, P2 = ytd + pHi * hari, rng = function (a, b, f) { return f(a) === f(b) ? f(a) : f(a) + '–' + f(b); };
+    var t = 'Sampai ' + tgl(ld) + ' realisasi ' + nT(ytd) + ' TEUs, ' + n0(ytd / TGT * 100) + '% dari RKAP setahun. Sisa ' + nT(sisa) + ' TEUs perlu dicapai dalam ' + hari + ' hari, atau ' + n0(need) + ' TEUs per hari. ';
+    if (pLo >= need) {
+      var b1 = Math.round((new Date(yr, 11, 31) - dB) / day), b2 = Math.round((new Date(yr, 11, 31) - dA) / day);
+      t += 'Laju sekarang ' + rng((pLo / need - 1) * 100, (pHi / need - 1) * 100, n0) + '% di atas kebutuhan itu, jadi target diperkirakan tercapai sekitar ' +
+        (dA.getMonth() === dB.getMonth() ? rng(dA.getDate(), dB.getDate(), String) + ' ' + BLNF[dB.getMonth()] : tgl(dA) + '–' + tgl(dB)) +
+        ' dan akhir tahun ditutup sekitar ' + rng(P1 / 1000, P2 / 1000, n0) + ' ribu TEUs. Cadangannya ' + (b2 <= 10 ? 'hanya ' : 'sekitar ') + rng(b1, b2, String) + ' hari operasi.';
+    } else if (pHi < need) {
+      t += 'Laju sekarang di bawah kebutuhan itu. Tanpa kenaikan laju, akhir tahun diperkirakan ' + rng(P1 / 1000, P2 / 1000, n0) + ' ribu TEUs (' + rng(P1 / TGT * 100, P2 / TGT * 100, n0) + '% RKAP).';
+    } else {
+      t += 'Sebagian laju sekarang di bawah kebutuhan itu, jadi target setahun belum aman: perkiraan akhir tahun ' + rng(P1 / 1000, P2 / 1000, n0) + ' ribu TEUs (' + rng(P1 / TGT * 100, P2 / TGT * 100, n0) + '% RKAP).';
+    }
+    if (dim > dEl) {
+      var tM = TGTM[cm - 1], needM = (tM - mtd) / (dim - dEl), pM = mtd / dEl;
+      t += ' Bulan berjalan: ' + BLNF[cm - 1] + ' sampai tanggal ' + dEl + ' mencatat ' + n0(mtd) + ' TEUs, atau ' + n0(pM) + ' TEUs per hari. ' +
+        (mtd >= tM ? 'Target ' + BLNF[cm - 1] + ' sudah tercapai.' : 'Untuk mencapai target ' + BLNF[cm - 1] + ' (' + n0(tM) + ' TEUs), sisa bulan perlu ' + n0(needM) + ' TEUs per hari' + (needM > pM ? ', lebih tinggi dari laju sekarang.' : ', masih di bawah laju sekarang.'));
+    }
+    out.textContent = t;
+  }
+
+  // ---------- kinerja keuangan ----------
+  function finMonthly(c) { return c.map(function (v, i) { return i ? v - c[i - 1] : v; }); }
+  function srTable(host, head, rows) {
+    var w = el('div', 'sr'), t = el('table'), hr = el('tr');
+    head.forEach(function (h) { hr.appendChild(el('th', null, h)); }); t.appendChild(hr);
+    rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (c) { tr.appendChild(el('td', null, c)); }); t.appendChild(tr); });
+    w.appendChild(t); host.appendChild(w);
+  }
+  function chartFin1() {
+    var host = $('c-fin1'); if (!host) return;
+    var b26 = FIN.p26.map(function (p, i) { return p - FIN.l26[i]; });
+    var P = finMonthly(FIN.p26), B = finMonthly(b26), P5 = finMonthly(FIN.p25), B5 = finMonthly(FIN.b25);
+    var R = P.map(function (p, i) { return { m: i + 1, p: p, b: B[i], l: p - B[i], p5: P5[i], b5: B5[i] }; });
+    var H = 250, m = { t: 24, r: 6, b: 24, l: 30 };
+    var f = frame(host, H, legend([['Pendapatan usaha', 'var(--w3)'], ['Beban usaha', 'var(--w1)']])), svg = f.svg, W = f.W, tip = makeTip(host);
+    var hi = R.reduce(function (a, r) { return r.l > a.l ? r : a; });
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang pendapatan dan beban usaha per bulan, Januari sampai Oktober 2026, dalam miliar rupiah. Laba usaha bulanan tertinggi ' + BLNF[hi.m - 1] + ' ' + n1(hi.l) + ' miliar. Pendapatan Oktober ' + n1(R[R.length - 1].p) + ' miliar.');
+    var x = d3.scaleBand().domain(R.map(function (r) { return r.m; })).range([m.l, W - m.r]).paddingInner(0.24).paddingOuter(0.08);
+    var xi = d3.scaleBand().domain([0, 1]).range([0, x.bandwidth()]).paddingInner(0.12);
+    var y = d3.scaleLinear().domain([0, d3.max(R, function (r) { return Math.max(r.p, r.b); }) * 1.15]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, function (v) { return n0(v); });
+    svg.append('g').selectAll('text').data(R).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    var g = svg.append('g').selectAll('g').data(R).join('g').attr('transform', function (r) { return 'translate(' + x(r.m) + ',0)'; });
+    [['p', 'var(--w3)', 0], ['b', 'var(--w1)', 1]].forEach(function (s) {
+      g.append('rect').attr('x', xi(s[2])).attr('width', xi.bandwidth()).attr('y', function (r) { return y(r[s[0]]); })
+        .attr('height', function (r) { return y(0) - y(r[s[0]]); }).attr('rx', 2).style('fill', s[1]);
+    });
+    var short = x.bandwidth() < 40;
+    g.append('text').attr('x', x.bandwidth() / 2).attr('y', function (r) { return y(Math.max(r.p, r.b)) - 6; }).attr('text-anchor', 'middle')
+      .style('font-size', short ? '9.5px' : '10.5px').style('font-weight', '600').style('fill', 'var(--fg)')
+      .text(function (r) { return (r.l < 0 ? '−' : '+') + n1(Math.abs(r.l)); });
+    g.append('rect').attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointermove', function (ev, r) { tip.show(ev, BLNF[r.m - 1] + ' 2026\nPendapatan Rp ' + n1(r.p) + ' M (2025: ' + n1(r.p5) + ')\nBeban Rp ' + n1(r.b) + ' M (2025: ' + n1(r.b5) + ')\nLaba usaha Rp ' + n1(r.l) + ' M\nOperating ratio ' + n1(r.b / r.p * 100) + '%' + (FIN.cat[r.m] ? '\n' + FIN.cat[r.m] : '')); })
+      .on('pointerleave', function () { tip.hide(); });
+    srTable(host, ['Bulan 2026', 'Pendapatan usaha (M)', 'Beban usaha (M)', 'Laba usaha (M)', 'Operating ratio'],
+      R.map(function (r) { return [BLNF[r.m - 1], n1(r.p), n1(r.b), n1(r.l), n1(r.b / r.p * 100) + '%']; }));
+  }
+  function chartFin2() {
+    var host = $('c-fin2'); if (!host) return;
+    var orr = function (P, Bf) { return P.map(function (p, i) { return { m: i + 1, v: Bf(i, p) / p * 100 }; }); };
+    var ser = [
+      { k: '2026', c: 'var(--w2)', d: orr(FIN.p26, function (i, p) { return p - FIN.l26[i]; }) },
+      { k: '2025', c: 'var(--y25)', d: orr(FIN.p25, function (i) { return FIN.b25[i]; }) },
+      { k: 'RKAP 2026', c: 'var(--muted)', dash: '5 4', d: orr(FIN.pr, function (i, p) { return p - FIN.lr[i]; }) }
+    ];
+    var lg = el('div', 'legend');
+    ser.forEach(function (s) {
+      var sp = el('span'), i = el('i'); i.style.width = '14px'; i.style.height = '3px'; i.style.verticalAlign = '3px';
+      i.style.background = s.dash ? 'repeating-linear-gradient(90deg,' + s.c + ' 0 4px,transparent 4px 7px)' : s.c;
+      sp.appendChild(i); sp.appendChild(document.createTextNode(s.k)); lg.appendChild(sp);
+    });
+    var H = 250, m = { t: 14, r: 78, b: 24, l: 36 };
+    var f = frame(host, H, lg), svg = f.svg, W = f.W, tip = makeTip(host);
+    var last = function (s) { return s.d[s.d.length - 1]; };
+    svg.attr('role', 'img').attr('aria-label', 'Diagram garis operating ratio kumulatif per bulan. 2026 sampai Oktober ' + n1(last(ser[0]).v) + ' persen, 2025 setahun ' + n1(last(ser[1]).v) + ' persen, RKAP 2026 sampai Oktober ' + n1(last(ser[2]).v) + ' persen.');
+    var x = d3.scalePoint().domain(d3.range(1, 13)).range([m.l, W - m.r]).padding(0.4);
+    var y = d3.scaleLinear().domain([80, 100]).range([H - m.b, m.t]);
+    axes(svg, y, [80, 85, 90, 95, 100], W, m, function (v) { return n0(v) + '%'; });
+    var narrow = x.step() < 24;
+    svg.append('g').selectAll('text').data(d3.range(1, 13)).join('text').attr('x', x).attr('y', H - 8).attr('text-anchor', 'middle')
+      .text(function (mm) { return narrow ? BLNF[mm - 1].charAt(0) : BLN[mm - 1]; });
+    var line = d3.line().x(function (d) { return x(d.m); }).y(function (d) { return y(d.v); });
+    var cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--muted)').style('opacity', 0.5).attr('stroke-width', 1).style('display', 'none');
+    ser.slice().reverse().forEach(function (s) {
+      svg.append('path').datum(s.d).attr('fill', 'none').style('stroke', s.c).attr('stroke-width', 2).attr('stroke-dasharray', s.dash || null).attr('d', line);
+      var lp = last(s);
+      svg.append('circle').attr('cx', x(lp.m)).attr('cy', y(lp.v)).attr('r', 4).style('fill', s.c).style('stroke', 'var(--panel)').attr('stroke-width', 2);
+    });
+    var labs = ser.map(function (s) { var lp = last(s); return { s: s, lp: lp, y: y(lp.v) }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 13) labs[i].y = labs[i - 1].y + 13;
+    labs.forEach(function (o) {
+      var x0 = x(o.lp.m) + 6, x1 = W - m.r + 6;
+      if (x1 - x0 > 8) svg.append('line').attr('x1', x0).attr('x2', x1 - 3).attr('y1', y(o.lp.v)).attr('y2', o.y).style('stroke', o.s.c).style('opacity', 0.6).attr('stroke-dasharray', '1 3');
+      svg.append('text').attr('x', x1).attr('y', o.y).attr('dy', '0.32em').style('font-size', '10.5px').style('fill', 'var(--fg)')
+        .text((o.s.k === 'RKAP 2026' ? 'RKAP' : o.s.k) + ' ' + n1(o.lp.v) + '%');
+    });
+    svg.append('rect').attr('x', m.l).attr('width', W - m.r - m.l).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointermove', function (ev) {
+        var px = d3.pointer(ev)[0], mm = d3.least(d3.range(1, 13), function (k) { return Math.abs(x(k) - px); });
+        cross.attr('x1', x(mm)).attr('x2', x(mm)).style('display', null);
+        var t = BLNF[mm - 1] + ' (sejak Januari)';
+        ser.forEach(function (s) { var d = s.d[mm - 1]; if (d) t += '\n' + s.k + ': ' + n1(d.v) + '%'; });
+        tip.show(ev, t);
+      })
+      .on('pointerleave', function () { cross.style('display', 'none'); tip.hide(); });
+    srTable(host, ['Bulan', '2025', '2026', 'RKAP 2026'], d3.range(1, 13).map(function (mm) {
+      return [BLNF[mm - 1]].concat(ser[1].d[mm - 1] ? n1(ser[1].d[mm - 1].v) + '%' : '—', ser[0].d[mm - 1] ? n1(ser[0].d[mm - 1].v) + '%' : '—', ser[2].d[mm - 1] ? n1(ser[2].d[mm - 1].v) + '%' : '—');
+    }));
+  }
+  function drawFin() { chartFin1(); chartFin2(); dvBars('c-fin3', FIN.gap, { unit: ' M', fmt: n1 }); }
+
+  // ---------- waktu tunggu menurut keadaan dermaga ----------
+  // Setiap jam menunggu (dari tiba sampai 3 jam sebelum first line) dibagi menurut jumlah kapal yang sedang sandar saat itu.
+  var WS = null;
+  function waitSplitCalc() {
+    if (WS) return WS;
+    var iv = D.r.filter(function (r) { return r.ft && r.bt != null && isFinite(new Date(r.ft).getTime()); }).map(function (r) { var s0 = new Date(r.ft).getTime(); return [s0, s0 + r.bt * 36e5]; });
+    var st = iv.map(function (x) { return x[0]; }).sort(d3.ascending), en = iv.map(function (x) { return x[1]; }).sort(d3.ascending);
+    var at = function (t) { return d3.bisectRight(st, t) - d3.bisectRight(en, t); };
+    var step = 6e5, out = [];
+    D.r.forEach(function (r) {
+      if (!r.ft || r.wt == null || r.bt == null) return;
+      var s0 = new Date(r.ft).getTime(); if (!isFinite(s0)) return;
+      var w = Math.max(0, r.wt), lim = s0 - 3 * 36e5, o = { m: r.m, w: w, full: 0, free: 0, emp: 0, ap: Math.min(3, w) };
+      for (var t = s0 - w * 36e5; t < lim; t += step) { var c = at(t), dh = Math.min(step, lim - t) / 36e5; if (c >= 3) o.full += dh; else if (c === 0) o.emp += dh; else o.free += dh; }
+      out.push(o);
+    });
+    WS = out; return out;
+  }
+  function wsAgg(v) { return v.length ? { n: v.length, w: d3.mean(v, function (o) { return o.w; }), full: d3.mean(v, function (o) { return o.full; }), free: d3.mean(v, function (o) { return o.free + o.emp; }), emp: d3.mean(v, function (o) { return o.emp; }), ap: d3.mean(v, function (o) { return o.ap; }) } : null; }
+  function chartWsplit() {
+    var host = $('c-wsplit'), txt = $('wsplit-txt'); if (!host) return;
+    var all = waitSplitCalc(), A = d3.groups(all, function (o) { return o.m; }).map(function (g) { var a = wsAgg(g[1]); a.m = g[0]; return a; }).sort(function (a, b) { return a.m - b.m; });
+    if (!A.length) { host.replaceChildren(); txt.textContent = ''; return; }
+    var H = 250, m = { t: 22, r: 6, b: 24, l: 34 };
+    var f = frame(host, H, legend([['Dermaga penuh (3 kapal)', 'var(--w1)'], ['Dermaga ada tempat atau tutup', 'var(--w2)'], ['Kapal bergerak dan sandar, 3 jam terakhir', 'var(--w3)']])), svg = f.svg, W = f.W, tip = makeTip(host);
+    svg.attr('role', 'img').attr('aria-label', 'Diagram batang bertumpuk rata-rata waiting time per kapal setiap bulan, dibagi menurut keadaan dermaga saat kapal menunggu.');
+    var x = d3.scaleBand().domain(A.map(function (r) { return r.m; })).range([m.l, W - m.r]).padding(0.3);
+    var y = d3.scaleLinear().domain([0, d3.max(A, function (r) { return r.full + r.free + r.ap; }) * 1.12]).nice().range([H - m.b, m.t]);
+    axes(svg, y, y.ticks(4), W, m, function (v) { return n0(v); });
+    svg.append('g').selectAll('text').data(A).join('text').attr('x', function (r) { return x(r.m) + x.bandwidth() / 2; }).attr('y', H - 8).attr('text-anchor', 'middle').text(function (r) { return BLN[r.m - 1]; });
+    var bw = Math.min(24, x.bandwidth());
+    A.forEach(function (r) {
+      var cx = x(r.m) + (x.bandwidth() - bw) / 2, base = 0;
+      var segs = [['full', 'var(--w1)'], ['free', 'var(--w2)'], ['ap', 'var(--w3)']].filter(function (sg) { return r[sg[0]] >= 0.05; });
+      var g = svg.append('g').style('opacity', sel && r.m !== sel ? 0.35 : 1);
+      segs.forEach(function (sg, i) {
+        var y0 = y(base), y1 = y(base + r[sg[0]]); base += r[sg[0]];
+        var h = Math.max(0, y0 - y1 - (i > 0 ? 2 : 0));
+        if (i === segs.length - 1) { var rr = Math.min(4, h, bw / 2); g.append('path').attr('d', 'M' + cx + ',' + (y1 + h) + 'V' + (y1 + rr) + 'Q' + cx + ',' + y1 + ' ' + (cx + rr) + ',' + y1 + 'H' + (cx + bw - rr) + 'Q' + (cx + bw) + ',' + y1 + ' ' + (cx + bw) + ',' + (y1 + rr) + 'V' + (y1 + h) + 'Z').style('fill', sg[1]); }
+        else g.append('rect').attr('x', cx).attr('y', y1).attr('width', bw).attr('height', h).style('fill', sg[1]);
+      });
+      g.append('text').attr('x', cx + bw / 2).attr('y', y(r.full + r.free + r.ap) - 5).attr('text-anchor', 'middle').style('font-size', '10px').style('font-weight', '600').style('fill', 'var(--fg)').text(n0(r.w));
+      svg.append('rect').attr('x', x(r.m) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+        .on('pointermove', function (ev) { tip.show(ev, BLNF[r.m - 1] + ': ' + n1(r.w) + ' jam · penuh ' + n1(r.full) + ' · ada tempat/tutup ' + n1(r.free) + (r.emp >= 0.1 ? ' (tutup ' + n1(r.emp) + ')' : '') + ' · bergerak dan sandar ' + n1(r.ap) + ' · ' + n0(r.n) + ' kapal'); })
+        .on('pointerleave', function () { tip.hide(); });
+    });
+    var t = el('table'), hr = el('tr');
+    ['Bulan', 'Waiting time (jam)', 'Saat dermaga penuh', 'Saat dermaga ada tempat atau tutup', 'Bergerak dan sandar', 'Kapal'].forEach(function (h) { hr.appendChild(el('th', null, h)); }); t.appendChild(hr);
+    A.forEach(function (r) { var tr = el('tr'); [BLNF[r.m - 1], n1(r.w), n1(r.full), n1(r.free), n1(r.ap), n0(r.n)].forEach(function (c) { tr.appendChild(el('td', null, c)); }); t.appendChild(tr); });
+    var srw = el('div', 'sr'); srw.appendChild(t); host.appendChild(srw);
+    var lm = lastM(), a = wsAgg(all.filter(function (o) { return o.m <= 5; })), b = lm >= 6 ? wsAgg(all.filter(function (o) { return o.m >= 6; })) : null;
+    var parts = [];
+    if (a) parts.push('Januari–Mei kapal menunggu rata-rata ' + n1(a.w) + ' jam: ' + n1(a.full) + ' jam saat dermaga penuh, ' + n1(a.free) + ' jam saat dermaga ada tempat atau tutup' + (a.emp >= 0.5 ? ' (' + n1(a.emp) + ' jam di antaranya dermaga kosong, terutama libur hari raya)' : '') + ', dan ' + n1(a.ap) + ' jam bergerak dan sandar.');
+    if (a && b) {
+      parts.push('Juni–' + BLNF[lm - 1] + ' rata-rata ' + n1(b.w) + ' jam: ' + n1(b.full) + ' jam saat dermaga penuh dan ' + n1(b.free) + ' jam saat dermaga ada tempat atau tutup.');
+      var up = b.w - a.w, upF = b.full - a.full;
+      if (up > 1) parts.push('Dari kenaikan ' + n1(up) + ' jam, ' + n1(upF) + ' jam terjadi saat dermaga penuh' + (upF >= 0.6 * up ? ', jadi kenaikan waiting time memang terutama karena dermaga penuh.' : ', jadi sebagian besar kenaikan bukan karena dermaga penuh.'));
+      parts.push('Sekitar ' + n0(b.free + b.ap) + ' jam per kapal tidak terkait dermaga penuh. Bagian ini tidak turun hanya dengan mempercepat bongkar muat.');
+    }
+    if (sel) { var sm = A.filter(function (r) { return r.m === sel; })[0]; if (sm) parts.push(BLNF[sel - 1] + ': ' + n1(sm.w) + ' jam, ' + n1(sm.full) + ' jam saat dermaga penuh dan ' + n1(sm.free) + ' jam saat dermaga ada tempat atau tutup.'); }
+    txt.textContent = parts.join(' ');
+  }
+  function drawAsof() {
+    var last = d3.max(D.r, function (r) { return r.fl; });
+    document.querySelectorAll('.asof').forEach(function (p) {
+      var w = p.querySelector('.stale'); if (w) w.remove();
+      var a = p.getAttribute('data-asof');
+      if (last && a && last > a) { var d = new Date(last + 'T00:00:00'); p.appendChild(el('span', 'stale', ' Data dashboard sekarang sampai ' + d.getDate() + ' ' + BLNF[d.getMonth()] + ' ' + d.getFullYear() + ': grafik sudah memakai data terbaru, tetapi angka di teks ini belum diperbarui.')); }
+    });
+  }
+
+  function drawYoY() { chartYoy(); dvBars('c-y1', YOY.dek); dvBars('c-y2', YOY.pel); dvBars('c-y3', YOY.jen); }
+
+  function render() {
+    var S = subset(), M = monthly();
+    drawTop(S); chartBox(M); chartProd(M); chartCall(M); chartTpc(M); chartDwt(); chartWaktu(M); chartWtd(); drawSebab(); drawLines(S); drawWL(S); drawTop5(S); drawLast(); drawBanding(); drawYoY(); drawRk(); drawFin(); chartWsplit(); drawAsof();
+  }
+
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { render(); }, 150); });
+  render();
 }
-function bars(id,rows,keys,colors,scale=1){
- const W=640,H=280,L=46,R=10,T=14,B=34,max=Math.max(...rows.flatMap(r=>keys.map(k=>r[k]/scale)))*1.12;
- const x=i=>L+i*(W-L-R)/rows.length,bw=(W-L-R)/rows.length,y=v=>T+(H-T-B)*(1-v/max);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
- for(let g=0;g<=4;g++){const v=max*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${nf.format(Math.round(v))}</text>`}
- rows.forEach((r,i)=>{keys.forEach((k,j)=>{const w=bw*.34,v=r[k]/scale;s+=`<rect x="${x(i)+bw*.13+j*w}" y="${y(v)}" width="${w-2}" height="${y(0)-y(v)}" rx="3" fill="${colors[j]}" opacity="${r.month===12?.42:1}"><title>${esc(r.label)}: ${nf.format(r[k])}</title></rect>`});
- s+=`<text x="${x(i)+bw/2}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.label.slice(0,3)}</text>`});
- $(id).innerHTML=s+"</svg>";
-}
-function lines(id,rows,series){
- const W=640,H=280,L=40,R=14,T=16,B=34,vals=rows.flatMap(r=>series.map(s=>s.get(r))),max=Math.max(...vals)*1.12;
- const x=i=>L+i*(W-L-R)/(rows.length-1),y=v=>T+(H-T-B)*(1-v/max);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
- for(let g=0;g<=4;g++){const v=max*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${df.format(v)}</text>`}
- series.forEach(se=>{s+=`<polyline fill="none" stroke="${se.color}" stroke-width="2.5" points="${rows.map((r,i)=>x(i)+","+y(se.get(r))).join(" ")}"/>`;
- rows.forEach((r,i)=>s+=`<circle cx="${x(i)}" cy="${y(se.get(r))}" r="3.5" fill="${se.color}"><title>${esc(r.label)} ${se.name}: ${df.format(se.get(r))}</title></circle>`)});
- rows.forEach((r,i)=>s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.label.slice(0,3)}</text>`);
- $(id).innerHTML=s+"</svg>";
-}
-function barRows(el,rows,fmt,cls=""){
- const max=Math.max(...rows.map(r=>r.value),1);
- el.innerHTML=rows.map(r=>`<div class="bar-row"><div>${esc(r.label)}<div class="muted">${esc(r.sub||"")}</div></div><div class="bar ${cls}"><i style="width:${Math.max(2,r.value/max*100)}%"></i></div><div class="num"><b>${fmt(r.value)}</b></div></div>`).join("")||'<p class="muted">Tidak ada data.</p>';
-}
-function group(a,key){const m=new Map();a.forEach(v=>{const k=v[key];if(!m.has(k))m.set(k,[]);m.get(k).push(v)});return m}
-function render(){
- const a=filtered(),m=+$("#f-month").value;
- $("#kpis").innerHTML=[
- ["Kunjungan",nf.format(a.length)],["Box",nf.format(sum(a,"box"))],["TEUs",nf.format(sum(a,"teus"))],
- ["Bongkar / muat",nf.format(sum(a,"bg"))+" / "+nf.format(sum(a,"ml"))],
- ["Rata-rata BT",df.format(avg(a,"bt"))+" jam"],["ET / BT",df.format(avg(a,"etbt"))+"%"],
- ["BSH ET",df.format(avg(a,"bsh"))],["BCH ET",df.format(avg(a,"bch"))],
- ["Waiting sandar",df.format(avg(a,"wt"))+" jam"],["Box / kunjungan",df.format(a.length?sum(a,"box")/a.length:0)]]
- .map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
- $("#filter-note").textContent=`Menampilkan ${nf.format(a.length)} kunjungan${m?" bulan "+BLN[m-1]:" Januari–Desember"}${$("#f-line").value?", "+$("#f-line").value:""}.`;
- const byLine=[...group(a,"line")].map(([line,vs])=>({label:line,sub:nf.format(vs.length)+" kunjungan · "+nf.format(sum(vs,"teus"))+" TEUs",value:sum(a,"teus")?sum(vs,"teus")/sum(a,"teus")*100:0})).sort((x,y)=>y.value-x.value);
- barRows($("#share"),byLine,v=>df.format(v)+"%");
- barRows($("#waiting"),[...group(a,"line")].map(([line,vs])=>({label:line,sub:nf.format(vs.length)+" kunjungan",value:avg(vs,"wt")})).sort((x,y)=>y.value-x.value),v=>df.format(v)+" jam","orange");
- barRows($("#top"),[...a].filter(v=>v.bshb).sort((x,y)=>y.bshb-x.bshb).slice(0,5).map(v=>({label:v.kapal,sub:v.line+" · "+BLN[v.m-1],value:v.bshb})),v=>df.format(v),"blue");
- const cmap=new Map();
- D.causes.filter(c=>!m||c[0]===m).forEach(c=>{const k=c[1]+"|"+c[2];cmap.set(k,(cmap.get(k)||0)+c[3])});
- barRows($("#causes"),[...cmap].map(([k,v])=>({label:k.split("|")[1],sub:k.split("|")[0],value:v})).sort((x,y)=>y.value-x.value).slice(0,12),v=>df.format(v)+" jam","orange");
- const vs=[...a].sort((x,y)=>String(y.ft||y.fl).localeCompare(String(x.ft||x.fl)));
- $("#visit-cap").textContent=`${nf.format(vs.length)} kunjungan sesuai filter; ditampilkan ${nf.format(Math.min(vs.length,100))} terbaru.`;
- $("#visits tbody").innerHTML=vs.slice(0,100).map(v=>`<tr><td class="left"><b>${esc(v.kapal)}</b>${v.cat?`<details><summary>Catatan</summary><div style="white-space:normal;min-width:260px">${esc(v.cat)}</div></details>`:""}</td><td class="left">${esc(v.line)}</td><td>${esc(v.fl||"")}</td><td>${nf.format(v.box)}</td><td>${nf.format(v.teus)}</td><td>${df.format(v.bt)}</td><td>${df.format(v.et)}</td><td>${df.format(v.it)}</td><td>${df.format(v.nt)}</td><td>${df.format(v.bsh)}</td><td>${df.format(v.bch)}</td><td>${v.wt==null?"—":df.format(v.wt)}</td></tr>`).join("");
-}
-function monthly(){
- const rows=D.monthlySummary;
- bars("#c-vol",rows,["box","teus"],["var(--c1)","var(--c2)"]);
- lines("#c-prod",rows,[{name:"BSH",color:"var(--c1)",get:r=>r.bsh},{name:"BCH",color:"var(--c2)",get:r=>r.bch}]);
- lines("#c-time",rows,[{name:"BT",color:"var(--c3)",get:r=>r.bt},{name:"ET",color:"var(--c1)",get:r=>r.et},{name:"IT+NOT",color:"var(--c2)",get:r=>r.it+r.nt}]);
- const call=rows.map(r=>({...r,teusCall:r.teus/r.calls/10}));
- bars("#c-call",call,["calls","teusCall"],["var(--c3)","var(--c2)"],1);
- const tot=k=>rows.reduce((a,r)=>a+r[k],0),w=k=>rows.reduce((a,r)=>a+r[k]*r.calls,0)/tot("calls");
- $("#tbl tbody").innerHTML=rows.map(r=>`<tr class="${r.month===12?"partial":""}"><td>${r.label}${r.month===12?"*":""}</td><td>${nf.format(r.calls)}</td><td>${nf.format(r.box)}</td><td>${nf.format(r.teus)}</td><td>${nf.format(r.bg)}</td><td>${nf.format(r.ml)}</td><td>${df.format(r.bt)}</td><td>${df.format(r.et)}</td><td>${df.format(r.it)}</td><td>${df.format(r.nt)}</td><td>${df.format(r.etbt)}</td><td>${df.format(r.bsh)}</td><td>${df.format(r.bch)}</td></tr>`).join("");
- $("#tbl tfoot").innerHTML=`<tr><td>Total / rata-rata*</td><td>${nf.format(tot("calls"))}</td><td>${nf.format(tot("box"))}</td><td>${nf.format(tot("teus"))}</td><td>${nf.format(tot("bg"))}</td><td>${nf.format(tot("ml"))}</td><td>${df.format(w("bt"))}</td><td>${df.format(w("et"))}</td><td>${df.format(w("it"))}</td><td>${df.format(w("nt"))}</td><td>${df.format(w("etbt"))}</td><td>${df.format(w("bsh"))}</td><td>${df.format(w("bch"))}</td></tr>`;
-}
-fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
- D=d;
- BLN.forEach((b,i)=>$("#f-month").insertAdjacentHTML("beforeend",`<option value="${i+1}">${b}</option>`));
- [...new Set(d.visits.map(v=>v.line))].sort().forEach(l=>$("#f-line").insertAdjacentHTML("beforeend",`<option>${esc(l)}</option>`));
- monthly();render();
-}).catch(e=>{$("#kpis").innerHTML=`<div class="card">Data tidak bisa dimuat (${esc(e.message)}). Buka lewat alamat GitHub Pages.</div>`});
-["f-month","f-line","f-q"].forEach(id=>document.getElementById(id).addEventListener("input",()=>D&&render()));
-$("#theme").onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark"};
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+fetch('data.json', { cache: 'no-store' })
+  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(function (d) { startApp(d); })
+  .catch(function () { var t = document.getElementById('take'); if (t) t.textContent = 'Data tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman ini.'; });
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

@@ -1,14 +1,14 @@
 # Kinerja Terminal Petikemas Banjarmasin
 
-Dashboard kunjungan kapal Januari–Desember 2026, diimprove dari dashboard lama buatan Claude dan diperbarui dengan data Desember.
+Dashboard kinerja kunjungan kapal 2026, berdasarkan dashboard buatan Claude dan diperbarui dengan data Desember sementara dari Google Drive `Laporankinerjakapal/desember 2026`.
 
-- `index.html`: dashboard dengan filter bulan/pelayaran/kapal, market share, waiting time, penyebab henti, dan kunjungan per kapal
-- `data.json`: ringkasan bulanan, 957 kunjungan per kapal, dan penyebab henti
+- `index.html`: dashboard utama Januari–Desember sementara, termasuk analisis Januari–November yang ditandai periodenya
+- `data.json`: 957 kunjungan (939 Januari–November + 18 Desember sementara) dan penyebab henti
+- `kapal.html` + `kapal.json`: detail kinerja per kapal Januari–November (linimasa, crane, penyebab berhenti, rekomendasi)
+- `simulasi.html`: simulasi jumlah kapal pelayaran dengan skenario Desember sementara
 - `perbarui.html`: menyiapkan `data.json` baru dari file Excel kinerja
-- `simulasi.html`: simulasi interaktif jumlah kapal pelayaran rute Surabaya–Banjarmasin, update Desember sementara
-- `manifest.webmanifest`, `sw.js`, `icons/`: bisa dipasang di Layar Utama dan dibuka offline dengan data terakhir
-- `.github/workflows/deploy-pages.yml`: deploy otomatis ke GitHub Pages setiap push ke `main`
+- `manifest.webmanifest`, `sw.js`, `icons/`: PWA, bisa dipasang di layar utama
 
-Data per 7 Desember 2026 pukul 15.45 WITA. Desember masih sementara: 18 kapal, 9.824 box, dan 11.680 TEUs. Total sementara 957 kapal, 468.078 box, dan 557.671 TEUs.
+Data per 7 Desember 2026: Desember sementara 18 kapal, 9.824 box, 11.680 TEUs (bongkar 5.108 box, muat 4.716 box). Januari–Desember sementara 957 kapal, 468.078 box, 557.672,5 TEUs. Sumber Desember: `12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx` di Drive `Laporankinerjakapal/desember 2026`.
 
 Website: https://mrendyfaisal-source.github.io/terminal-petikemas-banjarmasin/

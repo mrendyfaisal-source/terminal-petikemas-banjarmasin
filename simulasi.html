@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d24">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,7 +163,7 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
 </head>
 <body>
 <div class="wrap">
-  <nav class="back" aria-label="Navigasi"><a href="index.html">← Dashboard kinerja</a><a href="https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/kapal.html">Detail kinerja per kapal →</a></nav>
+  <nav class="back" aria-label="Navigasi"><a href="index.html">← Dashboard kinerja</a><a href="kapal.html">Detail kinerja per kapal →</a></nav>
   <header class="top">
     <h1>Kinerja terminal dan jumlah kapal pelayaran</h1>
     <p>Simulasi empat minggu di rute Surabaya – Banjarmasin. Muatan dan jadwalnya sama, hanya waktu tunggu dan sandar di TPK Banjarmasin yang berbeda: Desember 2026 sementara, Januari–Mei 2026, dan target.</p>
@@ -477,8 +477,8 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
   var BL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   if (location.hash === '#rekam' || !window.fetch) return;
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !d.visits) return;
-    var last = d.visits.reduce(function (m, r) { return r.fl && r.fl > m ? r.fl : m; }, '');
+    var rows = d && (d.r || d.visits); if (!rows) return;
+    var last = rows.reduce(function (m, r) { return r.fl && r.fl > m ? r.fl : m; }, '');
     document.querySelectorAll('.asof[data-asof]').forEach(function (p) {
       if (last && last > p.getAttribute('data-asof')) {
         var t = new Date(last + 'T00:00:00'), s = document.createElement('span');
