@@ -6,112 +6,184 @@
 <title>Kinerja Terminal Petikemas Banjarmasin 2026</title>
 <meta name="description" content="Dashboard kinerja kunjungan kapal Terminal Petikemas Banjarmasin, Januari sampai Desember 2026.">
 <meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kinerja TPK">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f4f6f7;--panel:#fff;--fg:#14212b;--muted:#586875;--line:#dce3e8;--grid:#e8edf0;--c1:#0f766e;--c2:#c2610c;--c3:#4a5fb0;--chip:#e7f1f0}
-@media(prefers-color-scheme:dark){:root{--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--c2:#fbab4c;--c3:#93a6f0;--chip:#173431;color-scheme:dark}}
+:root{--bg:#f4f6f7;--panel:#fff;--fg:#14212b;--muted:#586875;--line:#dce3e8;--grid:#e8edf0;--c1:#0f766e;--c2:#c2610c;--c3:#4a5fb0;--bad:#b42318;--ok:#15803d;--chip:#e7f1f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--c2:#fbab4c;--c3:#93a6f0;--bad:#f87171;--ok:#4ade80;--chip:#173431;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d151b;--panel:#15212a;--fg:#e5ecf1;--muted:#94a5b2;--line:#263641;--grid:#213039;--c1:#2dd4bf;--c2:#fbab4c;--c3:#93a6f0;--bad:#f87171;--ok:#4ade80;--chip:#173431;color-scheme:dark}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
 .site{max-width:1120px;margin:auto;display:flex;flex-direction:column;gap:20px}
-h1,h2{margin:0;text-wrap:balance}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.01em}h2{font-size:16px}
+h1,h2,h3{margin:0;text-wrap:balance}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.01em}h2{font-size:16px}h3{font-size:14px}
 .sub,.cap{color:var(--muted)}.sub{margin:6px 0 0}.cap{margin:4px 0 12px;font-size:13px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
 .chip{display:inline-block;background:var(--chip);color:var(--c1);font-weight:600;border-radius:999px;padding:3px 10px;font-size:12px;margin-bottom:10px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.btn,select,input{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.btn{cursor:pointer;font-weight:600}.btn:hover{border-color:var(--c1)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--c1);font-weight:600;text-decoration:none;background:var(--chip);padding:6px 11px;border-radius:999px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px;text-transform:uppercase;letter-spacing:.03em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .kpi,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kpi b{display:block;font-size:24px;line-height:1.15}.kpi span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font-size:23px;line-height:1.15}.kpi span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
 .chart{overflow-x:auto}.chart svg{min-width:520px;width:100%;height:auto;display:block}
 .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:980px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:920px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child,th.left,td.left{text-align:left}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
 tr.partial td{background:var(--chip)}tfoot td{font-weight:700;border-top:2px solid var(--line)}
-ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
-footer{color:var(--muted);font-size:12px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,1.4fr) 3fr 86px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grid)}
+.bar{height:12px;background:var(--grid);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c1);border-radius:99px}
+.bar.orange i{background:var(--c2)}.bar.blue i{background:var(--c3)}
+.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--c1)}footer{color:var(--muted);font-size:12px}
+@media(max-width:640px){.bar-row{grid-template-columns:1fr 70px}.bar-row .bar{grid-column:1/-1;order:3}}
 </style>
 </head>
 <body>
 <main class="site">
-<header>
-<span class="chip">Data per 7 Desember 2026 · 15.45 WITA</span>
+<header class="top"><div>
+<span class="chip">Data per 7 Desember 2026 · 15.45 WITA · Desember sementara</span>
 <h1>Kinerja Terminal Petikemas Banjarmasin</h1>
-<p class="sub">Ringkasan kunjungan kapal Januari–Desember 2026. Desember masih sementara: 18 kapal, 9.824 box, dan 11.680 TEUs.</p>
-</header>
+<p class="sub">957 kunjungan kapal Januari–Desember 2026: 468.078 box dan 557.671 TEUs. Desember baru 18 kapal, 9.824 box, 11.680 TEUs.</p>
+</div><button class="btn" id="theme" type="button">Mode gelap/terang</button></header>
 
-<section class="kpis" id="kpis" aria-label="Angka utama Januari sampai Desember sementara"></section>
+<nav>
+<a href="#ringkasan">Ringkasan</a><a href="#grafik">Grafik</a><a href="#pelayaran">Pelayaran</a>
+<a href="#penyebab">Penyebab henti</a><a href="#kapal">Per kapal</a><a href="perbarui.html">Perbarui data</a>
+<a href="https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/kapal.html">Detail kapal lama</a>
+<a href="https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/simulasi.html">Simulasi pelayaran</a>
+</nav>
 
-<section class="grid">
-<div class="card"><h2>Box dan TEUs per bulan</h2><p class="cap">Desember ditampilkan lebih terang karena bulan belum selesai.</p><div class="chart" id="c-vol"></div>
+<section class="filters" aria-label="Filter data">
+<label>Bulan<select id="f-month"><option value="0">Semua bulan</option></select></label>
+<label>Pelayaran<select id="f-line"><option value="">Semua pelayaran</option></select></label>
+<label>Cari kapal<input id="f-q" type="search" placeholder="Nama kapal"></label>
+</section>
+
+<section id="ringkasan"><div class="kpis" id="kpis"></div>
+<p class="cap" id="filter-note"></p></section>
+
+<section class="grid" id="grafik">
+<div class="card"><h2>Box dan TEUs per bulan</h2><p class="cap">Desember lebih terang karena bulan belum selesai.</p><div class="chart" id="c-vol"></div>
 <div class="legend"><span><i class="dot" style="background:var(--c1)"></i>Box</span><span><i class="dot" style="background:var(--c2)"></i>TEUs</span></div></div>
-<div class="card"><h2>Berth Time dan Effective Time</h2><p class="cap">Rata-rata jam per kunjungan kapal.</p><div class="chart" id="c-time"></div>
-<div class="legend"><span><i class="dot" style="background:var(--c3)"></i>BT</span><span><i class="dot" style="background:var(--c1)"></i>ET</span></div></div>
-<div class="card"><h2>Produktivitas BSH dan BCH</h2><p class="cap">Box per ship hour dan box per crane hour, basis Effective Time.</p><div class="chart" id="c-prod"></div>
+<div class="card"><h2>Produktivitas per bulan</h2><p class="cap">BSH dan BCH basis Effective Time.</p><div class="chart" id="c-prod"></div>
 <div class="legend"><span><i class="dot" style="background:var(--c1)"></i>BSH ET</span><span><i class="dot" style="background:var(--c2)"></i>BCH ET</span></div></div>
+<div class="card"><h2>Waktu sandar per bulan</h2><p class="cap">Rata-rata BT, ET, IT, dan Total NOT per kunjungan.</p><div class="chart" id="c-time"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c3)"></i>BT</span><span><i class="dot" style="background:var(--c1)"></i>ET</span><span><i class="dot" style="background:var(--c2)"></i>IT + NOT</span></div></div>
+<div class="card"><h2>Call dan TEUs per call</h2><p class="cap">Jumlah kunjungan dan rata-rata muatan tiap kunjungan.</p><div class="chart" id="c-call"></div>
+<div class="legend"><span><i class="dot" style="background:var(--c3)"></i>Call</span><span><i class="dot" style="background:var(--c2)"></i>TEUs/call ÷ 10</span></div></div>
+</section>
+
+<section class="grid" id="pelayaran">
+<div class="card"><h2>Market share pelayaran</h2><p class="cap" id="share-cap">Berdasarkan TEUs pada filter terpilih.</p><div id="share"></div></div>
+<div class="card"><h2>Waiting time sandar per pelayaran</h2><p class="cap">Rata-rata jam dari tiba sampai first line, filter terpilih.</p><div id="waiting"></div></div>
+<div class="card"><h2>5 kapal BSH BT tertinggi</h2><p class="cap">Box per jam selama Berth Time, filter terpilih.</p><div id="top"></div></div>
 <div class="card"><h2>Catatan utama</h2><ul>
 <li><b>Juli</b> tertinggi: 94 kunjungan, 46.411 box, 55.481 TEUs.</li>
-<li><b>April</b> BSH tertinggi: 42,58 box/jam. <b>Juni</b> BCH tertinggi: 33,64 box/jam.</li>
-<li><b>November</b> BT terpanjang: 23,11 jam, dengan IT 3,14 jam.</li>
-<li><b>Desember sementara</b>: 545,8 box per kunjungan, tertinggi sejauh ini, tetapi baru 18 kapal.</li>
+<li><b>April</b> BSH tertinggi 42,58; <b>Juni</b> BCH tertinggi 33,64.</li>
+<li><b>November</b> BT terpanjang 23,11 jam dan IT 3,14 jam.</li>
+<li><b>Desember sementara</b> 545,8 box/kunjungan, tetapi waiting time rata-rata 49,04 jam dari 18 kapal.</li>
+<li>Penyebab henti Desember terbesar: Rest 77,50 jam, Waiting Truck 65,02 jam, Waiting Container 35,18 jam.</li>
 <li>Januari–November final: 939 kunjungan, 458.254 box, 545.991 TEUs.</li>
 </ul></div>
 </section>
 
-<section class="card"><h2>Ringkasan per bulan</h2><p class="cap">BG = bongkar, ML = muat, BT = Berth Time, ET = Effective Time, IT = Idle Time, NT = Total NOT. Rata-rata total dihitung tertimbang jumlah kunjungan.</p>
-<div class="tw"><table id="tbl"><thead><tr>
-<th>Bulan</th><th>Kapal</th><th>Box</th><th>TEUs</th><th>BG</th><th>ML</th><th>BT</th><th>ET</th><th>IT</th><th>NT</th><th>ET/BT %</th><th>BSH</th><th>BCH</th>
-</tr></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+<section class="card" id="penyebab"><h2>Penyebab henti terbesar</h2>
+<p class="cap" id="cause-cap">Total jam NOT dan Idle Time pada bulan terpilih; semua bulan bila filter semua.</p><div id="causes"></div></section>
 
-<footer>Sumber: ringkasan bulanan Laporan Kinerja Kapal, folder Google Drive Laporankinerjakapal. Angka Desember berubah mengikuti kapal berikutnya.</footer>
+<section class="card"><h2>Ringkasan per bulan</h2>
+<p class="cap">BG bongkar, ML muat, BT Berth Time, ET Effective Time, IT Idle Time, NT Total NOT. Rata-rata total tertimbang kunjungan.</p>
+<div class="tw"><table id="tbl"><thead><tr><th>Bulan</th><th>Kapal</th><th>Box</th><th>TEUs</th><th>BG</th><th>ML</th><th>BT</th><th>ET</th><th>IT</th><th>NT</th><th>ET/BT %</th><th>BSH</th><th>BCH</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+
+<section class="card" id="kapal"><h2>Kunjungan kapal</h2>
+<p class="cap" id="visit-cap"></p>
+<div class="tw"><table id="visits"><thead><tr><th class="left">Kapal</th><th class="left">Pelayaran</th><th>First line</th><th>Box</th><th>TEUs</th><th>BT</th><th>ET</th><th>IT</th><th>NOT</th><th>BSH ET</th><th>BCH ET</th><th>Waiting</th></tr></thead><tbody></tbody></table></div></section>
+
+<footer>Sumber: ringkasan bulanan dan data per kapal Laporan Kinerja Kapal. Dashboard lama Claude diadopsi untuk market share, waiting time, penyebab henti, kunjungan per kapal, dan halaman perbarui data; angka Desember diperbarui dari rekap 18 kapal.</footer>
 </main>
 <script>
-const DATA=[
-{month:1,label:"Januari",calls:79,box:39133,teus:46890,bg:19378,ml:19755,bt:15.91,et:11.33,it:1,nt:3.58,etbt:70.74,bsh:42.52,bch:31.61},
-{month:2,label:"Februari",calls:79,box:37109,teus:44314,bg:19073,ml:18036,bt:17.19,et:11.42,it:1.17,nt:4.55,etbt:66.78,bsh:41.19,bch:32.98},
-{month:3,label:"Maret",calls:84,box:37457,teus:44654,bg:18882,ml:18575,bt:16.64,et:10.81,it:1.06,nt:4.71,etbt:64.93,bsh:40.38,bch:32.94},
-{month:4,label:"April",calls:88,box:41644,teus:49555,bg:20517,ml:21127,bt:15.92,et:11.29,it:.96,nt:3.66,etbt:70.5,bsh:42.58,bch:31.8},
-{month:5,label:"Mei",calls:83,box:40937,teus:48350,bg:20848,ml:20089,bt:17.73,et:12.56,it:1.23,nt:3.8,etbt:70.72,bsh:39.48,bch:31.36},
-{month:6,label:"Juni",calls:79,box:40710,teus:48501,bg:20384,ml:20326,bt:22.17,et:15.67,it:1.71,nt:4.71,etbt:70.24,bsh:35.17,bch:33.64},
-{month:7,label:"Juli",calls:94,box:46411,teus:55481,bg:23087,ml:23324,bt:21.58,et:14.49,it:2.06,nt:4.76,etbt:66.68,bsh:34.51,bch:29.46},
-{month:8,label:"Agustus",calls:88,box:42907,teus:51077,bg:21642,ml:21265,bt:19.97,et:13.69,it:1.66,nt:4.54,etbt:68.44,bsh:37.08,bch:29.16},
-{month:9,label:"September",calls:90,box:43701,teus:51804,bg:21893,ml:21808,bt:20.25,et:13.75,it:2.04,nt:4.44,etbt:68.36,bsh:34.69,bch:27.66},
-{month:10,label:"Oktober",calls:90,box:45107,teus:53779,bg:22364,ml:22743,bt:21.95,et:14.97,it:2.01,nt:4.96,etbt:68.16,bsh:33.43,bch:27.73},
-{month:11,label:"November",calls:85,box:43138,teus:51586,bg:21695,ml:21443,bt:23.11,et:15.46,it:3.14,nt:4.51,etbt:66.94,bsh:33.07,bch:27.45},
-{month:12,label:"Desember*",calls:18,box:9824,teus:11680,bg:5108,ml:4716,bt:22.3,et:14.78,it:3,nt:4.52,etbt:65.88,bsh:37.4,bch:28.37}];
-const nf=new Intl.NumberFormat("id-ID"), df=new Intl.NumberFormat("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
-const sum=k=>DATA.reduce((a,r)=>a+r[k],0), wavg=k=>DATA.reduce((a,r)=>a+r[k]*r.calls,0)/sum("calls");
-document.querySelector("#kpis").innerHTML=[
-["Kunjungan kapal",nf.format(sum("calls"))],["Total box",nf.format(sum("box"))],["Total TEUs",nf.format(sum("teus"))],
-["Bongkar / muat",nf.format(sum("bg"))+" / "+nf.format(sum("ml"))],["Rata-rata BT",df.format(wavg("bt"))+" jam"],
-["ET / BT",df.format(wavg("etbt"))+"%"],["BSH ET",df.format(wavg("bsh"))],["BCH ET",df.format(wavg("bch"))]]
-.map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function bars(id,keys,colors){
- const W=640,H=280,L=46,R=10,T=14,B=34,max=Math.max(...DATA.flatMap(r=>keys.map(k=>r[k])))*1.12;
- const x=i=>L+i*(W-L-R)/12, bw=(W-L-R)/12, y=v=>T+(H-T-B)*(1-v/max);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik batang per bulan">`;
+const BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const nf=new Intl.NumberFormat("id-ID"),df=new Intl.NumberFormat("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D=null;
+const avg=(a,k)=>a.length?a.reduce((x,r)=>x+(+r[k]||0),0)/a.length:0;
+const sum=(a,k)=>a.reduce((x,r)=>x+(+r[k]||0),0);
+function filtered(){
+ const m=+$("f-month").value,line=$("f-line").value,q=$("f-q").value.trim().toLowerCase();
+ return D.visits.filter(v=>(!m||v.m===m)&&(!line||v.line===line)&&(!q||v.kapal.toLowerCase().includes(q)));
+}
+function bars(id,rows,keys,colors,scale=1){
+ const W=640,H=280,L=46,R=10,T=14,B=34,max=Math.max(...rows.flatMap(r=>keys.map(k=>r[k]/scale)))*1.12;
+ const x=i=>L+i*(W-L-R)/rows.length,bw=(W-L-R)/rows.length,y=v=>T+(H-T-B)*(1-v/max);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
  for(let g=0;g<=4;g++){const v=max*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${nf.format(Math.round(v))}</text>`}
- DATA.forEach((r,i)=>{keys.forEach((k,j)=>{const w=bw*.32;s+=`<rect x="${x(i)+bw*.14+j*w}" y="${y(r[k])}" width="${w-2}" height="${y(0)-y(r[k])}" rx="3" fill="${colors[j]}" opacity="${r.month===12?.42:1}"><title>${esc(r.label)}: ${nf.format(r[k])}</title></rect>`});
+ rows.forEach((r,i)=>{keys.forEach((k,j)=>{const w=bw*.34,v=r[k]/scale;s+=`<rect x="${x(i)+bw*.13+j*w}" y="${y(v)}" width="${w-2}" height="${y(0)-y(v)}" rx="3" fill="${colors[j]}" opacity="${r.month===12?.42:1}"><title>${esc(r.label)}: ${nf.format(r[k])}</title></rect>`});
  s+=`<text x="${x(i)+bw/2}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.label.slice(0,3)}</text>`});
- document.querySelector(id).innerHTML=s+"</svg>";
+ $(id).innerHTML=s+"</svg>";
 }
-function lines(id,keys,colors){
- const W=640,H=280,L=40,R=14,T=16,B=34,vals=DATA.flatMap(r=>keys.map(k=>r[k])),max=Math.max(...vals)*1.12,min=0;
- const x=i=>L+i*(W-L-R)/11,y=v=>T+(H-T-B)*(1-(v-min)/(max-min));
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik garis per bulan">`;
- for(let g=0;g<=4;g++){const v=min+(max-min)*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${df.format(v)}</text>`}
- keys.forEach((k,j)=>{s+=`<polyline fill="none" stroke="${colors[j]}" stroke-width="2.5" points="${DATA.map((r,i)=>x(i)+","+y(r[k])).join(" ")}"/>`;
- DATA.forEach((r,i)=>{s+=`<circle cx="${x(i)}" cy="${y(r[k])}" r="3.5" fill="${colors[j]}"><title>${esc(r.label)} ${k.toUpperCase()}: ${df.format(r[k])}</title></circle>`})});
- DATA.forEach((r,i)=>{s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.label.slice(0,3)}</text>`});
- document.querySelector(id).innerHTML=s+"</svg>";
+function lines(id,rows,series){
+ const W=640,H=280,L=40,R=14,T=16,B=34,vals=rows.flatMap(r=>series.map(s=>s.get(r))),max=Math.max(...vals)*1.12;
+ const x=i=>L+i*(W-L-R)/(rows.length-1),y=v=>T+(H-T-B)*(1-v/max);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let g=0;g<=4;g++){const v=max*g/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${df.format(v)}</text>`}
+ series.forEach(se=>{s+=`<polyline fill="none" stroke="${se.color}" stroke-width="2.5" points="${rows.map((r,i)=>x(i)+","+y(se.get(r))).join(" ")}"/>`;
+ rows.forEach((r,i)=>s+=`<circle cx="${x(i)}" cy="${y(se.get(r))}" r="3.5" fill="${se.color}"><title>${esc(r.label)} ${se.name}: ${df.format(se.get(r))}</title></circle>`)});
+ rows.forEach((r,i)=>s+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.label.slice(0,3)}</text>`);
+ $(id).innerHTML=s+"</svg>";
 }
-bars("#c-vol",["box","teus"],["var(--c1)","var(--c2)"]);
-lines("#c-time",["bt","et"],["var(--c3)","var(--c1)"]);
-lines("#c-prod",["bsh","bch"],["var(--c1)","var(--c2)"]);
-document.querySelector("#tbl tbody").innerHTML=DATA.map(r=>`<tr class="${r.month===12?"partial":""}"><td>${r.label}</td><td>${nf.format(r.calls)}</td><td>${nf.format(r.box)}</td><td>${nf.format(r.teus)}</td><td>${nf.format(r.bg)}</td><td>${nf.format(r.ml)}</td><td>${df.format(r.bt)}</td><td>${df.format(r.et)}</td><td>${df.format(r.it)}</td><td>${df.format(r.nt)}</td><td>${df.format(r.etbt)}</td><td>${df.format(r.bsh)}</td><td>${df.format(r.bch)}</td></tr>`).join("");
-document.querySelector("#tbl tfoot").innerHTML=`<tr><td>Total / rata-rata*</td><td>${nf.format(sum("calls"))}</td><td>${nf.format(sum("box"))}</td><td>${nf.format(sum("teus"))}</td><td>${nf.format(sum("bg"))}</td><td>${nf.format(sum("ml"))}</td><td>${df.format(wavg("bt"))}</td><td>${df.format(wavg("et"))}</td><td>${df.format(wavg("it"))}</td><td>${df.format(wavg("nt"))}</td><td>${df.format(wavg("etbt"))}</td><td>${df.format(wavg("bsh"))}</td><td>${df.format(wavg("bch"))}</td></tr>`;
+function barRows(el,rows,fmt,cls=""){
+ const max=Math.max(...rows.map(r=>r.value),1);
+ el.innerHTML=rows.map(r=>`<div class="bar-row"><div>${esc(r.label)}<div class="muted">${esc(r.sub||"")}</div></div><div class="bar ${cls}"><i style="width:${Math.max(2,r.value/max*100)}%"></i></div><div class="num"><b>${fmt(r.value)}</b></div></div>`).join("")||'<p class="muted">Tidak ada data.</p>';
+}
+function group(a,key){const m=new Map();a.forEach(v=>{const k=v[key];if(!m.has(k))m.set(k,[]);m.get(k).push(v)});return m}
+function render(){
+ const a=filtered(),m=+$("f-month").value;
+ $("#kpis").innerHTML=[
+ ["Kunjungan",nf.format(a.length)],["Box",nf.format(sum(a,"box"))],["TEUs",nf.format(sum(a,"teus"))],
+ ["Bongkar / muat",nf.format(sum(a,"bg"))+" / "+nf.format(sum(a,"ml"))],
+ ["Rata-rata BT",df.format(avg(a,"bt"))+" jam"],["ET / BT",df.format(avg(a,"etbt"))+"%"],
+ ["BSH ET",df.format(avg(a,"bsh"))],["BCH ET",df.format(avg(a,"bch"))],
+ ["Waiting sandar",df.format(avg(a,"wt"))+" jam"],["Box / kunjungan",df.format(a.length?sum(a,"box")/a.length:0)]]
+ .map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+ $("#filter-note").textContent=`Menampilkan ${nf.format(a.length)} kunjungan${m?" bulan "+BLN[m-1]:" Januari–Desember"}${$("f-line").value?", "+$("f-line").value:""}.`;
+ const byLine=[...group(a,"line")].map(([line,vs])=>({label:line,sub:nf.format(vs.length)+" kunjungan · "+nf.format(sum(vs,"teus"))+" TEUs",value:sum(a,"teus")?sum(vs,"teus")/sum(a,"teus")*100:0})).sort((x,y)=>y.value-x.value);
+ barRows($("#share"),byLine,v=>df.format(v)+"%");
+ barRows($("#waiting"),[...group(a,"line")].map(([line,vs])=>({label:line,sub:nf.format(vs.length)+" kunjungan",value:avg(vs,"wt")})).sort((x,y)=>y.value-x.value),v=>df.format(v)+" jam","orange");
+ barRows($("#top"),[...a].filter(v=>v.bshb).sort((x,y)=>y.bshb-x.bshb).slice(0,5).map(v=>({label:v.kapal,sub:v.line+" · "+BLN[v.m-1],value:v.bshb})),v=>df.format(v),"blue");
+ const cmap=new Map();
+ D.causes.filter(c=>!m||c[0]===m).forEach(c=>{const k=c[1]+"|"+c[2];cmap.set(k,(cmap.get(k)||0)+c[3])});
+ barRows($("#causes"),[...cmap].map(([k,v])=>({label:k.split("|")[1],sub:k.split("|")[0],value:v})).sort((x,y)=>y.value-x.value).slice(0,12),v=>df.format(v)+" jam","orange");
+ const vs=[...a].sort((x,y)=>String(y.ft||y.fl).localeCompare(String(x.ft||x.fl)));
+ $("#visit-cap").textContent=`${nf.format(vs.length)} kunjungan sesuai filter; ditampilkan ${nf.format(Math.min(vs.length,100))} terbaru.`;
+ $("#visits tbody").innerHTML=vs.slice(0,100).map(v=>`<tr><td class="left"><b>${esc(v.kapal)}</b>${v.cat?`<details><summary>Catatan</summary><div style="white-space:normal;min-width:260px">${esc(v.cat)}</div></details>`:""}</td><td class="left">${esc(v.line)}</td><td>${esc(v.fl||"")}</td><td>${nf.format(v.box)}</td><td>${nf.format(v.teus)}</td><td>${df.format(v.bt)}</td><td>${df.format(v.et)}</td><td>${df.format(v.it)}</td><td>${df.format(v.nt)}</td><td>${df.format(v.bsh)}</td><td>${df.format(v.bch)}</td><td>${v.wt==null?"—":df.format(v.wt)}</td></tr>`).join("");
+}
+function monthly(){
+ const rows=D.monthlySummary;
+ bars("#c-vol",rows,["box","teus"],["var(--c1)","var(--c2)"]);
+ lines("#c-prod",rows,[{name:"BSH",color:"var(--c1)",get:r=>r.bsh},{name:"BCH",color:"var(--c2)",get:r=>r.bch}]);
+ lines("#c-time",rows,[{name:"BT",color:"var(--c3)",get:r=>r.bt},{name:"ET",color:"var(--c1)",get:r=>r.et},{name:"IT+NOT",color:"var(--c2)",get:r=>r.it+r.nt}]);
+ const call=rows.map(r=>({...r,teusCall:r.teus/r.calls/10}));
+ bars("#c-call",call,["calls","teusCall"],["var(--c3)","var(--c2)"],1);
+ const tot=k=>rows.reduce((a,r)=>a+r[k],0),w=k=>rows.reduce((a,r)=>a+r[k]*r.calls,0)/tot("calls");
+ $("#tbl tbody").innerHTML=rows.map(r=>`<tr class="${r.month===12?"partial":""}"><td>${r.label}${r.month===12?"*":""}</td><td>${nf.format(r.calls)}</td><td>${nf.format(r.box)}</td><td>${nf.format(r.teus)}</td><td>${nf.format(r.bg)}</td><td>${nf.format(r.ml)}</td><td>${df.format(r.bt)}</td><td>${df.format(r.et)}</td><td>${df.format(r.it)}</td><td>${df.format(r.nt)}</td><td>${df.format(r.etbt)}</td><td>${df.format(r.bsh)}</td><td>${df.format(r.bch)}</td></tr>`).join("");
+ $("#tbl tfoot").innerHTML=`<tr><td>Total / rata-rata*</td><td>${nf.format(tot("calls"))}</td><td>${nf.format(tot("box"))}</td><td>${nf.format(tot("teus"))}</td><td>${nf.format(tot("bg"))}</td><td>${nf.format(tot("ml"))}</td><td>${df.format(w("bt"))}</td><td>${df.format(w("et"))}</td><td>${df.format(w("it"))}</td><td>${df.format(w("nt"))}</td><td>${df.format(w("etbt"))}</td><td>${df.format(w("bsh"))}</td><td>${df.format(w("bch"))}</td></tr>`;
+}
+fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ D=d;
+ BLN.forEach((b,i)=>$("f-month").insertAdjacentHTML("beforeend",`<option value="${i+1}">${b}</option>`));
+ [...new Set(d.visits.map(v=>v.line))].sort().forEach(l=>$("f-line").insertAdjacentHTML("beforeend",`<option>${esc(l)}</option>`));
+ monthly();render();
+}).catch(e=>{$("#kpis").innerHTML=`<div class="card">Data tidak bisa dimuat (${esc(e.message)}). Buka lewat alamat GitHub Pages.</div>`});
+["f-month","f-line","f-q"].forEach(id=>document.getElementById(id).addEventListener("input",()=>D&&render()));
+$("#theme").onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"light":"dark"};
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
