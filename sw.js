@@ -1,7 +1,7 @@
 // Service worker: data dan halaman diambil dari internet dulu (selalu terbaru),
 // salinan terakhir dipakai bila sedang offline.
-const CACHE = 'kinerja-tpk-v5-desember';
-const CORE = ['./', 'index.html', 'perbarui.html', 'data.json', 'kapal.html', 'kapal.json', 'simulasi.html', 'manifest.webmanifest', 'icons/icon.svg'];
+const CACHE = 'kinerja-tpk-v6-analisis';
+const CORE = ['./', 'index.html', 'analisis-manajemen.html', 'perbarui.html', 'data.json', 'kapal.html', 'kapal.json', 'simulasi.html', 'manifest.webmanifest', 'icons/icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
