@@ -37,6 +37,7 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font-size:13
 .bar{height:17px;background:var(--track);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
 ul{margin:0;padding-left:20px}li{margin:7px 0;font-size:15px}
 .problem{border-left:6px solid var(--bad)}.solution{border-left:6px solid var(--teal)}.decision{border-left:6px solid var(--ok)}
+.working-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ship{border:1px solid var(--line);border-radius:14px;padding:14px}.ship h3{margin:0 0 2px;font-size:16px}.ship .meta{color:var(--muted);font-size:13px}.ship .bsh{font-size:26px;font-weight:850;margin:8px 0 2px}.ship dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0;font-size:14px}.ship dt{color:var(--muted)}.ship dd{margin:0;font-weight:700;text-align:right}@media(max-width:700px){.working-grid{grid-template-columns:1fr}}
 footer{color:var(--muted);font-size:13px;margin-top:14px}
 </style></head><body><main>
 <header class="hero">
@@ -65,6 +66,11 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 </div>
 
 <section style="margin-bottom:12px"><h2>⚓ BOR Desember sementara — 49,5% periode berjalan</h2><p class="sub">Berth Occupancy Ratio dari 31 kapal Desember yang sudah selesai, dihitung dengan skill perhitungan BOR TPK.</p><div class="bar-row"><span>BOR 1–11 Des</span><div class="bar"><i style="width:49.5%;background:#14919b"></i></div><b>49,5%</b></div><p class="takeaway"><b>Rumus baku:</b> BOR = Σ[(LOA + 5 m) × BT] ÷ (panjang dermaga × waktu tersedia), panjang dermaga <b>600 m</b>, allowance <b>5 m/kapal</b>.</p><ul><li><b>BOR murni bulan berjalan: 49,5%</b> — BT dipotong hanya jam di dalam periode 1 Desember pukul 00.00 s.d. 11 Desember pukul 11.20 WITA: 74.651 m·jam ÷ (600 m × 251,33 jam).</li><li><b>Versi sebulan penuh sementara:</b> dengan waktu tersedia Desember 744 jam, BOR murni <b>16,7%</b> (dibulatkan <b>17</b>); angka ini akan naik sampai akhir bulan.</li><li><b>BTP: 32</b> — total 18.993 TEU ÷ 600 m = 31,66 TEU/m, dibulatkan ke atas sesuai sistem.</li></ul><p class="note">Kapal yang masih bekerja belum terhitung. BT dalam periode 644,88 jam.</p></section>
+
+<section style="margin-bottom:12px" aria-label="Kapal Working dari TOS"><h2>🚢 Kapal Working — snapshot TOS 11 Desember 2026 pukul 14.53 WITA</h2><p class="sub">Kinerja kapal yang sedang bekerja dari TOS Vessel Productivity. Diperbarui berkala tiap 30 menit pukul 06.00–22.00 WITA mengikuti sinkron website.</p><div class="working-grid">
+<div class="ship"><h3>MERATUS CIREBON <span class="meta">BJ599S/2026</span></h3><div class="meta">Berth B3 · ETD 18.00 WITA</div><div class="bsh">16,949</div><div class="note">BSH GBP TOS (box/jam)</div><div class="bar" style="margin-top:10px"><i style="width:50.6%;background:#14919b"></i></div><dl><dt>Bongkar</dt><dd>248/248 · remain 0</dd><dt>Muat</dt><dd>66/373 · remain 307</dd><dt>Progres total</dt><dd>314/621 box (50,6%)</dd></dl></div>
+<div class="ship"><h3>FORTUNE <span class="meta">28/2026</span></h3><div class="meta">Berth B4 · ETD 18.00 WITA</div><div class="bsh">18,572</div><div class="note">BSH GBP TOS (box/jam)</div><div class="bar" style="margin-top:10px"><i style="width:37.4%;background:#f59e0b"></i></div><dl><dt>Bongkar</dt><dd>156/180 · remain 24</dd><dt>Muat</dt><dd>0/237 · remain 237</dd><dt>Progres total</dt><dd>156/417 box (37,4%)</dd></dl></div>
+</div><p class="note" style="margin-top:10px">Snapshot 14.53 WITA; angka berubah mengikuti pekerjaan kapal dan diperbarui berkala tiap 30 menit pukul 06.00–22.00 WITA mengikuti sinkron website.</p></section>
 
 <div class="cols">
 <section><h2>📦 Muatan per bulan (TEU)</h2><p class="sub">Juli tertinggi 55.481 TEU. Desember belum sebulan, jangan dibandingkan langsung.</p>
@@ -112,5 +118,5 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 </ul></section>
 </div>
 
-<footer>Sumber: rekap Laporan Kinerja Kapal/TOS pada data website terminal, sinkron 11 Desember 2026 pukul 14.09 WITA; YOR dari TOS Container Yard Block Summary 11 Desember pukul 10.16 WITA; dwelling TOS 1–11 Desember. BSH BT rata-rata sederhana per kapal (kapal &lt;10 box dikecualikan). Desember belum sebulan penuh sehingga bersifat sementara. Grafik dibuat sendiri tanpa library eksternal.</footer>
+<footer>Sumber: rekap Laporan Kinerja Kapal/TOS pada data website terminal, sinkron 11 Desember 2026 pukul 14.09 WITA; YOR dari TOS Container Yard Block Summary 11 Desember pukul 10.16 WITA; dwelling TOS 1–11 Desember; kapal Working dari TOS Vessel Productivity snapshot 11 Desember pukul 14.53 WITA, diperbarui berkala tiap 30 menit pukul 06.00–22.00 WITA mengikuti sinkron website. BSH BT rata-rata sederhana per kapal (kapal &lt;10 box dikecualikan). Desember belum sebulan penuh sehingga bersifat sementara. Grafik dibuat sendiri tanpa library eksternal.</footer>
 </main></body></html>
