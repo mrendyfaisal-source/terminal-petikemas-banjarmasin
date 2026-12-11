@@ -15,7 +15,7 @@ main{max-width:1120px;margin:auto;padding:16px 14px 28px}
 h1{font-size:clamp(25px,4.6vw,40px);line-height:1.13;margin:5px 0 8px;letter-spacing:-.02em}
 .hero p{margin:0;font-size:clamp(15px,2.2vw,18px);max-width:880px}
 .pill{display:inline-block;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 11px;font-size:12.5px;margin-top:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
 .card,section{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .num{font-size:clamp(27px,4vw,38px);font-weight:850;letter-spacing:-.02em;margin:2px 0}
@@ -23,13 +23,13 @@ h1{font-size:clamp(25px,4.6vw,40px);line-height:1.13;margin:5px 0 8px;letter-spa
 .alert{border:2px solid var(--bad)}
 .progress{height:13px;background:var(--track);border-radius:99px;overflow:hidden;margin:9px 0 6px}
 .progress i{display:block;height:100%;width:95.8%;background:linear-gradient(90deg,#0f766e,#22c55e);border-radius:99px}
-.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px;align-items:start}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .status div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .g{background:#22c55e}.y{background:#f59e0b}.r{background:#ef4444}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 @media(max-width:820px){.cols{grid-template-columns:1fr}.hero{padding:18px}}
-@media(max-width:600px){main{padding:10px 10px 20px}.grid{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.num{font-size:23px}.status{grid-template-columns:1fr 1fr;gap:8px}.status .wide{grid-column:1/-1}section{overflow-x:auto}svg{min-width:560px}.bar-row{grid-template-columns:96px 1fr 44px}}
+@media(max-width:600px){main{padding:10px 10px 20px}.grid{grid-template-columns:1fr 1fr;gap:8px}.grid .wide{grid-column:1/-1}.card{padding:12px}.num{font-size:20px;white-space:nowrap}.status{grid-template-columns:1fr 1fr;gap:8px}.status .wide{grid-column:1/-1}section{overflow-x:auto}svg{min-width:560px}.bar-row{grid-template-columns:96px 1fr 44px}}
 section h2{font-size:17px;margin:0 0 4px}section .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font-size:13px}svg .v{fill:var(--fg);font-weight:700;font-size:12.5px}svg .cap{font-size:12.5px}svg .red{fill:var(--bad);font-weight:700}.axis{stroke:var(--line);stroke-width:2}
 .takeaway{font-size:15px;margin:8px 0 0}.takeaway b{color:var(--teal)}
@@ -50,7 +50,7 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 <div class="grid">
 <div class="card"><div class="label">Januari–November</div><div class="num">545.992,5 TEU</div><div class="note">939 call · 458.254 box</div></div>
 <div class="card"><div class="label">Desember sementara</div><div class="num">18.993 TEU</div><div class="note">31 kapal · 15.944 box · belum sebulan</div></div>
-<div class="card"><div class="label">Progres RKAP setahun</div><div class="num ok">95,8%</div><div class="progress"><i></i></div><div class="note">564.985,5 dari 589.966 TEU · sisa 24.980,5 TEU / 20 hari (12–31 Des) = ±1.249 TEU/hari; laju 1–11 Des ±1.727 TEU/hari</div></div>
+<div class="card wide"><div class="label">Progres RKAP setahun</div><div class="num ok">95,8%</div><div class="progress"><i></i></div><div class="note">564.985,5 dari 589.966 TEU · sisa 24.980,5 TEU / 20 hari (12–31 Des) = ±1.249 TEU/hari; laju 1–11 Des ±1.727 TEU/hari</div></div>
 <div class="card alert"><div class="label">Kapal menunggu Desember</div><div class="num bad">57,8 jam</div><div class="note">rata-rata per kapal · 10 kapal menunggu &gt;72 jam</div></div>
 <div class="card"><div class="label">Kecepatan Desember</div><div class="num warn">24,5</div><div class="note">BSH BT box/jam · target RKAP 28 · ET/BT 66,2%</div></div>
 </div>
@@ -67,10 +67,10 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 
 <section style="margin-bottom:12px"><h2>⚓ BOR 49,5%</h2><div class="bar-row"><span>BOR</span><div class="bar"><i style="width:49.5%;background:#14919b"></i></div><b>49,5%</b></div><p class="takeaway"><b>BTP: 32</b></p></section>
 
-<section style="margin-bottom:12px" aria-label="Kapal Working dari TOS"><h2>🚢 Kapal Working — snapshot TOS 11 Desember 2026 pukul 16.41 WITA</h2><p class="sub">Kinerja kapal yang sedang bekerja dari TOS Vessel Productivity. Diperbarui berkala tiap 30 menit pukul 06.00–22.00 WITA mengikuti sinkron website.</p><div class="working-grid">
-<div class="ship"><h3>MERATUS CIREBON <span class="meta">BJ599S/2026</span></h3><div class="meta">Berth B3 · ETD 18.00 WITA</div><div class="bsh">17,566</div><div class="note">BSH GBP TOS (box/jam)</div><div class="bar" style="margin-top:10px"><i style="width:57.5%;background:#14919b"></i></div><dl><dt>Bongkar</dt><dd>248/248 · remain 0</dd><dt>Muat</dt><dd>109/373 · remain 264</dd><dt>Progres total</dt><dd>357/621 box (57,5%)</dd></dl></div>
-<div class="ship"><h3>FORTUNE <span class="meta">28/2026</span></h3><div class="meta">Berth B4 · ETD 18.00 WITA</div><div class="bsh">19,226</div><div class="note">BSH GBP TOS (box/jam)</div><div class="bar" style="margin-top:10px"><i style="width:47.0%;background:#f59e0b"></i></div><dl><dt>Bongkar</dt><dd>180/180 · remain 0</dd><dt>Muat</dt><dd>16/237 · remain 221</dd><dt>Progres total</dt><dd>196/417 box (47,0%)</dd></dl></div>
-</div><p class="note" style="margin-top:10px">Snapshot 16.41 WITA; angka berubah mengikuti pekerjaan kapal dan diperbarui berkala tiap 30 menit pukul 06.00–22.00 WITA mengikuti sinkron website.</p></section>
+<section style="margin-bottom:12px" aria-label="Kapal Working dari TOS"><h2>🚢 Kapal Working — snapshot TOS 11 Desember 2026 pukul 17.08 WITA</h2><p class="sub">Kinerja kapal yang sedang bekerja dari TOS Vessel Productivity. Diperbarui berkala tiap 30 menit pukul 06.00–22.00 WITA mengikuti sinkron website.</p><div class="working-grid">
+<div class="ship"><h3>MERATUS CIREBON <span class="meta">BJ599S/2026</span></h3><div class="meta">Berth B3 · ETD 18.00 WITA</div><div class="bsh">17,508</div><div class="note">BSH GBP TOS (box/jam)</div><div class="bar" style="margin-top:10px"><i style="width:58.6%;background:#14919b"></i></div><dl><dt>Bongkar</dt><dd>248/248 · remain 0</dd><dt>Muat</dt><dd>116/373 · remain 257</dd><dt>Progres total</dt><dd>364/621 box (58,6%)</dd></dl></div>
+<div class="ship"><h3>FORTUNE <span class="meta">28/2026</span></h3><div class="meta">Berth B4 · ETD 18.00 WITA</div><div class="bsh">19,452</div><div class="note">BSH GBP TOS (box/jam)</div><div class="bar" style="margin-top:10px"><i style="width:49.6%;background:#f59e0b"></i></div><dl><dt>Bongkar</dt><dd>180/180 · remain 0</dd><dt>Muat</dt><dd>27/237 · remain 210</dd><dt>Progres total</dt><dd>207/417 box (49,6%)</dd></dl></div>
+</div><p class="note" style="margin-top:10px">Snapshot 17.08 WITA; angka berubah mengikuti pekerjaan kapal dan diperbarui berkala tiap 30 menit pukul 06.00–22.00 WITA mengikuti sinkron website.</p></section>
 
 <div class="cols">
 <section><h2>📦 Muatan per bulan (TEU)</h2><p class="sub">Juli tertinggi 55.481 TEU. Desember belum sebulan, jangan dibandingkan langsung.</p>
