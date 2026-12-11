@@ -126,7 +126,7 @@
 
     // Kartu 5 & 6: keuangan BPR saja, dihitung dari nilai eksak.
     var fin = kpi.financialQualityJanNov || {};
-    var teu = fin.officialTeusYtd;
+    var teu = (fin.officialTeusJanNov != null ? fin.officialTeusJanNov : fin.officialTeusYtd);
     if (teu) {
       set('kpi-revteu-nilai', 'Rp ' + fmt(fin.operatingRevenueRp / teu));
       set('kpi-revteu-meta', 'Petikemas Rp ' + fmt(fin.containerRevenueRp / teu) +
