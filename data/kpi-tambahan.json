@@ -48,16 +48,15 @@
  },
  "lastSyncIso": "2026-12-11T22:39:11.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-11 19:54",
+  "asOfWita": "2026-12-12 20:07",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working 11 Desember 2026 dari TOS; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
+  "vesselsBerthed": 1,
+  "vesselsBerthedNote": "Kapal Working 12 Desember 2026 pukul 20.07 WITA dari TOS; TANTO KAWAN berangkat ATD 19.02 WITA.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 10,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (33 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "MERATUS CIREBON",
-   "FORTUNE"
+   "TELUK BERAU"
   ]
  },
  "liveDwelling": {
@@ -79,15 +78,15 @@
   "totalDays": 3.39
  },
  "liveYor": {
-  "asOfWita": "2026-12-12 16:58",
-  "availableTeu": 5571,
+  "asOfWita": "2026-12-12 20:07",
+  "availableTeu": 5661,
   "box": null,
   "capacityTeu": 11907,
   "densestBlock": null,
-  "densityPct": 53.21,
-  "note": "Terisi 6.336 dari 11.907 TEU (snapshot TOS lewat Chrome laptop 16.58 WITA). Blok terpadat snapshot ini tidak terbaca; angka blok sebelumnya tidak ditampilkan sebagai angka 16.58.",
+  "densityPct": 52.46,
+  "note": "Terisi 6.246 dari 11.907 TEU (snapshot TOS lewat Chrome laptop 20.07 WITA). Blok terpadat snapshot ini tidak terbaca; angka blok sebelumnya tidak ditampilkan sebagai angka 20.07.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6336
+  "teu": 6246
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
