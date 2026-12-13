@@ -38,6 +38,18 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font-size:13
 ul{margin:0;padding-left:20px}li{margin:7px 0;font-size:15px}
 .problem{border-left:6px solid var(--bad)}.solution{border-left:6px solid var(--teal)}.decision{border-left:6px solid var(--ok)}
 .working-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ship{border:1px solid var(--line);border-radius:14px;padding:14px}.ship h3{margin:0 0 2px;font-size:16px}.ship .meta{color:var(--muted);font-size:13px}.ship .bsh{font-size:26px;font-weight:850;margin:8px 0 2px}.ship dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0;font-size:14px}.ship dt{color:var(--muted)}.ship dd{margin:0;font-weight:700;text-align:right}@media(max-width:700px){.working-grid{grid-template-columns:1fr}}
+.alat-stack{display:flex;height:34px;border-radius:99px;overflow:hidden;margin:14px 0 10px;background:var(--track)}
+.alat-stack i{display:block;height:100%}
+.alat-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.alat-legend div{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.alat-legend b{display:block;font-size:30px;line-height:1.05}
+.alat-legend span{font-size:13.5px;color:var(--muted)}
+.alat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.alat-item{border-radius:14px;padding:13px 14px;border:1px solid var(--line)}
+.alat-item.breakdown{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--panel))}
+.alat-item h3{margin:0 0 3px;font-size:18px}.alat-item p{margin:0;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{border:1px solid #f59e0b;color:var(--warn);border-radius:999px;padding:3px 10px;font-weight:750;font-size:13.5px}
+@media(max-width:700px){.alat-list{grid-template-columns:1fr}.alat-legend{gap:7px}.alat-legend div{padding:10px 6px}.alat-legend b{font-size:25px}}
 footer{color:var(--muted);font-size:13px;margin-top:14px}
 </style></head><body><main>
 <header class="hero">
@@ -62,6 +74,7 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 <div><span class="dot y"></span><b>Dermaga (BOR)</b><br><span class="note">48,7% sementara, 1–13 Des</span></div>
 <div><span class="dot g"></span><b>Lapangan (YOR)</b><br><span class="note">54,64% · 13 Des pukul 21.18 WITA</span></div>
 <div><span class="dot y"></span><b>Dwelling</b><br><span class="note">3,36 hari, 1–13 Desember</span></div>
+<div><span class="dot y"></span><b>Alat</b><br><span class="note">52 ready · 2 breakdown</span></div>
 <div class="wide"><span class="dot g"></span><b>Kapal terbaru selesai</b><br><span class="note">MERATUS CILEGON voyage BJ600S · 621 box / 687 TEU</span></div>
 </div>
 
@@ -71,6 +84,25 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 <div class="ship"><h3>ICON GALATIA V <span class="meta">43/2026</span></h3><div class="meta">Berth B1 · ATB 12 Des 22.13 · ETD 13 Des 23.01 WITA</div></div>
 <div class="ship"><h3>ICON NEHEMIA <span class="meta">09/26</span></h3><div class="meta">Berth B3 · ATB 13 Des 07.24 · ETD 14 Des 16.21 WITA</div></div>
 </div><p class="note" style="margin-top:10px">MERATUS CILEGON berangkat ATD 13 Des 15.25 WITA dan sudah diproses sebagai kapal ke-37 rekap Desember (621 box / 687 TEU, GBP TOS 34,693).</p></section>
+
+<section style="margin-bottom:12px" aria-label="Kesiapan alat 13 Desember 2026">
+<h2>🛠️ Alat: 52 ready, 2 breakdown</h2>
+<p class="sub">Laporan Kesiapan Alat 13 Desember 2026 · total 59 alat tercatat.</p>
+<div class="alat-stack" role="img" aria-label="52 alat ready, 5 alat dengan catatan, 2 alat breakdown dari total 59 alat">
+<i style="width:88.1%;background:#22c55e"></i><i style="width:8.5%;background:#f59e0b"></i><i style="width:3.4%;background:#ef4444"></i>
+</div>
+<div class="alat-legend">
+<div><b class="ok">52</b><span>🟢 Ready<br>88,1%</span></div>
+<div><b class="warn">5</b><span>🟡 Dengan catatan<br>8,5%</span></div>
+<div><b class="bad">2</b><span>🔴 Breakdown<br>3,4%</span></div>
+</div>
+<div class="alat-list">
+<div class="alat-item breakdown"><h3>🔴 RTG-11</h3><p>Trolley abnormal<br>Estimasi siap lagi <b>17 Des 2026 pukul 23.30 WITA</b></p></div>
+<div class="alat-item breakdown"><h3>🔴 RTG-19</h3><p>Engine abnormal<br>Estimasi siap lagi <b>31 Des 2026 pukul 23.30 WITA</b></p></div>
+</div>
+<div class="alat-item" style="margin-top:10px"><h3>🟡 Alat dengan catatan</h3><div class="chips"><span class="chip">QCC-04</span><span class="chip">QCC-06</span><span class="chip">QCC-07</span><span class="chip">RTG-07</span><span class="chip">HDT-41</span></div><p style="margin-top:9px">QCC yang ready: <b>QCC-03 dan QCC-05</b>.</p></div>
+<p class="takeaway"><b>Kesimpulan:</b> alat umumnya siap. Yang perlu dipantau hanya <b>RTG-11, RTG-19</b>, dan 5 alat dengan catatan.</p>
+</section>
 
 <div class="cols">
 <section><h2>📦 Muatan per bulan (TEU)</h2><p class="sub">Juli tertinggi 55.481 TEU. Desember belum sebulan, jangan dibandingkan langsung.</p>
