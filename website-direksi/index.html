@@ -50,6 +50,11 @@ ul{margin:0;padding-left:20px}li{margin:7px 0;font-size:15px}
 .alat-item h3{margin:0 0 3px;font-size:18px}.alat-item p{margin:0;color:var(--muted);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{border:1px solid #f59e0b;color:var(--warn);border-radius:999px;padding:3px 10px;font-weight:750;font-size:13.5px}
 @media(max-width:700px){.alat-list{grid-template-columns:1fr}.alat-legend{gap:7px}.alat-legend div{padding:10px 6px}.alat-legend b{font-size:25px}}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.fin-grid .card{padding:13px}.fin-grid .num{font-size:clamp(21px,3vw,29px)}
+.fin-stack{display:flex;height:34px;border-radius:99px;overflow:hidden;margin:14px 0 8px;background:var(--track)}
+.fin-stack i{display:block;height:100%}
+@media(max-width:600px){.fin-grid{grid-template-columns:1fr 1fr}.fin-grid .wide{grid-column:1/-1}}
 footer{color:var(--muted);font-size:13px;margin-top:14px}
 </style></head><body><main>
 <header class="hero">
@@ -102,6 +107,29 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 </div>
 <div class="alat-item" style="margin-top:10px"><h3>🟡 Alat dengan catatan</h3><div class="chips"><span class="chip">QCC-04</span><span class="chip">QCC-06</span><span class="chip">QCC-07</span><span class="chip">RTG-07</span><span class="chip">HDT-41</span></div><p style="margin-top:9px">QCC yang ready: <b>QCC-03 dan QCC-05</b>.</p></div>
 <p class="takeaway"><b>Kesimpulan:</b> alat umumnya siap. Yang perlu dipantau hanya <b>RTG-11, RTG-19</b>, dan 5 alat dengan catatan.</p>
+</section>
+
+<section style="margin-bottom:12px" aria-label="Laporan keuangan neraca 15 Desember 2026">
+<h2>💰 Laporan Keuangan — Neraca 15 Desember 2026</h2>
+<p class="sub">Total aktiva seimbang dengan total liabilitas dan ekuitas. Angka dalam Rp miliar.</p>
+<div class="fin-grid">
+<div class="card wide"><div class="label">Total aktiva</div><div class="num">Rp397,86 M</div><div class="note">seimbang dengan liabilitas + ekuitas</div></div>
+<div class="card"><div class="label">Aktiva lancar</div><div class="num">Rp10,42 M</div><div class="note">kas Rp3,03 M · piutang usaha Rp3,33 M</div></div>
+<div class="card"><div class="label">Aktiva tidak lancar</div><div class="num">Rp387,44 M</div><div class="note">aset tetap bersih Rp375,10 M</div></div>
+<div class="card"><div class="label">Liabilitas jangka pendek</div><div class="num">Rp25,16 M</div><div class="note">termasuk utang pajak Rp7,75 M</div></div>
+<div class="card"><div class="label">Ekuitas</div><div class="num">Rp372,70 M</div><div class="note">modal dan saldo laba</div></div>
+<div class="card"><div class="label">Pendapatan bersih</div><div class="num">Rp208,62 M</div><div class="note">pendapatan usaha</div></div>
+<div class="card"><div class="label">Biaya usaha</div><div class="num">Rp53,89 M</div><div class="note">biaya operasional</div></div>
+<div class="card wide"><div class="label">Laba usaha</div><div class="num ok">Rp154,73 M</div><div class="note">pendapatan bersih dikurangi biaya usaha</div></div>
+</div>
+<div class="fin-stack" role="img" aria-label="Profit margin 74,17 persen dan operating ratio 25,83 persen dari pendapatan bersih">
+<i style="width:74.17%;background:#22c55e"></i><i style="width:25.83%;background:#f59e0b"></i>
+</div>
+<div class="alat-legend" style="grid-template-columns:1fr 1fr">
+<div><b class="ok">74,17%</b><span>🟢 Profit margin<br>laba usaha ÷ pendapatan</span></div>
+<div><b class="warn">25,83%</b><span>🟡 OR (operating ratio)<br>biaya usaha ÷ pendapatan</span></div>
+</div>
+<p class="takeaway"><b>Kesimpulan:</b> dari setiap Rp100 pendapatan, sekitar <b>Rp74 menjadi laba usaha</b> dan Rp26 dipakai biaya usaha. Margin sangat sehat.</p>
 </section>
 
 <div class="cols">
