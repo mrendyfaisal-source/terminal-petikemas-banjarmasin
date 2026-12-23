@@ -1,41 +1,41 @@
 {
-  "name": "Kinerja Terminal Petikemas Banjarmasin",
-  "short_name": "Kinerja TPK",
-  "description": "Dashboard kinerja kunjungan kapal Terminal Petikemas Banjarmasin.",
-  "lang": "id",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f4f6f7",
-  "theme_color": "#0f766e",
-  "icons": [
+ "name": "Kinerja Terminal Petikemas Banjarmasin",
+ "short_name": "Kinerja TPK",
+ "description": "Dashboard kinerja kunjungan kapal Terminal Petikemas Banjarmasin.",
+ "lang": "id",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f6f7",
+ "theme_color": "#0f766e",
+ "icons": [
+  {
+   "src": "https://drive.google.com/uc?export=download&id=1pSFoUuMIk_4CXMFu1ctKe5_D_hQvoAkb",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Detail per kapal",
+   "url": "kapal.html",
+   "icons": [
     {
-      "src": "icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+     "src": "https://drive.google.com/uc?export=download&id=1pSFoUuMIk_4CXMFu1ctKe5_D_hQvoAkb",
+     "sizes": "512x512"
     }
-  ],
-  "shortcuts": [
+   ]
+  },
+  {
+   "name": "Perbarui data",
+   "url": "perbarui.html",
+   "icons": [
     {
-      "name": "Detail per kapal",
-      "url": "kapal.html",
-      "icons": [
-        {
-          "src": "icons/icon.svg",
-          "sizes": "any"
-        }
-      ]
-    },
-    {
-      "name": "Perbarui data",
-      "url": "perbarui.html",
-      "icons": [
-        {
-          "src": "icons/icon.svg",
-          "sizes": "any"
-        }
-      ]
+     "src": "https://drive.google.com/uc?export=download&id=1pSFoUuMIk_4CXMFu1ctKe5_D_hQvoAkb",
+     "sizes": "512x512"
     }
-  ]
+   ]
+  }
+ ]
 }
