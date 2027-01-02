@@ -53,52 +53,53 @@
  },
  "lastSyncIso": "2027-01-01T02:25:02.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2027-01-02 21:21",
+  "asOfWita": "2027-01-03 01:31",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Snapshot TOS 2 Jan 21.16-21.21 WITA: 2 kapal Working resmi. ICON NEHEMIA 13/26-14/26 B3 Working, ATB 2 Jan 12.00, Work Start 13.17, DS 272/272 sisa 0, LD 173 selesai 63 sisa 110, rencana BA MAP malam 20.12 272/220, ETD 3 Jan 22.00, BSH GBP TOS 36.027 (NBP 41.823). LUMOSO SELAMAT 517/517 B1 Working, ATB 18.25, Work Start 19.18, DS 204 selesai 85 sisa 119, LD 209/0 sisa 209, rencana BA MAP malam 250/250, ETD 3 Jan 17.21, BSH GBP TOS 29.319 (NBP 42.500). Departed Januari 4 kapal/2.061 box/2.394 TEU. Antrian BA MAP malam 20.12: INTAN DAYA 17 ETB 3 Jan 00.00 298/350; PULAU HOKI bergeser 8 Jan.",
+  "vesselsBerthed": 3,
+  "vesselsBerthedNote": "Snapshot TOS 3 Jan 01.26-01.31 WITA: 3 kapal Working resmi. ICON NEHEMIA 13/26-14/26 B3 Working, ATB 2 Jan 12.00, Work Start 13.17, DS 272/272 sisa 0, LD 204 selesai 164 sisa 40, rencana BA MAP malam 2 Jan 20.12 272/220, ETD 3 Jan 22.00, BSH GBP TOS 32.252 (NBP 36.243). LUMOSO SELAMAT 517/517 B1 Working, ATB 18.25, Work Start 19.18, DS 204/204 sisa 0, LD 224 selesai 11 sisa 213, rencana BA MAP malam 250/250, ETD 3 Jan 17.21, BSH GBP TOS 30.310 (NBP 34.790). INTAN DAYA 17 220/220 B4 Working, ATB 2 Jan 23.59, Work Start 3 Jan 00.41, DS 298 selesai 20 sisa 278, LD TOS 0/0 rencana BA MAP 298/350, ETD 3 Jan 20.50, BSH GBP TOS 13.172 (NBP 25.316). Departed Januari 4 kapal/2.061 box/2.394 TEU. Antrian TOS Planned: MERATUS CIREBON ETB 4 Jan 01.00 B1; KAPPA 4 Jan 20.00 B3; PULAU HOKI 7 Jan 20.00 B3.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 28,
   "vesselsWaitingOver72hNote": "Kapal Desember final (90 kapal) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "ICON NEHEMIA 13/26–14/26 B3 Working, DS sisa 0, LD sisa 110, BSH GBP TOS 36.027, ETD 3 Jan 22.00",
-   "LUMOSO SELAMAT 517/517 B1 Working, DS sisa 119, LD sisa 209, BSH GBP TOS 29.319, ETD 3 Jan 17.21"
+   "ICON NEHEMIA 13/26–14/26 B3 Working, DS sisa 0, LD sisa 40, BSH GBP TOS 32.252, ETD 3 Jan 22.00",
+   "LUMOSO SELAMAT 517/517 B1 Working, DS sisa 0, LD sisa 213, BSH GBP TOS 30.310, ETD 3 Jan 17.21",
+   "INTAN DAYA 17 220/220 B4 Working, DS sisa 278, LD TOS 0/0, BSH GBP TOS 13.172, ETD 3 Jan 20.50"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2027-01-02 21:21",
+  "asOfWita": "2027-01-03 01:29",
   "categories": {
    "bongkarEmptyDays": null,
    "bongkarEmptyN": 0,
-   "bongkarFullDays": 4.44,
-   "bongkarFullN": 675,
-   "muatEmptyDays": 2.586,
-   "muatEmptyN": 913,
-   "muatFullDays": 1.985,
-   "muatFullN": 119
+   "bongkarFullDays": 4.35,
+   "bongkarFullN": 723,
+   "muatEmptyDays": 2.547,
+   "muatEmptyN": 1005,
+   "muatFullDays": 1.929,
+   "muatFullN": 135
   },
-  "containers": 1708,
-  "note": "Dwelling Januari 2027 sementara: 3,277 hari, Out 1 Jan-2 Jan 21.21 WITA, n=1.708 (DS Full 4,440 n=675; LD Full 1,985 n=119; LD Empty 2,586 n=913; TS Full 3,07 n=1). Arsip Desember 2026 final terpisah: 3,585 hari n=46.266.",
-  "period": "Januari 2027 sementara, Out 1 Jan–2 Jan 21.21",
-  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) Januari 2027 s.d. 2 Jan 21.21 WITA",
-  "totalDays": 3.277
+  "containers": 1864,
+  "note": "Dwelling Januari 2027 sementara: 3,202 hari, Out 1 Jan-3 Jan 01.29 WITA, n=1.864 (DS Full 4,350 n=723; LD Full 1,929 n=135; LD Empty 2,547 n=1.005; TS Full 3,07 n=1). Arsip Desember 2026 final terpisah: 3,585 hari n=46.266.",
+  "period": "Januari 2027 sementara, Out 1 Jan–3 Jan 01.29",
+  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) Januari 2027 s.d. 3 Jan 01.29 WITA",
+  "totalDays": 3.202
  },
  "liveYor": {
-  "asOfWita": "2027-01-02 21:19",
-  "availableTeu": 5107,
-  "box": 5525,
+  "asOfWita": "2027-01-03 01:27",
+  "availableTeu": 5073,
+  "box": 5622,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
-   "densityPct": 95.72,
+   "densityPct": 95.17,
    "name": "3B",
-   "teu": 515
+   "teu": 512
   },
-  "densityPct": 57.11,
-  "note": "YOR 57,11% snapshot TOS 2 Jan 21.19 WITA (6.800/11.907 TEU, tersedia 5.107, VAN 5.525 box, BF3 1/700 termasuk kapasitas). Blok terpadat 3B 95,72% (515/538).",
-  "occupiedTeu": 6800,
-  "teu": 6800,
-  "yorPct": 57.11
+  "densityPct": 57.39,
+  "note": "YOR 57,39% snapshot TOS 3 Jan 01.27 WITA (6.834/11.907 TEU, tersedia 5.073, VAN 5.622 box, BF3 1/700 termasuk kapasitas). Blok terpadat 3B 95,17% (512/538).",
+  "occupiedTeu": 6834,
+  "teu": 6834,
+  "yorPct": 57.39
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
